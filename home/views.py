@@ -274,8 +274,8 @@ def viewVatikas(request):
     selfconscount =selfcons.count()
     sellsurp = PoshanFormInformation.objects.filter(level_nutri_garden='selling_surplus')
     sellsurpcount = sellsurp.count()
-    # context = {'vatikas1': vatikas1,'vatikas2': vatikas2, 'vatikas':vatikas,'selfcons':selfcons,'sellsurp':sellsurp,'vatikas3':vatikas3,'vatikas3a':vatikas3a,'vatikascount':vatikascount,'onlinevatikascount':onlinevatikascount,'kobovatiakscount':kobovatiakscount,'AFIF_yearly_counts':AFIF_yearly_counts,'selfconscount':selfconscount,'sellsurpcount':sellsurpcount,'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas' }
-    context = {'vatikas3a':vatikas3a,'kobo2vatiakscount':kobo2vatiakscount}
+    context = {'vatikas1': vatikas1,'vatikas2': vatikas2, 'vatikas':vatikas,'selfcons':selfcons,'sellsurp':sellsurp,'vatikas3':vatikas3,'vatikas3a':vatikas3a,'vatikascount':vatikascount,'onlinevatikascount':onlinevatikascount,'kobovatiakscount':kobovatiakscount,'AFIF_yearly_counts':AFIF_yearly_counts,'selfconscount':selfconscount,'sellsurpcount':sellsurpcount,'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas' }
+    # context = {'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas','vatikascount':vatikascount,'vatikas3a':vatikas3a,'kobo2vatiakscount':kobo2vatiakscount}
     return render(request, 'home/viewVatikas.html', context )
     # return render(request, 'map/map.html', context)
 def viewsarkarivatikas(request):
