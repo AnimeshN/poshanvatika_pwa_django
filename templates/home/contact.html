@@ -1,18 +1,234 @@
-{% extends 'home/base.html'%}
+{% extends 'home/base.html' %}
 {% block content %}
 
-  <!-- content -->
-  <div style="height:50px;"></div>
-  <div style="text-align: center;">
-    <h5 class="center">Reach us at</h5>
-    <p></p>
-    <div class="divider"></div>
-    <ul>
-      
-      <li>myposhanvatika@gmail.com</li>
-      <li>info@communitygis.net</li>
-      <li>GISE LAB</li>
-      <li>IIT Bombay,Mumbai, Maharashtra, 400076</li>
-    </ul>
-  </div>
+<style>
+    .contact-page {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+        color: #333;
+    }
+
+    .contact-page h4 {
+        color: #286b45;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .contact-page h5 {
+        color: #286b45;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .contact-page .section-card {
+        background: #fff;
+        padding: 25px;
+        margin-bottom: 22px;
+        border-radius: 8px;
+        border: 1px solid #e5e5e5;
+        box-shadow: 0 2px 7px rgba(0,0,0,0.05);
+    }
+
+    .contact-page p {
+        line-height: 1.8;
+        margin-bottom: 8px;
+    }
+
+    .contact-page a {
+        color: #287a4b;
+        text-decoration: none;
+    }
+
+    .contact-page a:hover {
+        text-decoration: underline;
+    }
+
+    .contact-page .institution {
+        margin-bottom: 20px;
+    }
+
+    .contact-page .credit-label {
+        font-weight: 600;
+        color: #444;
+    }
+
+    .contact-page .license-text {
+        background: #f5f8f5;
+        padding: 15px;
+        border-left: 4px solid #398653;
+        border-radius: 4px;
+        margin-bottom: 15px;
+    }
+
+    .contact-page .page-title {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .contact-page .page-title h4 {
+        font-size: 26px;
+    }
+
+    @media (max-width: 600px) {
+        .contact-page {
+            padding: 12px;
+        }
+
+        .contact-page .section-card {
+            padding: 18px;
+        }
+    }
+</style>
+
+<div class="contact-page">
+
+    <div class="page-title">
+        <h4>Reach Us & Acknowledgements</h4>
+        <p>Poshan Vatika – Institutional Credits, Contact Information and Licensing</p>
+        <div class="divider"></div>
+    </div>
+
+    <!-- General Contact -->
+    <div class="section-card">
+        <h5>Contact Information</h5>
+
+        <p>
+            <span class="credit-label">General Enquiries:</span><br>
+            <a href="mailto:<sahayaktrustmumbai@gmail.com>">The Sahayak Trust, Mumbai <sahayaktrustmumbai@gmail.com>
+            </a>
+        </p>
+
+        <p>
+            <span class="credit-label">Technical & GIS Support:</span><br>
+            <a href="mailto:monikapatira@gmail.com">Monika Shah</a>
+        </p>
+    </div>
+
+    <!-- Development Credits -->
+    <div class="section-card">
+        <h5>Development & Technical Credits</h5>
+
+        <p>
+            <span class="credit-label">Maintained By:</span><br>
+            Monika Shah<br>
+            Senior Project Manager, CTARA, IIT Bombay
+        </p>
+
+        <p>
+            <span class="credit-label">Under the guidance of:</span><br>
+            Prof. Satish B Agnihotri: Former Professor and Head at the Centre for Technology Alternatives for Rural Areas (CTARA), IIT Bombay, who serves as an Emeritus Fellow and visiting faculty member at CTARA.<br>
+            <br>
+            Prof. Jitendra Shah:  <br>
+            Senior Research Scientist and Senior Consultant <br>
+            GISE Hub, CSE & CTARA, IIT Bombay
+        </p>
+
+        <p>
+            <span class="credit-label">Institutional Attribution:</span><br>
+            Centre for Technology Alternatives for Rural Areas (CTARA), IIT Bombay<br>
+            GISE Hub, IIT Bombay
+        </p>
+
+        <p>
+            Indian Institute of Technology Bombay,<br>
+            Powai, Mumbai, Maharashtra – 400076, India.
+        </p>
+    </div>
+
+    <!-- Sahayak Trust -->
+    <div class="section-card">
+        <h5>Implementing Partner</h5>
+
+        <div class="institution">
+            <h5>The Sahayak Trust – Head Office, Mumbai</h5>
+
+            <p>
+                32 B.S. Marg, Next to Stock Exchange,<br>
+                Mumbai, Maharashtra – 400023, India.
+            </p>
+
+            <p>
+                <span class="credit-label">Phone:</span>
+                <a href="tel:02240574431">022-40574431</a> /
+                <a href="tel:02240574432">022-40574432</a>
+            </p>
+
+            <p>
+                <span class="credit-label">Email:</span>
+                <a href="mailto:headoffice@sahayaktrust.org">
+                    headoffice@sahayaktrust.org
+                </a>
+            </p>
+        </div>
+
+        <div class="institution">
+            <h5>Institute for Nutrition Education (IRE), Bhopal</h5>
+
+            <p>
+                HIG 263, Katara Hills, Bagmugaliya,<br>
+                Bhopal, Madhya Pradesh – 462043, India.
+            </p>
+
+            <p>
+                <span class="credit-label">Email:</span>
+                <a href="mailto:sahayaktrust.irebhopal@gmail.com">
+                    sahayaktrust.irebhopal@gmail.com
+                </a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Acknowledgements -->
+    <div class="section-card">
+        <h5>Acknowledgements</h5>
+
+        <p>
+            We gratefully acknowledge the institutional contributions,
+            guidance and support of CTARA, IIT Bombay and GISE Hub,
+            IIT Bombay, along with the association of The Sahayak Trust
+            and its Institute for Nutrition Education, Bhopal,
+            in the broader Poshan Vatika and nutrition education initiative.
+        </p>
+
+        <p>
+            We also acknowledge the contributions and collaboration of
+            all individuals and institutions supporting this initiative.
+        </p>
+    </div>
+
+    <!-- Licensing -->
+    <div class="section-card">
+        <h5>Licensing & Usage</h5>
+
+        <div class="license-text">
+            <p><strong>Software:</strong></p>
+            <p>
+                This prototype has been developed using Free and Open Source
+                Software (FOSS) technologies and is licensed under the
+                GNU General Public License, Version 3 (GPL-3.0).
+            </p>
+        </div>
+
+        <div class="license-text">
+            <p><strong>Website Content:</strong></p>
+            <p>
+                Unless otherwise specified, the content on this website
+                is licensed under the
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+                   target="_blank" rel="noopener noreferrer">
+                    Creative Commons Attribution-ShareAlike 4.0 International
+                    License (CC BY-SA 4.0)
+                </a>.
+            </p>
+        </div>
+
+        <p>
+            Users may share and adapt the content subject to appropriate
+            attribution and the terms of the applicable license.
+        </p>
+    </div>
+
+</div>
+
 {% endblock %}
