@@ -494,9 +494,11 @@ class KoboPoshan(models.Model):
     def __str__(self):
         return self.organization
 
-from django.db import models
 
 class KoboPoshan2(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    submission_id = models.BigIntegerField(unique=True, blank=True, null=True)
+
     owner = models.CharField(max_length=255, blank=True, null=True)
     state = models.CharField(max_length=255, blank=True, null=True)
     district = models.CharField(max_length=255, blank=True, null=True)
@@ -512,12 +514,12 @@ class KoboPoshan2(models.Model):
     est_yield = models.CharField(max_length=255, blank=True, null=True)
     support = models.CharField(max_length=255, blank=True, null=True)
     afif_support = models.CharField(max_length=255, blank=True, null=True)
-    endtime1 = models.DateTimeField(primary_key=True)  # PK, not null
+    endtime1 = models.DateTimeField()
     lat_lng = models.CharField(max_length=255, blank=True, null=True)
 
     class Meta:
         db_table = 'kobo_poshan_2'
-        managed = False  # Set to True only if Django should manage the table
+        managed = False 
 
 class PincodeCentroid(models.Model):
     id = models.IntegerField(
