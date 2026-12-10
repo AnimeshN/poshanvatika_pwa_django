@@ -1,0 +1,176 @@
+diff --git a/static/home/images/logos/afif_logo.svg b/static/home/images/logos/afif_logo.svg
+new file mode 100644
+index 0000000..ac4ace6
+--- /dev/null
++++ b/static/home/images/logos/afif_logo.svg
+@@ -0,0 +1,8 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="AFIF logo (placeholder)">
++  <!-- Placeholder logo for AFIF. Replace this file with the real logo (keep the same file name). -->
++  <circle cx="60" cy="60" r="58" fill="#ffffff"/>
++  <circle cx="60" cy="60" r="52" fill="none" stroke="#1b5e20" stroke-width="4"/>
++  <path d="M60 22c-14 8-20 20-16 32 9-2 15-9 16-32z" fill="#43a047"/>
++  <path d="M60 22c14 8 20 20 16 32-9-2-15-9-16-32z" fill="#2e7d32"/>
++  <text x="60" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1b5e20" letter-spacing="1">AFIF</text>
++</svg>
+diff --git a/static/home/images/logos/tst_logo.svg b/static/home/images/logos/tst_logo.svg
+new file mode 100644
+index 0000000..bca5201
+--- /dev/null
++++ b/static/home/images/logos/tst_logo.svg
+@@ -0,0 +1,11 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="TST logo (placeholder)">
++  <!-- Placeholder logo for TST. Replace this file with the real logo (keep the same file name). -->
++  <circle cx="60" cy="60" r="58" fill="#ffffff"/>
++  <circle cx="60" cy="60" r="52" fill="none" stroke="#e65100" stroke-width="4"/>
++  <circle cx="60" cy="40" r="12" fill="#fb8c00"/>
++  <g stroke="#fb8c00" stroke-width="3" stroke-linecap="round">
++    <line x1="60" y1="20" x2="60" y2="16"/><line x1="40" y1="40" x2="36" y2="40"/><line x1="80" y1="40" x2="84" y2="40"/>
++    <line x1="46" y1="26" x2="43" y2="23"/><line x1="74" y1="26" x2="77" y2="23"/>
++  </g>
++  <text x="60" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#e65100" letter-spacing="2">TST</text>
++</svg>
+diff --git a/templates/home/base.html b/templates/home/base.html
+index 4eec43c..b74fc01 100755
+--- a/templates/home/base.html
++++ b/templates/home/base.html
+@@ -42,6 +42,87 @@
+       text-decoration: underline;
+     }
+     nav.green { width: 100%; }
++    /* Partner logos in the green header (placeholders: replace the SVGs in static/home/images/logos/) */
++    nav.green .nav-wrapper.container {
++      display: flex;
++      align-items: center;
++      justify-content: space-between;
++      width: 95%;
++      max-width: 1400px;
++    }
++    nav.green .nav-wrapper.container #topnav { display: flex; flex-wrap: nowrap; white-space: nowrap; }
++    nav.green #topnav > li { display: flex; align-items: center; height: 64px; }
++    @media only screen and (min-width: 993px) and (max-width: 1250px) {
++      nav.green #topnav li a { padding: 0 8px; font-size: 14px; }
++      nav.green #topnav li > form > div { width: 140px !important; }
++      .header-logos img { height: 42px; }
++    }
++    .header-logos {
++      display: flex;
++      align-items: center;
++      gap: 10px;
++      height: 64px;
++      flex-shrink: 0;
++      margin-right: 16px;
++    }
++    .header-logos img {
++      height: 48px;
++      width: auto;
++      display: block;
++      border-radius: 50%;
++      background: #fff;
++      box-shadow: 0 1px 3px rgba(0,0,0,0.25);
++    }
++    @media only screen and (max-width: 600px) {
++      .header-logos { height: 56px; gap: 8px; }
++      .header-logos img { height: 40px; }
++    }
++
++    /* Mobile menu button (shown below 993px, where the top menu is hidden) */
++    nav.green .menu-toggle {
++      display: none;
++      align-items: center;
++      justify-content: center;
++      width: 48px;
++      height: 48px;
++      margin: 0 -8px 0 0;
++      border-radius: 50%;
++    }
++    nav.green .menu-toggle:hover, nav.green .menu-toggle:focus { background: rgba(255,255,255,0.15); }
++    @media only screen and (max-width: 992px) {
++      nav.green .nav-wrapper.container { width: 100%; padding: 0 12px; }
++      nav.green .menu-toggle { display: flex; }
++    }
++
++    /* Mobile side menu */
++    .sidenav { width: 280px; max-width: 85vw; }
++    .sidenav-overlay { z-index: 9999998; }
++    .sidenav li > a { font-size: 16px; color: #1b5e20; }
++    .sidenav li > a:hover { background: #e8f5e9; }
++    .sidenav .sidenav-header {
++      display: flex;
++      align-items: center;
++      gap: 8px;
++      padding: 16px;
++      margin-bottom: 8px;
++      background: #4caf50;
++      line-height: normal;
++    }
++    .sidenav .sidenav-header img {
++      height: 40px; width: 40px; border-radius: 50%; background: #fff;
++    }
++    .sidenav .sidenav-header span { color: #fff; font-weight: 600; font-size: 16px; margin-left: 4px; }
++    .sidenav .sidenav-language { padding: 12px 32px; }
++    .sidenav .sidenav-language label { position: static; transform: none; font-size: 13px; color: #666; }
++    .sidenav .sidenav-language select { width: 100%; margin-top: 4px; }
++
++    /* Keep page content clear of the fixed footer */
++    body { padding-bottom: 50px; }
++    @media only screen and (max-width: 600px) {
++      footer { font-size: 14px; height: 40px; }
++      footer nav { height: 40px; line-height: 40px; }
++      body { padding-bottom: 40px; }
++    }
+     footer {
+       position: fixed;
+       bottom: 0;
+@@ -110,6 +191,13 @@
+ 
+ <nav class="green width" style="position: sticky; top: 0; z-index: 9999999; width: 100%;">
+   <div class="nav-wrapper container">
++    <div class="header-logos">
++      <img src="{% static 'home/images/logos/afif_logo.svg' %}" alt="AFIF" title="AFIF">
++      <img src="{% static 'home/images/logos/tst_logo.svg' %}" alt="TST" title="TST">
++    </div>
++    <a href="#" data-target="mobile-nav" class="sidenav-trigger menu-toggle" aria-label="{% trans "Menu" %}">
++      <svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
++    </a>
+     <ul id="topnav" class="right hide-on-med-and-down" style="align-items: center;">
+       <li><a href="{% url 'viewVatikas' %}" class="waves-effect">{% trans "Home" %}</a></li>
+       <li><a href="{% url 'about' %}" class="waves-effect">{% trans "About" %}</a></li>
+@@ -118,14 +206,13 @@
+       <li><a href="{% url 'compendium' %}" class="waves-effect">{% trans "Compendiums" %}</a></li>
+       <li><a href="{% url 'contact' %}" class="waves-effect">{% trans "Contact" %}</a></li>
+       <li>
+-        <form id="languageFormMobile" action="{% url 'set_language' %}" method="post" style="margin: 0;">
++        <form id="languageFormDesktop" action="{% url 'set_language' %}" method="post" style="margin: 0;">
+           {% csrf_token %}
+           <input type="hidden" name="next" value="{{ redirect_to }}" />
+         
+           <div style="position: relative; display: inline-block; width: 180px;">
+             <select name="language" class="browser-default language-select-stable"
+-                    id="languageSelectMobile"
+-                    onchange="document.getElementById('languageFormMobile').submit();"
++                    id="languageSelectDesktop"
+                     style="
+                       width: 100%;
+                       appearance: none;
+@@ -162,6 +249,11 @@
+ </nav>
+ 
+ <ul class="sidenav" id="mobile-nav" style="z-index: 9999999;">
++  <li class="sidenav-header">
++    <img src="{% static 'home/images/logos/afif_logo.svg' %}" alt="AFIF">
++    <img src="{% static 'home/images/logos/tst_logo.svg' %}" alt="TST">
++    <span>Poshan Vatika</span>
++  </li>
+   <li><a href="{% url 'viewVatikas' %}" class="waves-effect">{% trans "Home" %}</a></li>
+   <li><a href="{% url 'about' %}" class="waves-effect">{% trans "About" %}</a></li>
+   <li><a href="{% url 'myPoshan' %}" class="waves-effect">{% trans "My Poshanvatikas" %}</a></li>
+@@ -172,7 +264,8 @@
+     <form id="languageFormMobile" action="{% url 'set_language' %}" method="post" style="margin: 0;">
+           {% csrf_token %}
+           <input name="next" type="hidden" value="{{ redirect_to }}" />
+-          <div class="input-field" style="margin: 0;">
++          <div class="input-field sidenav-language" style="margin: 0;">
++            <label for="languageSelectMobile">{% trans "Language" %}</label>
+             <select name="language" id="languageSelectMobile" class="browser-default" style="color: #008000;">
+               {% get_language_info_list for LANGUAGES as languages %}
+               {% for language in languages %}

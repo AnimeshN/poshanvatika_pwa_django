@@ -1,0 +1,76 @@
+diff --git a/templates/home/viewVatikas.html b/templates/home/viewVatikas.html
+index 898fd09..9d333f8 100644
+--- a/templates/home/viewVatikas.html
++++ b/templates/home/viewVatikas.html
+@@ -138,6 +138,12 @@
+ .pv-stats-filter select option { color: #1b5e20; background: #fff; }
+ .pv-stats-note { font-size: 11px; color: #777; margin-top: 6px; }
+ 
++/* ---------- Map fits between the header and the footer (no page scrolling) ---------- */
++@media screen and (min-width: 601px) {
++    #container { height: calc(100vh - 100px) !important; }
++    #mapid, #side-bar { height: calc(100vh - 100px) !important; }
++}
++
+ /* ---------- Phones: map full width, sidebar becomes a slide-in panel ---------- */
+ #pv-options-btn { display: none; }
+ @media screen and (max-width: 600px) {
+@@ -250,6 +256,12 @@
+ }
+ .leaflet-container a.leaflet-popup-close-button:hover { background: rgba(255,255,255,0.35); }
+ .leaflet-popup-tip { box-shadow: none !important; }
++/* Popup opened below its marker (no room above): tip points up */
++.leaflet-popup.pv-popup-below { margin-bottom: 0; }
++.leaflet-popup.pv-popup-below .leaflet-popup-tip-container {
++    top: -20px; bottom: auto; margin-top: 0; transform: rotate(180deg);
++}
++.leaflet-popup.pv-popup-below .leaflet-popup-tip { background: #1b5e20; }
+ 
+ /* Selected marker */
+ .vatika-marker-shell.pv-selected .vatika-green-dot {
+@@ -1570,9 +1582,44 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
+       popup.options.minWidth = Math.max(200, Math.min(300, size.x - 70));
+       popup.options.maxHeight = Math.max(220, Math.round(size.y * 0.62));
+       popup.options.autoPan = true;
+-      popup.options.autoPanPaddingTopLeft = L.point(size.x < 600 ? 60 : 16, 70);
++      popup.options.autoPanPaddingTopLeft = L.point(size.x < 600 ? 60 : 16, size.x < 600 ? 70 : 16);
+       popup.options.autoPanPaddingBottomRight = L.point(16, 24);
++      popup.options.pvSmartPlacement = true;
+     }
++
++    // Open the popup below the marker when there is no room above it, so the
++    // map doesn't have to slide down to make room (top-most markers).
++    // Long popups are also capped to the free space, so the map never has to move up or down.
++    var GAP = 20, MARKER_HALF = 13, BOTTOM_PAD = 24;
++    function topPad(map) { return map.getSize().x < 600 ? 70 : 16; }
++    function room(popup) {
++      var map = popup._map;
++      var y = map.latLngToContainerPoint(popup._latlng).y;
++      return {
++        above: y - MARKER_HALF - GAP - topPad(map),
++        below: map.getSize().y - y - MARKER_HALF - GAP - BOTTOM_PAD
++      };
++    }
++    var baseUpdateLayout = L.Popup.prototype._updateLayout;
++    L.Popup.prototype._updateLayout = function () {
++      if (this._map && this._latlng && this.options.pvSmartPlacement) {
++        var r = room(this);
++        var cap = Math.round(this._map.getSize().y * 0.62);
++        this.options.maxHeight = Math.max(160, Math.min(cap, Math.max(r.above, r.below) - 4));
++      }
++      return baseUpdateLayout.apply(this, arguments);
++    };
++    var baseUpdatePosition = L.Popup.prototype._updatePosition;
++    L.Popup.prototype._updatePosition = function () {
++      if (this._map && this._container && this.options.pvSmartPlacement) {
++        var h = this._container.offsetHeight;
++        var r = room(this);
++        var below = h > r.above && r.below > r.above;
++        this.options.offset = below ? L.point(0, h + MARKER_HALF + GAP + 2) : L.point(0, 7);
++        L.DomUtil[below ? 'addClass' : 'removeClass'](this._container, 'pv-popup-below');
++      }
++      return baseUpdatePosition.apply(this, arguments);
++    };
+     function preparePopups() {
+       function visit(layer) {
+         if (layer.eachLayer && !layer.getPopup) { layer.eachLayer(visit); return; }

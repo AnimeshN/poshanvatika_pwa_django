@@ -125,6 +125,154 @@
     gap: 7px;
 }
 
+/* ---------- Year-wise / state-wise statistics ---------- */
+#legend .nav-tabs .nav-link { padding: 6px 10px; font-size: 13px; }
+.pv-stats-table { width: 100%; font-size: 13px; margin: 8px 0 0; }
+.pv-stats-table th, .pv-stats-table td { padding: 5px 6px; border-bottom: 1px solid #eee; }
+.pv-stats-table th { color: #1b5e20; font-weight: 600; background: #f1f8e9; }
+.pv-stats-table td.num, .pv-stats-table th.num { text-align: right; white-space: nowrap; }
+.pv-stats-table tr.total td { font-weight: 600; border-top: 2px solid #c5e1a5; }
+.pv-bar { height: 6px; background: #a5d6a7; border-radius: 3px; margin-top: 3px; }
+.pv-stats-filter { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; }
+.pv-stats-filter select { display: block; width: auto; height: 30px; padding: 0 8px; border: 1px solid #c8e6c9; border-radius: 4px; color: #1b5e20; background: #fff; font-size: 13px; }
+.pv-stats-filter select option { color: #1b5e20; background: #fff; }
+.pv-stats-note { font-size: 11px; color: #777; margin-top: 6px; }
+
+/* ---------- Map fits between the header and the footer (no page scrolling) ---------- */
+@media screen and (min-width: 601px) {
+    #container { height: calc(100vh - 100px) !important; }
+    #mapid, #side-bar { height: calc(100vh - 100px) !important; }
+}
+
+/* ---------- Phones: map full width, sidebar becomes a slide-in panel ---------- */
+#pv-options-btn { display: none; }
+@media screen and (max-width: 600px) {
+    #container { margin-left: 0 !important; height: calc(100vh - 86px) !important; }
+    #mapid { height: calc(100vh - 86px) !important; }
+    #side-bar {
+        display: block !important;
+        position: fixed;
+        top: 56px;
+        left: 0;
+        bottom: 30px;
+        width: 82vw;
+        max-width: 300px;
+        z-index: 1001;
+        overflow-y: auto;
+        background: #fff;
+        padding: 0 12px 16px;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.25);
+        transform: translateX(-105%);
+        transition: transform .25s ease;
+    }
+    #side-bar.pv-open { transform: translateX(0); }
+    #pv-options-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        position: fixed;
+        top: 66px;
+        left: 56px;
+        z-index: 1000;
+        height: 36px;
+        padding: 0 14px;
+        border: none;
+        border-radius: 18px;
+        background: #fff;
+        color: #1b5e20;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 1px 5px rgba(0,0,0,0.3);
+    }
+    #legend {
+        left: 8px !important;
+        right: 8px !important;
+        bottom: 38px !important;
+        width: auto !important;
+        max-width: none !important;
+    }
+    #legend > div { max-height: 45vh !important; }
+    #show-legend-btn { bottom: 38px !important; }
+}
+
+
+/* ================= Map & popup polish ================= */
+#mapid { background: #e8efe6; }
+.leaflet-container { font-family: 'Poppins', sans-serif; }
+.leaflet-bar a, .leaflet-control-layers-toggle { border-radius: 8px !important; }
+.leaflet-bar { border: none !important; border-radius: 10px !important; box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important; overflow: hidden; }
+.leaflet-control-layers { border: none !important; border-radius: 10px !important; box-shadow: 0 2px 8px rgba(0,0,0,0.25) !important; }
+
+/* Popups: card look, always fit inside the map and scroll when long */
+.leaflet-popup-content-wrapper {
+    padding: 0 !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25) !important;
+}
+/* Leaflet sizes popups itself; drop the old fixed 200x400 box */
+#mapid .leaflet-popup-content,
+#mapid .another-popup .leaflet-popup-content-wrapper .leaflet-popup-content {
+    margin: 0;
+    width: auto;
+    height: auto;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.leaflet-popup-scrolled { border: none !important; }
+.pv-popup-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 40px 12px 16px;
+    background: linear-gradient(90deg, #1b5e20, #43a047);
+    color: #fff; font-weight: 600; font-size: 15px;
+    position: sticky; top: 0; z-index: 2;
+}
+.pv-popup-head .pv-dot { width: 10px; height: 10px; border-radius: 50%; background: #c5e1a5; flex: 0 0 10px; }
+.pv-popup-body { padding: 10px 14px 12px; }
+.leaflet-popup-content table {
+    width: 100% !important; margin: 0 !important; border: none !important;
+    border-collapse: collapse; font-size: 13px !important; background: transparent !important;
+}
+.leaflet-popup-content table tr { background: transparent !important; }
+.leaflet-popup-content table th,
+.leaflet-popup-content table td {
+    padding: 6px 4px !important; border: none !important;
+    border-bottom: 1px solid #edf2ec !important;
+    vertical-align: top; font-weight: 400; text-align: left;
+}
+.leaflet-popup-content table tr > :first-child { color: #2e7d32; font-weight: 600; width: 42%; padding-right: 10px !important; }
+.leaflet-popup-content table tr:last-child > * { border-bottom: none !important; }
+.leaflet-popup-content img {
+    display: block; width: 100% !important; max-width: 100% !important;
+    height: auto !important; max-height: 180px; object-fit: cover;
+    border: none !important; border-radius: 10px; margin: 4px 0 8px;
+}
+.leaflet-popup-content br { display: none; }
+.leaflet-container a.leaflet-popup-close-button {
+    top: 8px !important; right: 8px !important; z-index: 3;
+    width: 26px !important; height: 26px !important; line-height: 24px !important;
+    border-radius: 50%; background: rgba(255,255,255,0.2); color: #fff !important;
+    font-size: 18px !important; text-align: center; padding: 0 !important;
+}
+.leaflet-container a.leaflet-popup-close-button:hover { background: rgba(255,255,255,0.35); }
+.leaflet-popup-tip { box-shadow: none !important; }
+/* Popup opened below its marker (no room above): tip points up */
+.leaflet-popup.pv-popup-below { margin-bottom: 0; }
+.leaflet-popup.pv-popup-below .leaflet-popup-tip-container {
+    top: -20px; bottom: auto; margin-top: 0; transform: rotate(180deg);
+}
+.leaflet-popup.pv-popup-below .leaflet-popup-tip { background: #1b5e20; }
+
+/* Selected marker */
+.vatika-marker-shell.pv-selected .vatika-green-dot {
+    background-color: #ff8f00;
+    box-shadow: 0 0 0 6px rgba(255,143,0,0.3), 0 1px 4px rgba(0,0,0,0.5);
+}
+.vatika-marker-shell:hover .vatika-green-dot { box-shadow: 0 0 0 5px rgba(40,167,69,0.3), 0 1px 4px rgba(0,0,0,0.5); }
+
+/* Reset view button */
+.pv-reset-view a { display: flex !important; align-items: center; justify-content: center; width: 34px !important; height: 34px !important; background: #fff; }
+
 .afif-green-dot {
     display: inline-block;
     flex: 0 0 12px;
@@ -149,28 +297,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+<button type="button" id="pv-options-btn" aria-controls="side-bar" aria-expanded="false">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+  {% trans "Forms & Login" %}
+</button>
 <div id="container" style="display: flex; height: 100vh; width: 100%; margin-left:10px;">
   <div id="side-bar">
     <!-- Sidebar content here -->
     <ul id="mobile-nav">
       <br>
-      <li><a class="subheader">{% trans "Select Language" %} </a></li>
-        <form id="languageFormMobile" action="{% url 'set_language' %}" method="post" style="margin: 0;">
-          {% csrf_token %}
-          <input name="next" type="hidden" value="{{ redirect_to }}" />
-          <div class="input-field" style="margin: 0;">
-            <select name="language" id="languageSelectMobile" class="browser-default" style="color: #008000;">
-              {% get_language_info_list for LANGUAGES as languages %}
-              {% for language in languages %}
-                <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected="selected"{% endif %}>
-                  {{ language.name_local }} ({{ language.code }})
-                </option>
-              {% endfor %}
-            </select>
-            <!-- <i class="material-icons right" >arrow_drop_down</i> -->
-          </div>
-        </form>
-      </li>
+      <!-- Language picker moved to the top-right corner of the header -->
       
       <br>
       {% if user.is_authenticated %}
@@ -233,7 +369,13 @@ Show Statistics
         <a class="nav-link" id="poshna-tab" data-toggle="tab" href="#poshna" role="tab" aria-controls="poshna" aria-selected="true">All PoshnaVatikas</a>
       </li> -->
       <li class="nav-item">
-        <a class="nav-link active" id="afif-tab" data-toggle="tab" href="#afif" role="tab" aria-controls="afif" aria-selected="false">AFIF</a>
+        <a class="nav-link active" id="afif-tab" data-toggle="tab" href="#afif" role="tab" aria-controls="afif" aria-selected="true">OKGN</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="year-tab" data-toggle="tab" href="#stats-year" role="tab" aria-controls="stats-year" aria-selected="false">{% trans "By year" %}</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" id="state-tab" data-toggle="tab" href="#stats-state" role="tab" aria-controls="stats-state" aria-selected="false">{% trans "By state" %}</a>
       </li>
     </ul>
     <!-- Tab content -->
@@ -242,15 +384,61 @@ Show Statistics
       <div class="tab-pane fade show active" id="afif" role="tabpanel" aria-labelledby="afif-tab">
         <div class="afif-legend">
           <span class="afif-green-dot"></span>
-          <span>AFIF Total Vatikas : {{ vatikascount }}</span>
+          <span>Total OKGN : {{ vatikascount }}</span>
       </div>
-        <ul>
-          <!-- <li>Total Kobo PoshanVatikas: {{ kobo2vatiakscount }}</li> -->
-          {% for entry in kobo2vatiakscount %}
-          
-            <li>Year: {{ entry.year }}, AFIF added: {{ entry.count }}</li>
-          {% endfor %}
-        </ul>
+        {% if stats_total %}
+        <p class="pv-stats-note" style="font-size: 13px; color: #444;">
+          {% blocktrans count n=stats_by_state|length %}Spread across {{ n }} state{% plural %}Spread across {{ n }} states{% endblocktrans %}.
+          {% trans "See the By year and By state tabs for the breakdown." %}
+        </p>
+        {% endif %}
+      </div>
+
+      <!-- Year-wise statistics -->
+      <div class="tab-pane fade" id="stats-year" role="tabpanel" aria-labelledby="year-tab">
+        {% if stats_by_year %}
+        <table class="pv-stats-table">
+          <thead><tr><th>{% trans "Year" %}</th><th class="num">{% trans "Vatikas added" %}</th></tr></thead>
+          <tbody>
+            {% for entry in stats_by_year %}
+            <tr>
+              <td>{% if entry.year %}{{ entry.year }}{% else %}{% trans "Unknown" %}{% endif %}</td>
+              <td class="num">{{ entry.count }}</td>
+            </tr>
+            {% endfor %}
+            <tr class="total"><td>{% trans "Total" %}</td><td class="num">{{ stats_total }}</td></tr>
+          </tbody>
+        </table>
+        {% else %}
+        <p class="pv-stats-note">{% trans "No data yet." %}</p>
+        {% endif %}
+      </div>
+
+      <!-- State-wise statistics (filter by year) -->
+      <div class="tab-pane fade" id="stats-state" role="tabpanel" aria-labelledby="state-tab">
+        {% if stats_by_state %}
+        <div class="pv-stats-filter">
+          <label for="pv-state-year">{% trans "Year" %}</label>
+          <select id="pv-state-year" class="browser-default">
+            <option value="">{% trans "All years" %}</option>
+            {% for entry in stats_by_year %}
+            <option value="{{ entry.year }}">{% if entry.year %}{{ entry.year }}{% else %}{% trans "Unknown" %}{% endif %}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <table class="pv-stats-table">
+          <thead><tr><th>{% trans "State" %}</th><th class="num">{% trans "Vatikas" %}</th></tr></thead>
+          <tbody id="pv-state-rows">
+            {% for entry in stats_by_state %}
+            <tr><td>{{ entry.state }}</td><td class="num">{{ entry.count }}</td></tr>
+            {% endfor %}
+            <tr class="total"><td>{% trans "Total" %}</td><td class="num">{{ stats_total }}</td></tr>
+          </tbody>
+        </table>
+        {{ stats_by_year_state|json_script:"pv-year-state-data" }}
+        {% else %}
+        <p class="pv-stats-note">{% trans "No data yet." %}</p>
+        {% endif %}
       </div>
       <!-- PoshnaVatikas tab -->
       <div class="tab-pane fade" id="poshna" role="tabpanel" aria-labelledby="poshna-tab">
@@ -395,7 +583,8 @@ Show Statistics
     }
 );
 
-document.getElementById('view-sarkari-vatikas').addEventListener('click', function(event) {
+var sarkariLink = document.getElementById('view-sarkari-vatikas');
+if (sarkariLink) sarkariLink.addEventListener('click', function(event) {
     event.preventDefault(); // Prevent default link behavior
 
     // Toggle visibility of mahaSchools layer
@@ -688,7 +877,7 @@ document.getElementById('view-sarkari-vatikas').addEventListener('click', functi
   // marker.on('mouseout', function (e) {
   //       this.openPopup(e.latlng);
   // });
-  marker.on('click', function (e) {
+  if (typeof marker !== 'undefined') marker.on('click', function (e) {
         this.openPopup(e.latlng);
   });
 
@@ -1289,7 +1478,7 @@ mymap.on('click', function(e) {
         "Maharashtra Highways":mahaHighways,
         "Maharashtra Schools":mahaSchools,
         // "PoshanVatikas": poshanlayerGroup,
-        "AFIF": poshanlayerGroup3,
+        "OKGN": poshanlayerGroup3,
         "Poshanvatikas(Kobo form)":poshanlayerGroup2,
         // "Self Consumption Vatiaks":selfconvatikaslayerGroup,
         // "Selling Surplus Vatikas":sellsurpluslayerGroup
@@ -1338,5 +1527,207 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
   new CloseControl({ position: 'topleft' }).addTo(mymap);
   </script>
 
+
+<script>
+  // ---------- Map: keep it visible and make popups fit ----------
+  (function () {
+    if (typeof mymap === 'undefined') return;
+    var homeView = { center: mymap.getCenter(), zoom: mymap.getZoom() };
+
+    // Leaflet must re-measure the map whenever its box changes size (fonts, CSS
+    // loaded later, sidebar/stats toggles, rotating a phone). Without this, parts
+    // of the map turn blank after a popup pans the map.
+    var resizeTimer;
+    function refreshMapSize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { mymap.invalidateSize({ pan: false }); }, 120);
+    }
+    window.addEventListener('resize', refreshMapSize);
+    window.addEventListener('orientationchange', refreshMapSize);
+    window.addEventListener('load', refreshMapSize);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshMapSize);
+    setTimeout(refreshMapSize, 600);
+    if (window.ResizeObserver) new ResizeObserver(refreshMapSize).observe(document.getElementById('mapid'));
+    ['show-legend-btn', 'pv-options-btn'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', refreshMapSize);
+    });
+
+    // Popups: card layout with a title, sized to fit the map, scroll when long.
+    // Done before any popup opens, so Leaflet pans the map to the right size.
+    function popupTitle(holder) {
+      var title = '';
+      holder.querySelectorAll('tr').forEach(function (tr) {
+        var cells = tr.querySelectorAll('th, td');
+        if (!title && cells.length >= 2) {
+          var label = cells[0].textContent.toLowerCase();
+          if (/name|owner|organi[sz]ation|beneficiary/.test(label)) title = cells[1].textContent.trim();
+        }
+      });
+      return title || 'PoshanVatika';
+    }
+    function decorate(content) {
+      if (typeof content !== 'string' || content.indexOf('pv-popup-head') !== -1) return content;
+      var holder = document.createElement('div');
+      holder.innerHTML = content;
+      var head = document.createElement('div');
+      head.className = 'pv-popup-head';
+      head.innerHTML = '<span class="pv-dot"></span><span></span>';
+      head.lastChild.textContent = popupTitle(holder);
+      return head.outerHTML + '<div class="pv-popup-body">' + holder.innerHTML + '</div>';
+    }
+    function fitPopup(popup) {
+      var size = mymap.getSize();
+      popup.options.maxWidth = Math.max(220, Math.min(360, size.x - 60));
+      popup.options.minWidth = Math.max(200, Math.min(300, size.x - 70));
+      popup.options.maxHeight = Math.max(220, Math.round(size.y * 0.62));
+      popup.options.autoPan = true;
+      popup.options.autoPanPaddingTopLeft = L.point(size.x < 600 ? 60 : 16, size.x < 600 ? 70 : 16);
+      popup.options.autoPanPaddingBottomRight = L.point(16, 24);
+      popup.options.pvSmartPlacement = true;
+    }
+
+    // Open the popup below the marker when there is no room above it, so the
+    // map doesn't have to slide down to make room (top-most markers).
+    // Long popups are also capped to the free space, so the map never has to move up or down.
+    var GAP = 20, MARKER_HALF = 13, BOTTOM_PAD = 24;
+    function topPad(map) { return map.getSize().x < 600 ? 70 : 16; }
+    function room(popup) {
+      var map = popup._map;
+      var y = map.latLngToContainerPoint(popup._latlng).y;
+      return {
+        above: y - MARKER_HALF - GAP - topPad(map),
+        below: map.getSize().y - y - MARKER_HALF - GAP - BOTTOM_PAD
+      };
+    }
+    var baseUpdateLayout = L.Popup.prototype._updateLayout;
+    L.Popup.prototype._updateLayout = function () {
+      if (this._map && this._latlng && this.options.pvSmartPlacement) {
+        var r = room(this);
+        var cap = Math.round(this._map.getSize().y * 0.62);
+        this.options.maxHeight = Math.max(160, Math.min(cap, Math.max(r.above, r.below) - 4));
+      }
+      return baseUpdateLayout.apply(this, arguments);
+    };
+    var baseUpdatePosition = L.Popup.prototype._updatePosition;
+    L.Popup.prototype._updatePosition = function () {
+      if (this._map && this._container && this.options.pvSmartPlacement) {
+        var h = this._container.offsetHeight;
+        var r = room(this);
+        var below = h > r.above && r.below > r.above;
+        this.options.offset = below ? L.point(0, h + MARKER_HALF + GAP + 2) : L.point(0, 7);
+        L.DomUtil[below ? 'addClass' : 'removeClass'](this._container, 'pv-popup-below');
+      }
+      return baseUpdatePosition.apply(this, arguments);
+    };
+    function preparePopups() {
+      function visit(layer) {
+        if (layer.eachLayer && !layer.getPopup) { layer.eachLayer(visit); return; }
+        var popup = layer.getPopup && layer.getPopup();
+        if (!popup) return;
+        fitPopup(popup);
+        var c = popup.getContent();
+        var d = decorate(c);
+        if (d !== c) popup.setContent(d);
+      }
+      mymap.eachLayer(visit);
+    }
+    preparePopups();
+    window.addEventListener('resize', function () { setTimeout(preparePopups, 200); });
+
+    var selected = null;
+    mymap.on('popupopen', function (e) {
+      var popup = e.popup;
+      // popups created later (e.g. school markers) get the same treatment
+      if (popup.options.minWidth < 200) {
+        fitPopup(popup);
+        var c = popup.getContent(), d = decorate(c);
+        if (d !== c) popup.setContent(d); else popup.update();
+      }
+      if (selected) L.DomUtil.removeClass(selected, 'pv-selected');
+      var src = popup._source;
+      selected = src && src._icon ? src._icon : null;
+      if (selected) L.DomUtil.addClass(selected, 'pv-selected');
+    });
+    mymap.on('popupclose', function () {
+      if (selected) L.DomUtil.removeClass(selected, 'pv-selected');
+      selected = null;
+      refreshMapSize();
+    });
+
+    // "Reset view" button under the zoom buttons
+    var ResetControl = L.Control.extend({
+      options: { position: 'topleft' },
+      onAdd: function () {
+        var box = L.DomUtil.create('div', 'leaflet-bar leaflet-control pv-reset-view');
+        var a = L.DomUtil.create('a', '', box);
+        a.href = '#'; a.title = 'Reset view'; a.setAttribute('role', 'button');
+        a.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="#2e7d32" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg>';
+        L.DomEvent.on(a, 'click', function (ev) {
+          L.DomEvent.preventDefault(ev); L.DomEvent.stopPropagation(ev);
+          mymap.closePopup();
+          mymap.setView(homeView.center, homeView.zoom);
+        });
+        return box;
+      }
+    });
+    new ResetControl().addTo(mymap);
+  })();
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Phones: slide-in panel for the sidebar (forms, login)
+    var optionsBtn = document.getElementById('pv-options-btn');
+    var sideBar = document.getElementById('side-bar');
+    if (optionsBtn && sideBar) {
+      optionsBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var open = sideBar.classList.toggle('pv-open');
+        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', function (e) {
+        if (sideBar.classList.contains('pv-open') && !sideBar.contains(e.target)) {
+          sideBar.classList.remove('pv-open');
+          optionsBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    // Phones: start with the statistics box collapsed so the map is visible
+    var legend = document.getElementById('legend');
+    var showLegendBtn = document.getElementById('show-legend-btn');
+    if (legend && showLegendBtn && window.matchMedia('(max-width: 600px)').matches) {
+      legend.style.display = 'none';
+      showLegendBtn.style.display = 'block';
+    }
+
+    // State-wise table: filter by year
+    var yearSelect = document.getElementById('pv-state-year');
+    var dataEl = document.getElementById('pv-year-state-data');
+    var rowsEl = document.getElementById('pv-state-rows');
+    if (yearSelect && dataEl && rowsEl) {
+      var byYear = JSON.parse(dataEl.textContent);
+      var allRows = rowsEl.innerHTML;
+      yearSelect.addEventListener('change', function () {
+        if (!this.value) { rowsEl.innerHTML = allRows; return; }
+        var list = byYear[this.value] || [];
+        var total = 0;
+        rowsEl.innerHTML = '';
+        list.forEach(function (item) {
+          total += item.count;
+          var tr = document.createElement('tr');
+          var td1 = document.createElement('td'); td1.textContent = item.state;
+          var td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = item.count;
+          tr.appendChild(td1); tr.appendChild(td2); rowsEl.appendChild(tr);
+        });
+        var trT = document.createElement('tr'); trT.className = 'total';
+        var a = document.createElement('td'); a.textContent = '{% trans "Total" as total_label %}{{ total_label|escapejs }}';
+        var b = document.createElement('td'); b.className = 'num'; b.textContent = total;
+        trT.appendChild(a); trT.appendChild(b); rowsEl.appendChild(trT);
+      });
+    }
+  });
+</script>
 
 {% endblock map%}

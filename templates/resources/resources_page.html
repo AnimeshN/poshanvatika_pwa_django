@@ -2,14 +2,18 @@
 {% load wagtailcore_tags %}
 {% block extra_css%}
 <style>
-    iframe,img{
+    .pv-resources iframe, .pv-resources img {
         width: 400px;
+        max-width: 100%;
         height: 300px;
+    }
+    @media only screen and (max-width: 600px) {
+        .pv-resources iframe, .pv-resources img { height: 220px; }
     }
 </style>
 {% endblock %}
 {% block content %}
-<div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+<div class="pv-resources" style="display: flex; justify-content: center; align-items: center; flex-direction: column; padding: 0 12px;">
     {% for block in page.content %}
         {% include_block block %} 
     {% endfor %} 

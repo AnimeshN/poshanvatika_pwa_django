@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="TST logo (placeholder)">
+  <!-- Placeholder logo for TST. Replace this file with the real logo (keep the same file name). -->
+  <circle cx="60" cy="60" r="58" fill="#ffffff"/>
+  <circle cx="60" cy="60" r="52" fill="none" stroke="#e65100" stroke-width="4"/>
+  <circle cx="60" cy="40" r="12" fill="#fb8c00"/>
+  <g stroke="#fb8c00" stroke-width="3" stroke-linecap="round">
+    <line x1="60" y1="20" x2="60" y2="16"/><line x1="40" y1="40" x2="36" y2="40"/><line x1="80" y1="40" x2="84" y2="40"/>
+    <line x1="46" y1="26" x2="43" y2="23"/><line x1="74" y1="26" x2="77" y2="23"/>
+  </g>
+  <text x="60" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#e65100" letter-spacing="2">TST</text>
+</svg>

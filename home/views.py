@@ -254,6 +254,46 @@ def viewAFIFVatikas(request):
     context = {'vatikas2': vatikas2,'vatikascount':vatikascount,'view_name': view_name,'is_view_AFIF_Vatikas': view_name == 'viewAFIFVatikas' }
     return render(request, 'home/viewVatikas.html', context )
 
+def _clean_state_name(raw):
+    """Normalise state names from the Kobo form, e.g. 'andhra_pradesh ' -> 'Andhra Pradesh'."""
+    name = ' '.join((raw or '').replace('_', ' ').split())
+    return name.title() if name else str(_('Not specified'))
+
+
+def _vatika_year_state_stats():
+    """Year-wise and state-wise counts of AFIF PoshanVatikas.
+
+    Counts every row of UploadPictureModel, the same table as the "AFIF Total Vatikas"
+    figure (vatikascount), so the year-wise and state-wise totals always add up to it.
+    Rows with no submission date are shown as year "Unknown"; rows with no state as
+    "Not specified".
+    """
+    rows = (UploadPictureModel.objects
+            .annotate(year=ExtractYear('submission_date'))
+            .values('year', 'state')
+            .annotate(count=Count('*')))
+
+    by_year, by_state, by_year_state = {}, {}, {}
+    for row in rows:
+        year = row['year'] or 0
+        state = _clean_state_name(row['state'])
+        count = row['count']
+        by_year[year] = by_year.get(year, 0) + count
+        by_state[state] = by_state.get(state, 0) + count
+        year_states = by_year_state.setdefault(str(year), {})
+        year_states[state] = year_states.get(state, 0) + count
+
+    def sorted_states(counts):
+        return [{'state': k, 'count': v} for k, v in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+    return {
+        'stats_total': sum(by_year.values()),
+        'stats_by_year': [{'year': y, 'count': c} for y, c in sorted(by_year.items(), reverse=True)],
+        'stats_by_state': sorted_states(by_state),
+        'stats_by_year_state': {y: sorted_states(c) for y, c in by_year_state.items()},
+    }
+
+
 def viewVatikas(request):
     wells = UploadWellPictureModel.objects.all()
     view_name = 'viewVatikas'
@@ -275,6 +315,7 @@ def viewVatikas(request):
     sellsurp = PoshanFormInformation.objects.filter(level_nutri_garden='selling_surplus')
     sellsurpcount = sellsurp.count()
     context = {'vatikas1': vatikas1,'vatikas2': vatikas2, 'vatikas':vatikas,'selfcons':selfcons,'sellsurp':sellsurp,'vatikas3':vatikas3,'vatikas3a':vatikas3a,'vatikascount':vatikascount,'onlinevatikascount':onlinevatikascount,'kobovatiakscount':kobovatiakscount,'AFIF_yearly_counts':AFIF_yearly_counts,'selfconscount':selfconscount,'sellsurpcount':sellsurpcount,'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas' }
+    context.update(_vatika_year_state_stats())
     # context = {'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas','vatikascount':vatikascount,'vatikas3a':vatikas3a,'kobo2vatiakscount':kobo2vatiakscount}
     return render(request, 'home/viewVatikas.html', context )
     # return render(request, 'map/map.html', context)

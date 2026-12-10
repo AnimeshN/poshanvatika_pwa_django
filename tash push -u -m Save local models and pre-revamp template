@@ -1,0 +1,12 @@
+[1mdiff --git a/home/models.py b/home/models.py[m
+[1mindex f108e40..02db057 100644[m
+[1m--- a/home/models.py[m
+[1m+++ b/home/models.py[m
+[36m@@ -494,7 +494,6 @@[m [mclass KoboPoshan(models.Model):[m
+     def __str__(self):[m
+         return self.organization[m
+ [m
+[31m-from django.db import models[m
+ [m
+ class KoboPoshan2(models.Model):[m
+     owner = models.CharField(max_length=255, blank=True, null=True)[m

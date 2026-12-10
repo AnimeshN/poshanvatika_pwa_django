@@ -1,0 +1,23 @@
+diff --git a/home/views.py b/home/views.py
+index 9277538..b6cb777 100644
+--- a/home/views.py
++++ b/home/views.py
+@@ -261,9 +261,15 @@ def _clean_state_name(raw):
+ 
+ 
+ def _vatika_year_state_stats():
+-    """Year-wise and state-wise counts of AFIF PoshanVatikas (KoboPoshan2, the AFIF Kobo form)."""
+-    rows = (KoboPoshan2.objects
+-            .annotate(year=ExtractYear('endtime1'))
++    """Year-wise and state-wise counts of AFIF PoshanVatikas.
++
++    Counts every row of UploadPictureModel, the same table as the "AFIF Total Vatikas"
++    figure (vatikascount), so the year-wise and state-wise totals always add up to it.
++    Rows with no submission date are shown as year "Unknown"; rows with no state as
++    "Not specified".
++    """
++    rows = (UploadPictureModel.objects
++            .annotate(year=ExtractYear('submission_date'))
+             .values('year', 'state')
+             .annotate(count=Count('*')))
+ 
