@@ -1,0 +1,575 @@
+diff --git a/home/views.py b/home/views.py
+index b8106dc..9277538 100644
+--- a/home/views.py
++++ b/home/views.py
+@@ -254,6 +254,40 @@ def viewAFIFVatikas(request):
+     context = {'vatikas2': vatikas2,'vatikascount':vatikascount,'view_name': view_name,'is_view_AFIF_Vatikas': view_name == 'viewAFIFVatikas' }
+     return render(request, 'home/viewVatikas.html', context )
+ 
++def _clean_state_name(raw):
++    """Normalise state names from the Kobo form, e.g. 'andhra_pradesh ' -> 'Andhra Pradesh'."""
++    name = ' '.join((raw or '').replace('_', ' ').split())
++    return name.title() if name else str(_('Not specified'))
++
++
++def _vatika_year_state_stats():
++    """Year-wise and state-wise counts of AFIF PoshanVatikas (KoboPoshan2, the AFIF Kobo form)."""
++    rows = (KoboPoshan2.objects
++            .annotate(year=ExtractYear('endtime1'))
++            .values('year', 'state')
++            .annotate(count=Count('*')))
++
++    by_year, by_state, by_year_state = {}, {}, {}
++    for row in rows:
++        year = row['year'] or 0
++        state = _clean_state_name(row['state'])
++        count = row['count']
++        by_year[year] = by_year.get(year, 0) + count
++        by_state[state] = by_state.get(state, 0) + count
++        year_states = by_year_state.setdefault(str(year), {})
++        year_states[state] = year_states.get(state, 0) + count
++
++    def sorted_states(counts):
++        return [{'state': k, 'count': v} for k, v in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
++
++    return {
++        'stats_total': sum(by_year.values()),
++        'stats_by_year': [{'year': y, 'count': c} for y, c in sorted(by_year.items(), reverse=True)],
++        'stats_by_state': sorted_states(by_state),
++        'stats_by_year_state': {y: sorted_states(c) for y, c in by_year_state.items()},
++    }
++
++
+ def viewVatikas(request):
+     wells = UploadWellPictureModel.objects.all()
+     view_name = 'viewVatikas'
+@@ -275,6 +309,7 @@ def viewVatikas(request):
+     sellsurp = PoshanFormInformation.objects.filter(level_nutri_garden='selling_surplus')
+     sellsurpcount = sellsurp.count()
+     context = {'vatikas1': vatikas1,'vatikas2': vatikas2, 'vatikas':vatikas,'selfcons':selfcons,'sellsurp':sellsurp,'vatikas3':vatikas3,'vatikas3a':vatikas3a,'vatikascount':vatikascount,'onlinevatikascount':onlinevatikascount,'kobovatiakscount':kobovatiakscount,'AFIF_yearly_counts':AFIF_yearly_counts,'selfconscount':selfconscount,'sellsurpcount':sellsurpcount,'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas' }
++    context.update(_vatika_year_state_stats())
+     # context = {'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas','vatikascount':vatikascount,'vatikas3a':vatikas3a,'kobo2vatiakscount':kobo2vatiakscount}
+     return render(request, 'home/viewVatikas.html', context )
+     # return render(request, 'map/map.html', context)
+diff --git a/templates/home/about.html b/templates/home/about.html
+index 9fcb447..1b7eb7c 100644
+--- a/templates/home/about.html
++++ b/templates/home/about.html
+@@ -8,7 +8,7 @@
+   <!-- content -->
+   <div style="height: 20px;"></div>
+   <center>
+-  <div style="width:1000px; font-size: 16px;">
++  <div class="pv-page" style="font-size: 16px; text-align: left;">
+     <h5 class="center">About Poshan Vatika</h5>
+     <p>Posha Vatika means that small piece of land where the people of the house grow vegetables to make sure that all in the family specially children and women should not become victim of mal-nutrition. The main objective is to ensure supply of nutrition through organically home grown vegetables and fruits simultaneously ensuring that the soil must also remain healthy.</p>
+     <p>CommunityGIS is a platform for community for a spatial data infrastructure. This consists of frontend described below and backend which is geonode (visit).Primary objective of communitygis is to provide educational platform for learners to learn about spatial information and learn how these modern tools can be used to solve real life problems. As a platform it is for people who range from those who can contribute data (mobile based point data collection to digitization of published maps) to those who can analyse the data to infer useful social knowledge. It is a digital way to collect, aggregate , access , analyse data and finally provide decision support to the community manipulate reality.
+diff --git a/templates/home/base.html b/templates/home/base.html
+index de5f867..14d9a63 100755
+--- a/templates/home/base.html
++++ b/templates/home/base.html
+@@ -253,6 +253,29 @@
+       body { padding-bottom: 30px; }
+     }
+ 
++    /* ================= Page content: responsive defaults for every page ================= */
++    html { -webkit-text-size-adjust: 100%; }
++    .pv-content { overflow-x: hidden; }
++    .pv-content img, .pv-content video, .pv-content iframe, .pv-content embed, .pv-content object {
++      max-width: 100%;
++    }
++    /* Leaflet maps need their tiles and markers at natural size */
++    .pv-content .leaflet-container img { max-width: none !important; }
++    /* Reusable centered page column: use class="pv-page" instead of a fixed width */
++    .pv-page { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 16px; }
++    /* Wide tables scroll sideways instead of stretching the page (wrapper added by script below) */
++    .pv-table-scroll { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
++    .pv-content input, .pv-content select, .pv-content textarea { max-width: 100%; }
++    @media only screen and (max-width: 600px) {
++      .pv-content .container { width: 92%; }
++      .pv-content h3 { font-size: 1.9rem; }
++      .pv-content h4 { font-size: 1.6rem; }
++      .pv-content h5 { font-size: 1.3rem; }
++      .pv-content p, .pv-content li { word-wrap: break-word; overflow-wrap: anywhere; }
++      .pv-content .btn-large { max-width: 100%; }
++      .pv-content .modal { width: 94% !important; max-height: 85% !important; }
++    }
++
+     /* ================= Other page rules (unchanged) ================= */
+     div a { font-size: 18px; }
+     #dropdown1 li a, #dropdown li a {
+@@ -337,6 +360,15 @@
+       M.FormSelect.init(selectEl);
+     });
+ 
++    // Let wide tables (outside maps and popups) scroll sideways on small screens
++    document.querySelectorAll('.pv-content table').forEach(function(table) {
++      if (table.closest('.leaflet-container, .pv-table-scroll, #legend')) return;
++      var wrap = document.createElement('div');
++      wrap.className = 'pv-table-scroll';
++      table.parentNode.insertBefore(wrap, table);
++      wrap.appendChild(table);
++    });
++
+     // Auto-submit the language picker on change (only the language picker,
+     // so selects inside page forms don't submit those forms)
+     document.querySelectorAll('select.pv-lang-select').forEach(function(selectEl) {
+@@ -348,7 +380,9 @@
+ </script>
+ 
+ 
++<main class="pv-content">
+ {% block content %}{% endblock %}
++</main>
+ 
+ <footer>
+   <nav class="green"><b>{% trans "The website is under construction" %}</b></nav>
+diff --git a/templates/home/login.html b/templates/home/login.html
+index aa2b006..fea9ad8 100644
+--- a/templates/home/login.html
++++ b/templates/home/login.html
+@@ -3,18 +3,22 @@
+ 
+ {% load static %}
+ {% block content %}
++<style>
++  .pv-login-wrap { margin-top: 100px; }
++  @media only screen and (max-width: 600px) { .pv-login-wrap { margin-top: 24px; } }
++</style>
+ 
+ <form method="post" enctype="multipart/form-data">
+     {% csrf_token %}
+-    <div class="container" style="margin-top: 100px;">
++    <div class="container pv-login-wrap">
+         <div class="row">
+         <div class="container">
+-            <div  class="z-depth-3 y-depth-3 x-depth-3 grey  lighten-4 row" style="padding:20px; border: 1px; width: 700px; height: 400px;">
++            <div  class="z-depth-3 y-depth-3 x-depth-3 grey  lighten-4 row" style="padding:20px; border: 1px; width: 100%; max-width: 700px; margin: 0 auto;">
+                 <h3 class="heading" style="text-align: center; font-size:28px; color: #4CAF50;"><b>Login </b></h3>
+                 {{ login_form.as_p }}
+                 
+                 <div class="form-field" style="margin-bottom: 10px; text-align:center;">
+-                    <button class="login-btn btn-large waves-effect waves-dark" style="width: 180px; background-color: #4CAF50;">Login</button>               
++                    <button class="login-btn btn-large waves-effect waves-dark" style="width: 180px; max-width: 100%; background-color: #4CAF50;">Login</button>               
+                 </div>
+                 
+                 <p class="text-center" style="text-align: center;">New user? <a href="/register" style="font-size: 14; color:#0645AD;"> Create your account</a></p>
+diff --git a/templates/home/myPoshan.html b/templates/home/myPoshan.html
+index 5d47826..03c547b 100644
+--- a/templates/home/myPoshan.html
++++ b/templates/home/myPoshan.html
+@@ -4,7 +4,7 @@
+   <!-- content -->
+   <div style="height: 20px;"></div>
+   
+-  <div class="container" style="width:1000px; font-size: 16px; align-items: center;">
++  <div class="pv-page" style="font-size: 16px;">
+     <h5 class="center">Instructions to use the pre-designed template</h5>
+     <p>The pre-designed template consists of questions to which you can respond and after filling the form, the details of your nutri-garden interventions will be displayed in the map when you hover to your intervention locations.</p>
+     
+diff --git a/templates/home/register.html b/templates/home/register.html
+index 1c7a94d..da16752 100644
+--- a/templates/home/register.html
++++ b/templates/home/register.html
+@@ -4,6 +4,10 @@
+   body
+ 
+ h3{font-size: x-large; color:#4CAF50;;}
++.pv-register-card { width: 70%; padding: 30px 40px 0 40px; }
++@media only screen and (max-width: 600px) {
++  .pv-register-card { width: 100%; padding: 20px 16px 0 16px; }
++}
+ #toast-container {
+     display: block;
+     position: fixed;
+@@ -21,7 +25,7 @@ h3{font-size: x-large; color:#4CAF50;;}
+        <main>
+         <center>
+          <div class="container">
+-            <div  class="z-depth-3 y-depth-3 x-depth-3 grey green-text lighten-4 row" style="display: inline-block; padding: 30px 40px 0px 40px; border: 1px; margin-top: 100px solid #EEE; width: 70%;">
++            <div  class="z-depth-3 y-depth-3 x-depth-3 grey green-text lighten-4 row pv-register-card" style="display: inline-block; border: 1px;">
+               <h3><b>Signup Form </b></h3>
+               <div style="text-align: left; color: black;">
+               <div class="input-field">
+diff --git a/templates/home/viewVatikas.html b/templates/home/viewVatikas.html
+index 0992f46..8d56666 100644
+--- a/templates/home/viewVatikas.html
++++ b/templates/home/viewVatikas.html
+@@ -125,6 +125,70 @@
+     gap: 7px;
+ }
+ 
++/* ---------- Year-wise / state-wise statistics ---------- */
++#legend .nav-tabs .nav-link { padding: 6px 10px; font-size: 13px; }
++.pv-stats-table { width: 100%; font-size: 13px; margin: 8px 0 0; }
++.pv-stats-table th, .pv-stats-table td { padding: 5px 6px; border-bottom: 1px solid #eee; }
++.pv-stats-table th { color: #1b5e20; font-weight: 600; background: #f1f8e9; }
++.pv-stats-table td.num, .pv-stats-table th.num { text-align: right; white-space: nowrap; }
++.pv-stats-table tr.total td { font-weight: 600; border-top: 2px solid #c5e1a5; }
++.pv-bar { height: 6px; background: #a5d6a7; border-radius: 3px; margin-top: 3px; }
++.pv-stats-filter { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; }
++.pv-stats-filter select { display: block; width: auto; height: 30px; padding: 0 8px; border: 1px solid #c8e6c9; border-radius: 4px; color: #1b5e20; background: #fff; font-size: 13px; }
++.pv-stats-filter select option { color: #1b5e20; background: #fff; }
++.pv-stats-note { font-size: 11px; color: #777; margin-top: 6px; }
++
++/* ---------- Phones: map full width, sidebar becomes a slide-in panel ---------- */
++#pv-options-btn { display: none; }
++@media screen and (max-width: 600px) {
++    #container { margin-left: 0 !important; height: calc(100vh - 86px) !important; }
++    #mapid { height: calc(100vh - 86px) !important; }
++    #side-bar {
++        display: block !important;
++        position: fixed;
++        top: 56px;
++        left: 0;
++        bottom: 30px;
++        width: 82vw;
++        max-width: 300px;
++        z-index: 1001;
++        overflow-y: auto;
++        background: #fff;
++        padding: 0 12px 16px;
++        box-shadow: 2px 0 10px rgba(0,0,0,0.25);
++        transform: translateX(-105%);
++        transition: transform .25s ease;
++    }
++    #side-bar.pv-open { transform: translateX(0); }
++    #pv-options-btn {
++        display: flex;
++        align-items: center;
++        gap: 6px;
++        position: fixed;
++        top: 66px;
++        left: 56px;
++        z-index: 1000;
++        height: 36px;
++        padding: 0 14px;
++        border: none;
++        border-radius: 18px;
++        background: #fff;
++        color: #1b5e20;
++        font-weight: 600;
++        font-size: 14px;
++        box-shadow: 0 1px 5px rgba(0,0,0,0.3);
++    }
++    #legend {
++        left: 8px !important;
++        right: 8px !important;
++        bottom: 38px !important;
++        width: auto !important;
++        max-width: none !important;
++    }
++    #legend > div { max-height: 45vh !important; }
++    #show-legend-btn { bottom: 38px !important; }
++}
++
+ .afif-green-dot {
+     display: inline-block;
+     flex: 0 0 12px;
+@@ -149,28 +213,16 @@
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ 
++<button type="button" id="pv-options-btn" aria-controls="side-bar" aria-expanded="false">
++  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
++  {% trans "Forms & Login" %}
++</button>
+ <div id="container" style="display: flex; height: 100vh; width: 100%; margin-left:10px;">
+   <div id="side-bar">
+     <!-- Sidebar content here -->
+     <ul id="mobile-nav">
+       <br>
+-      <li><a class="subheader">{% trans "Select Language" %} </a></li>
+-        <form id="languageFormMobile" action="{% url 'set_language' %}" method="post" style="margin: 0;">
+-          {% csrf_token %}
+-          <input name="next" type="hidden" value="{{ redirect_to }}" />
+-          <div class="input-field" style="margin: 0;">
+-            <select name="language" id="languageSelectMobile" class="browser-default" style="color: #008000;">
+-              {% get_language_info_list for LANGUAGES as languages %}
+-              {% for language in languages %}
+-                <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected="selected"{% endif %}>
+-                  {{ language.name_local }} ({{ language.code }})
+-                </option>
+-              {% endfor %}
+-            </select>
+-            <!-- <i class="material-icons right" >arrow_drop_down</i> -->
+-          </div>
+-        </form>
+-      </li>
++      <!-- Language picker moved to the top-right corner of the header -->
+       
+       <br>
+       {% if user.is_authenticated %}
+@@ -233,7 +285,13 @@ Show Statistics
+         <a class="nav-link" id="poshna-tab" data-toggle="tab" href="#poshna" role="tab" aria-controls="poshna" aria-selected="true">All PoshnaVatikas</a>
+       </li> -->
+       <li class="nav-item">
+-        <a class="nav-link active" id="afif-tab" data-toggle="tab" href="#afif" role="tab" aria-controls="afif" aria-selected="false">AFIF</a>
++        <a class="nav-link active" id="afif-tab" data-toggle="tab" href="#afif" role="tab" aria-controls="afif" aria-selected="true">AFIF</a>
++      </li>
++      <li class="nav-item">
++        <a class="nav-link" id="year-tab" data-toggle="tab" href="#stats-year" role="tab" aria-controls="stats-year" aria-selected="false">{% trans "By year" %}</a>
++      </li>
++      <li class="nav-item">
++        <a class="nav-link" id="state-tab" data-toggle="tab" href="#stats-state" role="tab" aria-controls="stats-state" aria-selected="false">{% trans "By state" %}</a>
+       </li>
+     </ul>
+     <!-- Tab content -->
+@@ -244,13 +302,59 @@ Show Statistics
+           <span class="afif-green-dot"></span>
+           <span>AFIF Total Vatikas : {{ vatikascount }}</span>
+       </div>
+-        <ul>
+-          <!-- <li>Total Kobo PoshanVatikas: {{ kobo2vatiakscount }}</li> -->
+-          {% for entry in kobo2vatiakscount %}
+-          
+-            <li>Year: {{ entry.year }}, AFIF added: {{ entry.count }}</li>
+-          {% endfor %}
+-        </ul>
++        {% if stats_total %}
++        <p class="pv-stats-note" style="font-size: 13px; color: #444;">
++          {% blocktrans count n=stats_by_state|length %}Spread across {{ n }} state{% plural %}Spread across {{ n }} states{% endblocktrans %}.
++          {% trans "See the By year and By state tabs for the breakdown." %}
++        </p>
++        {% endif %}
++      </div>
++
++      <!-- Year-wise statistics -->
++      <div class="tab-pane fade" id="stats-year" role="tabpanel" aria-labelledby="year-tab">
++        {% if stats_by_year %}
++        <table class="pv-stats-table">
++          <thead><tr><th>{% trans "Year" %}</th><th class="num">{% trans "Vatikas added" %}</th></tr></thead>
++          <tbody>
++            {% for entry in stats_by_year %}
++            <tr>
++              <td>{% if entry.year %}{{ entry.year }}{% else %}{% trans "Unknown" %}{% endif %}</td>
++              <td class="num">{{ entry.count }}</td>
++            </tr>
++            {% endfor %}
++            <tr class="total"><td>{% trans "Total" %}</td><td class="num">{{ stats_total }}</td></tr>
++          </tbody>
++        </table>
++        {% else %}
++        <p class="pv-stats-note">{% trans "No data yet." %}</p>
++        {% endif %}
++      </div>
++
++      <!-- State-wise statistics (filter by year) -->
++      <div class="tab-pane fade" id="stats-state" role="tabpanel" aria-labelledby="state-tab">
++        {% if stats_by_state %}
++        <div class="pv-stats-filter">
++          <label for="pv-state-year">{% trans "Year" %}</label>
++          <select id="pv-state-year" class="browser-default">
++            <option value="">{% trans "All years" %}</option>
++            {% for entry in stats_by_year %}
++            <option value="{{ entry.year }}">{% if entry.year %}{{ entry.year }}{% else %}{% trans "Unknown" %}{% endif %}</option>
++            {% endfor %}
++          </select>
++        </div>
++        <table class="pv-stats-table">
++          <thead><tr><th>{% trans "State" %}</th><th class="num">{% trans "Vatikas" %}</th></tr></thead>
++          <tbody id="pv-state-rows">
++            {% for entry in stats_by_state %}
++            <tr><td>{{ entry.state }}</td><td class="num">{{ entry.count }}</td></tr>
++            {% endfor %}
++            <tr class="total"><td>{% trans "Total" %}</td><td class="num">{{ stats_total }}</td></tr>
++          </tbody>
++        </table>
++        {{ stats_by_year_state|json_script:"pv-year-state-data" }}
++        {% else %}
++        <p class="pv-stats-note">{% trans "No data yet." %}</p>
++        {% endif %}
+       </div>
+       <!-- PoshnaVatikas tab -->
+       <div class="tab-pane fade" id="poshna" role="tabpanel" aria-labelledby="poshna-tab">
+@@ -1339,4 +1443,59 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
+   </script>
+ 
+ 
++<script>
++  document.addEventListener('DOMContentLoaded', function () {
++    // Phones: slide-in panel for the sidebar (forms, login)
++    var optionsBtn = document.getElementById('pv-options-btn');
++    var sideBar = document.getElementById('side-bar');
++    if (optionsBtn && sideBar) {
++      optionsBtn.addEventListener('click', function (e) {
++        e.stopPropagation();
++        var open = sideBar.classList.toggle('pv-open');
++        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
++      });
++      document.addEventListener('click', function (e) {
++        if (sideBar.classList.contains('pv-open') && !sideBar.contains(e.target)) {
++          sideBar.classList.remove('pv-open');
++          optionsBtn.setAttribute('aria-expanded', 'false');
++        }
++      });
++    }
++
++    // Phones: start with the statistics box collapsed so the map is visible
++    var legend = document.getElementById('legend');
++    var showLegendBtn = document.getElementById('show-legend-btn');
++    if (legend && showLegendBtn && window.matchMedia('(max-width: 600px)').matches) {
++      legend.style.display = 'none';
++      showLegendBtn.style.display = 'block';
++    }
++
++    // State-wise table: filter by year
++    var yearSelect = document.getElementById('pv-state-year');
++    var dataEl = document.getElementById('pv-year-state-data');
++    var rowsEl = document.getElementById('pv-state-rows');
++    if (yearSelect && dataEl && rowsEl) {
++      var byYear = JSON.parse(dataEl.textContent);
++      var allRows = rowsEl.innerHTML;
++      yearSelect.addEventListener('change', function () {
++        if (!this.value) { rowsEl.innerHTML = allRows; return; }
++        var list = byYear[this.value] || [];
++        var total = 0;
++        rowsEl.innerHTML = '';
++        list.forEach(function (item) {
++          total += item.count;
++          var tr = document.createElement('tr');
++          var td1 = document.createElement('td'); td1.textContent = item.state;
++          var td2 = document.createElement('td'); td2.className = 'num'; td2.textContent = item.count;
++          tr.appendChild(td1); tr.appendChild(td2); rowsEl.appendChild(tr);
++        });
++        var trT = document.createElement('tr'); trT.className = 'total';
++        var a = document.createElement('td'); a.textContent = '{% trans "Total" as total_label %}{{ total_label|escapejs }}';
++        var b = document.createElement('td'); b.className = 'num'; b.textContent = total;
++        trT.appendChild(a); trT.appendChild(b); rowsEl.appendChild(trT);
++      });
++    }
++  });
++</script>
++
+ {% endblock map%}
+\ No newline at end of file
+diff --git a/templates/map/map.html b/templates/map/map.html
+index cc9f95d..72566a2 100644
+--- a/templates/map/map.html
++++ b/templates/map/map.html
+@@ -7,6 +7,7 @@
+ .popupimage {
+     height: 200px;
+     width: 300px;
++    max-width: 70vw;
+     overflow: hidden;
+     border-radius: 50px;
+ }
+@@ -14,6 +15,8 @@
+ .popupimage1, .popupimage2, .popupimage3 {
+     height: 1250px;
+     width: 1000px;
++    max-width: 92vw;
++    max-height: 80vh;
+     overflow: hidden;
+     border-radius: 20px;
+ }
+@@ -30,15 +33,59 @@
+     align-items: center;
+     justify-content: center;
+ }
++/* Phones: map full width, sidebar becomes a slide-in panel */
++#pv-options-btn { display: none; }
++@media screen and (max-width: 600px) {
++  #container { height: calc(100vh - 86px) !important; }
++  #sidebar {
++    position: fixed;
++    top: 56px;
++    left: 0;
++    bottom: 30px;
++    width: 82vw !important;
++    max-width: 300px;
++    z-index: 1001;
++    background: #fff;
++    padding: 0 12px 16px;
++    box-shadow: 2px 0 10px rgba(0,0,0,0.25);
++    transform: translateX(-105%);
++    transition: transform .25s ease;
++  }
++  #sidebar.pv-open { transform: translateX(0); }
++  #closebutton { display: none !important; }
++  #pv-options-btn {
++    display: flex;
++    align-items: center;
++    gap: 6px;
++    position: fixed;
++    top: 66px;
++    left: 56px;
++    z-index: 1000;
++    height: 36px;
++    padding: 0 14px;
++    border: none;
++    border-radius: 18px;
++    background: #fff;
++    color: #1b5e20;
++    font-weight: 600;
++    font-size: 14px;
++    box-shadow: 0 1px 5px rgba(0,0,0,0.3);
++  }
++}
+ #demo-modal1{
+   max-height: 950px;
+   width:1025px;
++  max-width: 96vw;
+   background-color: transparent;
+ }
+ </style>
+ {% endblock %}
+ 
+ {% block map %}
++<button type="button" id="pv-options-btn" aria-controls="sidebar" aria-expanded="false">
++  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
++  {% trans "Forms & Login" %}
++</button>
+ <div id ="container" style="display: flex;height: 100vh;width:100%;">
+   <div id = "sidebar" style="width: auto; float: left;overflow-y: auto;" >
+     <div style="text-align: center">
+@@ -408,4 +455,23 @@ document.addEventListener('DOMContentLoaded', () => {
+ });
+ 
+ </script>
++<script>
++  document.addEventListener('DOMContentLoaded', function () {
++    var btn = document.getElementById('pv-options-btn');
++    var panel = document.getElementById('sidebar');
++    if (!btn || !panel) return;
++    btn.addEventListener('click', function (e) {
++      e.stopPropagation();
++      var open = panel.classList.toggle('pv-open');
++      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
++    });
++    document.addEventListener('click', function (e) {
++      if (panel.classList.contains('pv-open') && !panel.contains(e.target)) {
++        panel.classList.remove('pv-open');
++        btn.setAttribute('aria-expanded', 'false');
++      }
++    });
++  });
++</script>
++
+ {% endblock map%}
+diff --git a/templates/resources/resources_page.html b/templates/resources/resources_page.html
+index 5ecc592..11c00a6 100644
+--- a/templates/resources/resources_page.html
++++ b/templates/resources/resources_page.html
+@@ -2,14 +2,18 @@
+ {% load wagtailcore_tags %}
+ {% block extra_css%}
+ <style>
+-    iframe,img{
++    .pv-resources iframe, .pv-resources img {
+         width: 400px;
++        max-width: 100%;
+         height: 300px;
+     }
++    @media only screen and (max-width: 600px) {
++        .pv-resources iframe, .pv-resources img { height: 220px; }
++    }
+ </style>
+ {% endblock %}
+ {% block content %}
+-<div style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
++<div class="pv-resources" style="display: flex; justify-content: center; align-items: center; flex-direction: column; padding: 0 12px;">
+     {% for block in page.content %}
+         {% include_block block %} 
+     {% endfor %} 

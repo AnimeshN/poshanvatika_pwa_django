@@ -1,0 +1,481 @@
+diff --git a/poshanvatika_pwa_django/settings.py b/poshanvatika_pwa_django/settings.py
+index dfa1dea..7fbb6d7 100644
+--- a/poshanvatika_pwa_django/settings.py
++++ b/poshanvatika_pwa_django/settings.py
+@@ -83,6 +83,7 @@ MIDDLEWARE = [
+     'allauth.account.middleware.AccountMiddleware',
+     'django.middleware.security.SecurityMiddleware',
+     'django.contrib.sessions.middleware.SessionMiddleware',
++    'django.middleware.locale.LocaleMiddleware',
+     'django.middleware.common.CommonMiddleware',
+     'django.middleware.csrf.CsrfViewMiddleware',
+     'django.contrib.auth.middleware.AuthenticationMiddleware',
+@@ -173,7 +174,19 @@ AUTH_PASSWORD_VALIDATORS = [
+ # Internationalization
+ # https://docs.djangoproject.com/en/3.1/topics/i18n/
+ 
+-LANGUAGE_CODE = 'en-us'
++LANGUAGE_CODE = 'en'
++
++# Only these languages are offered in the header language picker
++LANGUAGES = [
++    ('en', 'English'),
++    ('hi', 'Hindi'),
++    ('mr', 'Marathi'),
++]
++
++# Translations live in <project>/locale/hi and <project>/locale/mr
++LOCALE_PATHS = [
++    BASE_DIR / 'locale',
++]
+ 
+ TIME_ZONE = 'UTC'
+ 
+diff --git a/static/home/images/logos/afif_logo.svg b/static/home/images/logos/afif_logo.svg
+new file mode 100644
+index 0000000..ac4ace6
+--- /dev/null
++++ b/static/home/images/logos/afif_logo.svg
+@@ -0,0 +1,8 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="AFIF logo (placeholder)">
++  <!-- Placeholder logo for AFIF. Replace this file with the real logo (keep the same file name). -->
++  <circle cx="60" cy="60" r="58" fill="#ffffff"/>
++  <circle cx="60" cy="60" r="52" fill="none" stroke="#1b5e20" stroke-width="4"/>
++  <path d="M60 22c-14 8-20 20-16 32 9-2 15-9 16-32z" fill="#43a047"/>
++  <path d="M60 22c14 8 20 20 16 32-9-2-15-9-16-32z" fill="#2e7d32"/>
++  <text x="60" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1b5e20" letter-spacing="1">AFIF</text>
++</svg>
+diff --git a/static/home/images/logos/tst_logo.svg b/static/home/images/logos/tst_logo.svg
+new file mode 100644
+index 0000000..bca5201
+--- /dev/null
++++ b/static/home/images/logos/tst_logo.svg
+@@ -0,0 +1,11 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="TST logo (placeholder)">
++  <!-- Placeholder logo for TST. Replace this file with the real logo (keep the same file name). -->
++  <circle cx="60" cy="60" r="58" fill="#ffffff"/>
++  <circle cx="60" cy="60" r="52" fill="none" stroke="#e65100" stroke-width="4"/>
++  <circle cx="60" cy="40" r="12" fill="#fb8c00"/>
++  <g stroke="#fb8c00" stroke-width="3" stroke-linecap="round">
++    <line x1="60" y1="20" x2="60" y2="16"/><line x1="40" y1="40" x2="36" y2="40"/><line x1="80" y1="40" x2="84" y2="40"/>
++    <line x1="46" y1="26" x2="43" y2="23"/><line x1="74" y1="26" x2="77" y2="23"/>
++  </g>
++  <text x="60" y="86" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#e65100" letter-spacing="2">TST</text>
++</svg>
+diff --git a/templates/home/base.html b/templates/home/base.html
+index 4eec43c..de5f867 100755
+--- a/templates/home/base.html
++++ b/templates/home/base.html
+@@ -41,27 +41,219 @@
+     .custom-link:hover {
+       text-decoration: underline;
+     }
+-    nav.green { width: 100%; }
++    /* ================= Header / navigation ================= */
++    /* Partner logos are placeholders: replace the SVGs in static/home/images/logos/ */
++    :root {
++      --pv-green-dark: #1b5e20;
++      --pv-green: #2e7d32;
++      --pv-green-light: #43a047;
++      --pv-header-h: 64px;
++    }
++    nav.pv-header {
++      position: sticky;
++      top: 0;
++      z-index: 9999999;
++      width: 100%;
++      height: var(--pv-header-h);
++      line-height: var(--pv-header-h);
++      background: linear-gradient(90deg, var(--pv-green-dark) 0%, var(--pv-green) 55%, var(--pv-green-light) 100%);
++      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
++    }
++    nav.pv-header .pv-nav {
++      display: flex;
++      align-items: center;
++      gap: 12px;
++      height: 100%;
++      width: 100%;
++      max-width: 1440px;
++      margin: 0 auto;
++      padding: 0 24px;
++    }
++
++    /* Left: logos + site name */
++    .pv-brand {
++      display: flex;
++      align-items: center;
++      gap: 10px;
++      flex-shrink: 0;
++      height: 100%;
++      color: #fff;
++      text-decoration: none;
++    }
++    .pv-brand img {
++      height: 46px;
++      width: 46px;
++      display: block;
++      border-radius: 50%;
++      background: #fff;
++      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
++    }
++    .pv-brand .pv-title {
++      font-size: 20px;
++      font-weight: 600;
++      letter-spacing: 0.3px;
++      white-space: nowrap;
++      margin-left: 4px;
++    }
++
++    /* Middle: desktop links */
++    .pv-links {
++      display: flex;
++      align-items: center;
++      margin: 0 0 0 auto;
++      height: 100%;
++    }
++    .pv-links li { height: 100%; float: none; }
++    nav.pv-header .pv-links li a {
++      position: relative;
++      display: flex;
++      align-items: center;
++      height: 100%;
++      padding: 0 14px;
++      color: #fff;
++      font-size: 15px;
++      font-weight: 500;
++      text-transform: none;
++      white-space: nowrap;
++      background: transparent;
++      transition: background-color .2s;
++    }
++    nav.pv-header .pv-links li a::after {
++      content: "";
++      position: absolute;
++      left: 14px; right: 14px; bottom: 10px;
++      height: 3px;
++      border-radius: 2px;
++      background: #c5e1a5;
++      transform: scaleX(0);
++      transition: transform .2s;
++    }
++    nav.pv-header .pv-links li a:hover { background: rgba(255,255,255,0.10); }
++    nav.pv-header .pv-links li a:hover::after,
++    nav.pv-header .pv-links li a.active::after { transform: scaleX(1); }
++
++    /* Right corner: language picker */
++    .pv-lang { display: flex; align-items: center; height: 100%; flex-shrink: 0; margin: 0 0 0 8px; line-height: normal; }
++    .pv-lang-wrap { position: relative; display: flex; align-items: center; }
++    .pv-lang-wrap svg.pv-globe {
++      position: absolute; left: 10px; pointer-events: none;
++    }
++    .pv-lang-wrap svg.pv-caret {
++      position: absolute; right: 8px; pointer-events: none;
++    }
++    select.pv-lang-select {
++      display: block;
++      height: 36px;
++      margin: 0;
++      padding: 0 28px 0 32px;
++      border: 1px solid rgba(255,255,255,0.65);
++      border-radius: 18px;
++      background: rgba(255,255,255,0.12);
++      color: #fff;
++      font-size: 14px;
++      font-weight: 500;
++      cursor: pointer;
++      appearance: none;
++      -webkit-appearance: none;
++      -moz-appearance: none;
++      transition: background-color .2s;
++    }
++    select.pv-lang-select:hover, select.pv-lang-select:focus {
++      background: rgba(255,255,255,0.22);
++      outline: none;
++    }
++    select.pv-lang-select option { color: var(--pv-green-dark); background: #fff; }
++
++    /* Mobile menu button */
++    nav.pv-header .pv-menu-btn {
++      display: none;
++      align-items: center;
++      justify-content: center;
++      flex-shrink: 0;
++      width: 44px;
++      height: 44px;
++      margin: 0 -6px 0 0;
++      border-radius: 50%;
++      line-height: normal;
++    }
++    nav.pv-header .pv-menu-btn:hover, nav.pv-header .pv-menu-btn:focus { background: rgba(255,255,255,0.15); }
++
++    /* Smaller laptops: tighter links */
++    @media only screen and (max-width: 1250px) {
++      nav.pv-header .pv-links li a { padding: 0 9px; font-size: 14px; }
++      nav.pv-header .pv-links li a::after { left: 9px; right: 9px; }
++      .pv-brand .pv-title { display: none; }
++    }
++    /* Tablets and phones: hide links, show the menu button */
++    @media only screen and (max-width: 992px) {
++      nav.pv-header .pv-nav { padding: 0 16px; }
++      .pv-links { display: none; }
++      .pv-lang { margin-left: auto; }
++      nav.pv-header .pv-menu-btn { display: flex; }
++      .pv-brand .pv-title { display: inline; font-size: 18px; }
++    }
++    @media only screen and (max-width: 600px) {
++      :root { --pv-header-h: 56px; }
++      nav.pv-header .pv-nav { padding: 0 10px; gap: 8px; }
++      .pv-brand { gap: 6px; }
++      .pv-brand img { height: 38px; width: 38px; }
++      select.pv-lang-select { height: 32px; font-size: 13px; padding: 0 24px 0 28px; }
++      .pv-lang-wrap svg.pv-globe { left: 8px; }
++    }
++    @media only screen and (max-width: 480px) {
++      .pv-brand .pv-title { display: none; }
++    }
++
++    /* ================= Mobile side menu ================= */
++    .sidenav { width: 280px; max-width: 85vw; }
++    .sidenav-overlay { z-index: 9999998; }
++    .sidenav .pv-side-header {
++      display: flex;
++      align-items: center;
++      gap: 8px;
++      padding: 20px 16px;
++      margin-bottom: 8px;
++      line-height: normal;
++      background: linear-gradient(135deg, var(--pv-green-dark), var(--pv-green-light));
++    }
++    .sidenav .pv-side-header img {
++      height: 42px; width: 42px; border-radius: 50%; background: #fff;
++    }
++    .sidenav .pv-side-header span { color: #fff; font-weight: 600; font-size: 17px; margin-left: 4px; }
++    .sidenav li > a {
++      height: 52px;
++      line-height: 52px;
++      margin: 2px 8px;
++      padding: 0 20px;
++      border-radius: 8px;
++      font-size: 16px;
++      color: #263238;
++    }
++    .sidenav li > a:hover { background: #e8f5e9; }
++    .sidenav li > a.active { background: #e8f5e9; color: var(--pv-green-dark); font-weight: 600; }
++
++    /* ================= Footer ================= */
+     footer {
+       position: fixed;
+       bottom: 0;
+-      font-size: 18px;
+-      text-align: center;
+       width: 100%;
+-      height: 50px;
+-      opacity: 0.7;
+       z-index: 1000;
++      text-align: center;
+     }
+-    #topnav li a {
+-      text-decoration: none;
+-      color: white;
+-      text-transform: none;
+-      font-size: 16px;
++    footer nav.green {
++      height: 36px;
++      line-height: 36px;
++      font-size: 14px;
++      background: rgba(27, 94, 32, 0.88) !important;
++      box-shadow: 0 -1px 6px rgba(0,0,0,0.15);
+     }
+-    #topnav li a:hover, #topnav li a:active {
+-      color: white;
+-      background-color: #008000;
++    body { padding-bottom: 36px; }
++    @media only screen and (max-width: 600px) {
++      footer nav.green { height: 30px; line-height: 30px; font-size: 12px; }
++      body { padding-bottom: 30px; }
+     }
++
++    /* ================= Other page rules (unchanged) ================= */
+     div a { font-size: 18px; }
+     #dropdown1 li a, #dropdown li a {
+       color: green;
+@@ -69,12 +261,6 @@
+       font-size: 14px;
+       width: 160px;
+     }
+-    @media screen and (max-width: 700px) {
+-      .nav-wrapper a.brand-logo { font-size: 16px; }
+-    }
+-    @media screen and (max-width: 992px) {
+-      .nav-wrapper.container { width: 100%; }
+-    }
+     @media only screen and (max-width: 736px) {
+       .hide-on-small-only { display: none !important; }
+     }
+@@ -83,109 +269,62 @@
+       color: white;
+       background-color: black;
+     }
+-    .language-select-stable {
+-  width: 180px;
+-  appearance: none;
+-  -webkit-appearance: none;
+-  -moz-appearance: none;
+-  padding: 8px 32px 8px 12px;
+-  border: 1px solid #ccc;
+-  border-radius: 4px;
+-  background-color: #f8f8f8;
+-  font-size: 0.9rem;
+-  color: #008000;
+-  background-image: url("data:image/svg+xml;utf8,<svg fill='%23008000' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+-  background-repeat: no-repeat;
+-  background-position: right 8px center;
+-  background-size: 16px 16px;
+-  overflow: hidden;
+-  white-space: nowrap;
+-  text-overflow: ellipsis;
+-}
+-
+   </style>
+ </head>
+ 
+ <body class="grey lighten-4">
+ 
+-<nav class="green width" style="position: sticky; top: 0; z-index: 9999999; width: 100%;">
+-  <div class="nav-wrapper container">
+-    <ul id="topnav" class="right hide-on-med-and-down" style="align-items: center;">
+-      <li><a href="{% url 'viewVatikas' %}" class="waves-effect">{% trans "Home" %}</a></li>
+-      <li><a href="{% url 'about' %}" class="waves-effect">{% trans "About" %}</a></li>
+-      <li><a href="{% url 'myPoshan' %}" class="waves-effect">{% trans "My Poshanvatikas" %}</a></li>
+-      <li><a href="{% url 'news' %}" class="waves-effect">{% trans "Beneficiaries" %}</a></li>
+-      <li><a href="{% url 'compendium' %}" class="waves-effect">{% trans "Compendiums" %}</a></li>
+-      <li><a href="{% url 'contact' %}" class="waves-effect">{% trans "Contact" %}</a></li>
+-      <li>
+-        <form id="languageFormMobile" action="{% url 'set_language' %}" method="post" style="margin: 0;">
+-          {% csrf_token %}
+-          <input type="hidden" name="next" value="{{ redirect_to }}" />
+-        
+-          <div style="position: relative; display: inline-block; width: 180px;">
+-            <select name="language" class="browser-default language-select-stable"
+-                    id="languageSelectMobile"
+-                    onchange="document.getElementById('languageFormMobile').submit();"
+-                    style="
+-                      width: 100%;
+-                      appearance: none;
+-                      -webkit-appearance: none;
+-                      -moz-appearance: none;
+-                      padding: 1px 32px 6px 12px;
+-                      border: 1px solid #ccc;
+-                      border-radius: 4px;
+-                      background-color: #f8f8f8;
+-                      font-size: 0.9rem;
+-                      color: #008000;
+-                      background-image: url('data:image/svg+xml;utf8,<svg fill=\'%23008000\' height=\'20\' viewBox=\'0 0 24 24\' width=\'20\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M7 10l5 5 5-5z\'/></svg>');
+-                      background-repeat: no-repeat;
+-                      background-position: right 8px center;
+-                      background-size: 16px 16px;
+-                      overflow: hidden;
+-                      white-space: nowrap;
+-                      text-overflow: ellipsis;
+-                    ">
+-              {% get_language_info_list for LANGUAGES as languages %}
+-              {% for language in languages %}
+-                <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected="selected"{% endif %}>
+-                  {{ language.name_local }} ({{ language.code }})
+-                </option>
+-              {% endfor %}
+-            </select>
+-          </div>
+-        </form>
+-        
+-        
+-      </li>
++{% url 'viewVatikas' as url_viewVatikas %}{% url 'about' as url_about %}{% url 'myPoshan' as url_myPoshan %}{% url 'news' as url_news %}{% url 'compendium' as url_compendium %}{% url 'contact' as url_contact %}
++<nav class="green pv-header">
++  <div class="pv-nav">
++    <a href="{{ url_viewVatikas }}" class="pv-brand" aria-label="{% trans "Home" %}">
++      <img src="{% static 'home/images/logos/afif_logo.svg' %}" alt="AFIF" title="AFIF">
++      <img src="{% static 'home/images/logos/tst_logo.svg' %}" alt="TST" title="TST">
++      <span class="pv-title">{% trans "Poshan Vatika" %}</span>
++    </a>
++
++    <ul class="pv-links">
++      <li><a href="{{ url_viewVatikas }}" class="waves-effect{% if request.path == url_viewVatikas %} active{% endif %}">{% trans "Home" %}</a></li>
++      <li><a href="{{ url_about }}" class="waves-effect{% if request.path == url_about %} active{% endif %}">{% trans "About" %}</a></li>
++      <li><a href="{{ url_myPoshan }}" class="waves-effect{% if request.path == url_myPoshan %} active{% endif %}">{% trans "My Poshanvatikas" %}</a></li>
++      <li><a href="{{ url_news }}" class="waves-effect{% if request.path == url_news %} active{% endif %}">{% trans "Beneficiaries" %}</a></li>
++      <li><a href="{{ url_compendium }}" class="waves-effect{% if request.path == url_compendium %} active{% endif %}">{% trans "Compendiums" %}</a></li>
++      <li><a href="{{ url_contact }}" class="waves-effect{% if request.path == url_contact %} active{% endif %}">{% trans "Contact" %}</a></li>
+     </ul>
++
++    <form class="pv-lang" id="languageForm" action="{% url 'set_language' %}" method="post">
++      {% csrf_token %}
++      <input type="hidden" name="next" value="{{ request.get_full_path }}" />
++      <div class="pv-lang-wrap">
++        <svg class="pv-globe" viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.95a15.7 15.7 0 00-1.38-3.56A8.03 8.03 0 0118.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 015.08 16zM8.03 8H5.08a7.99 7.99 0 014.33-3.56A15.7 15.7 0 008.03 8zM12 19.96A14.1 14.1 0 0110.09 16h3.82A14.1 14.1 0 0112 19.96zM14.34 14H9.66a14.7 14.7 0 010-4h4.68a14.7 14.7 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.2 8.2 0 010 4h-3.38z"/></svg>
++        <select name="language" id="languageSelect" class="browser-default pv-lang-select" aria-label="{% trans "Language" %}">
++          {% get_language_info_list for LANGUAGES as languages %}
++          {% for language in languages %}
++            <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected="selected"{% endif %}>{{ language.name_local|capfirst }}</option>
++          {% endfor %}
++        </select>
++        <svg class="pv-caret" viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
++      </div>
++    </form>
++
++    <a href="#" data-target="mobile-nav" class="sidenav-trigger pv-menu-btn" aria-label="{% trans "Menu" %}">
++      <svg viewBox="0 0 24 24" width="28" height="28" fill="#fff" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
++    </a>
+   </div>
+ </nav>
+ 
+ <ul class="sidenav" id="mobile-nav" style="z-index: 9999999;">
+-  <li><a href="{% url 'viewVatikas' %}" class="waves-effect">{% trans "Home" %}</a></li>
+-  <li><a href="{% url 'about' %}" class="waves-effect">{% trans "About" %}</a></li>
+-  <li><a href="{% url 'myPoshan' %}" class="waves-effect">{% trans "My Poshanvatikas" %}</a></li>
+-  <li><a href="{% url 'news' %}" class="waves-effect">{% trans "Beneficiaries" %}</a></li>
+-  <li><a href="{% url 'compendium' %}" class="waves-effect">{% trans "Compendiums" %}</a></li>
+-  <li><a href="{% url 'contact' %}" class="waves-effect">{% trans "Contact" %}</a></li>
+-  <li>
+-    <form id="languageFormMobile" action="{% url 'set_language' %}" method="post" style="margin: 0;">
+-          {% csrf_token %}
+-          <input name="next" type="hidden" value="{{ redirect_to }}" />
+-          <div class="input-field" style="margin: 0;">
+-            <select name="language" id="languageSelectMobile" class="browser-default" style="color: #008000;">
+-              {% get_language_info_list for LANGUAGES as languages %}
+-              {% for language in languages %}
+-                <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected="selected"{% endif %}>
+-                  {{ language.name_local }} ({{ language.code }})
+-                </option>
+-              {% endfor %}
+-            </select>
+-            <!-- <i class="material-icons right" >arrow_drop_down</i> -->
+-          </div>
+-        </form>
+-    
++  <li class="pv-side-header">
++    <img src="{% static 'home/images/logos/afif_logo.svg' %}" alt="AFIF">
++    <img src="{% static 'home/images/logos/tst_logo.svg' %}" alt="TST">
++    <span>{% trans "Poshan Vatika" %}</span>
+   </li>
++  <li><a href="{{ url_viewVatikas }}" class="waves-effect{% if request.path == url_viewVatikas %} active{% endif %}">{% trans "Home" %}</a></li>
++  <li><a href="{{ url_about }}" class="waves-effect{% if request.path == url_about %} active{% endif %}">{% trans "About" %}</a></li>
++  <li><a href="{{ url_myPoshan }}" class="waves-effect{% if request.path == url_myPoshan %} active{% endif %}">{% trans "My Poshanvatikas" %}</a></li>
++  <li><a href="{{ url_news }}" class="waves-effect{% if request.path == url_news %} active{% endif %}">{% trans "Beneficiaries" %}</a></li>
++  <li><a href="{{ url_compendium }}" class="waves-effect{% if request.path == url_compendium %} active{% endif %}">{% trans "Compendiums" %}</a></li>
++  <li><a href="{{ url_contact }}" class="waves-effect{% if request.path == url_contact %} active{% endif %}">{% trans "Contact" %}</a></li>
+ </ul>
+ 
+ <script>
+@@ -198,8 +337,9 @@
+       M.FormSelect.init(selectEl);
+     });
+ 
+-    // Auto-submit on change (safe)
+-    document.querySelectorAll('select').forEach(function(selectEl) {
++    // Auto-submit the language picker on change (only the language picker,
++    // so selects inside page forms don't submit those forms)
++    document.querySelectorAll('select.pv-lang-select').forEach(function(selectEl) {
+       selectEl.addEventListener('change', function() {
+         this.closest('form').submit();
+       });

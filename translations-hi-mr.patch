@@ -1,0 +1,3166 @@
+diff --git a/locale/hi/LC_MESSAGES/django.mo b/locale/hi/LC_MESSAGES/django.mo
+index eb53f81732cf54ff732ccd206aaf626958617b51..addaa2c73cf14173c55790b9df4c6757e2a87ff4 100644
+GIT binary patch
+literal 23076
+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
+
+delta 4220
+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
+
+diff --git a/locale/hi/LC_MESSAGES/django.po b/locale/hi/LC_MESSAGES/django.po
+index 96f1f65..21cc508 100755
+--- a/locale/hi/LC_MESSAGES/django.po
++++ b/locale/hi/LC_MESSAGES/django.po
+@@ -3,16 +3,15 @@
+ # This file is distributed under the same license as the PACKAGE package.
+ # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+ #
+-#, fuzzy
+ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2024-08-14 10:33+0000\n"
++"POT-Creation-Date: 2026-12-10 05:35-0600\n"
+ "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+ "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+ "Language-Team: LANGUAGE <LL@li.org>\n"
+-"Language: \n"
++"Language: hi\n"
+ "MIME-Version: 1.0\n"
+ "Content-Type: text/plain; charset=UTF-8\n"
+ "Content-Transfer-Encoding: 8bit\n"
+@@ -20,7 +19,7 @@ msgstr ""
+ 
+ #: home/forms.py:28 home/models.py:173
+ msgid "Picture"
+-msgstr ""
++msgstr "फ़ोटो"
+ 
+ #: home/forms.py:29 templates/home/uploadVatikaPic.html:39
+ msgid "Name"
+@@ -35,19 +34,23 @@ msgid "Area"
+ msgstr "जगह"
+ 
+ #: home/forms.py:32 home/models.py:167 templates/home/uploadVatikaPic.html:60
++#: templates/home/viewVatikas.html:1252
+ msgid "Village"
+ msgstr "गांव"
+ 
+ #: home/forms.py:33 templates/home/uploadVatikaPic.html:64
++#: templates/home/viewVatikas.html:1058 templates/home/viewVatikas.html:1238
+ msgid "District"
+ msgstr "जिला"
+ 
+ #: home/forms.py:34 home/models.py:169 templates/home/uploadVatikaPic.html:68
++#: templates/home/viewVatikas.html:430 templates/home/viewVatikas.html:1231
+ msgid "State"
+ msgstr "राज्य"
+ 
+ #: home/forms.py:35 templates/home/captureVatikaPic.html:112
+-#: templates/home/uploadVatikaPic.html:72
++#: templates/home/uploadVatikaPic.html:72 templates/home/viewVatikas.html:1065
++#: templates/home/viewVatikas.html:1259
+ msgid "Pincode"
+ msgstr "पिनकोड"
+ 
+@@ -100,153 +103,63 @@ msgid "Enter the longitude"
+ msgstr "लोंजीट्यूड डालें"
+ 
+ #: home/models.py:164 templates/home/captureVatikaPic.html:81
+-#, fuzzy
+ msgid "Beneficiary Name"
+ msgstr "लाभार्थी का नाम"
+ 
+-#: home/views.py:741 home/views_6feb23.py:477 home/views_6march23.py:500
++#: home/views.py:260
++msgid "Not specified"
++msgstr "उल्लेख नहीं"
++
++#: home/views.py:805 home/views_6march23.py:500
+ msgid "Your data is submitted successfully!"
+ msgstr "आपका डाटा सफलता पूर्वक सबमिट कर दिया गया हैं"
+ 
+-#: templates/home/base.html:167 templates/home/base.html:225
+-#, fuzzy
+-#| msgid "- Welcome Guest"
+-msgid "Welcome Guest"
+-msgstr "- आपका स्वागत हैं"
+-
+-#: templates/home/base.html:179
++#: templates/home/base.html:313 templates/home/base.html:320
++#: templates/home/base.html:355
+ msgid "Home"
+ msgstr "मुख्य पृष्ठ"
+ 
+-#: templates/home/base.html:180 templates/home/base.html:231
++#: templates/home/base.html:316 templates/home/base.html:353
++msgid "Poshan Vatika"
++msgstr "पोषण वाटिका"
++
++#: templates/home/base.html:321 templates/home/base.html:356
+ msgid "About"
+ msgstr "बारे में"
+ 
+-#: templates/home/base.html:181
++#: templates/home/base.html:322 templates/home/base.html:357
+ msgid "My Poshanvatikas"
+ msgstr "मेरी पोषणवाटिकाएं "
+ 
+-#: templates/home/base.html:183
++#: templates/home/base.html:323 templates/home/base.html:358
+ msgid "Beneficiaries"
+ msgstr "लाभार्थी"
+ 
+-#: templates/home/base.html:184 templates/home/base.html:235
++#: templates/home/base.html:324 templates/home/base.html:359
+ msgid "Compendiums"
+ msgstr "सारसारांश"
+ 
+-#: templates/home/base.html:187 templates/home/base.html:236
+-msgid "Marketplace"
+-msgstr "बाजार"
+-
+-#: templates/home/base.html:189 templates/home/base.html:238
+-#: templates/home/base.html:284
++#: templates/home/base.html:325 templates/home/base.html:360
+ msgid "Contact"
+ msgstr "संपर्क"
+ 
+-#: templates/home/base.html:223
+-#, fuzzy
+-#| msgid "- Welcome {{ user.username }}"
+-msgid "Welcome {{ user.username }}"
+-msgstr "- स्वागत हैं {{ आपका  . नाम }"
+-
+-#: templates/home/base.html:232
+-msgid "My Pohanvatikas"
+-msgstr "मेरी पोषण वाटिकाएं "
+-
+-#: templates/home/base.html:234
+-msgid "Nutrition Beneficiaries"
+-msgstr "पोषण लाभार्थी"
+-
+-#: templates/home/base.html:237
+-msgid "News"
+-msgstr "समाचार"
+-
+-#: templates/home/base.html:239 templates/home/base.html:322
+-#: templates/home/sarkari.html:122 templates/home/viewVatikas.html:143
+-msgid "POSHANVATIKA"
+-msgstr "पोषण वाटिका"
+-
+-#: templates/home/base.html:240 templates/home/base.html:323
+-msgid "Map"
+-msgstr "नक्शा"
+-
+-#: templates/home/base.html:241 templates/home/base.html:325
+-msgid "Reports(coming soon)"
+-msgstr "रिपोर्ट्स (जल्द ही अपलोड करेंगे)"
+-
+-#: templates/home/base.html:243 templates/home/base.html:327
+-msgid "Feedback(coming soon)"
+-msgstr "अभिप्राय(जल्द ही अपलोड करेंगे)"
+-
+-#: templates/home/base.html:251 templates/home/base.html:337
+-#: templates/home/sarkari.html:92 templates/home/viewVatikas.html:118
+-msgid "Logout"
+-msgstr "लॉग आउट"
+-
+-#: templates/home/base.html:253 templates/home/base.html:339
+-#: templates/home/sarkari.html:94 templates/home/viewVatikas.html:121
+-msgid "Login"
+-msgstr "लॉग इन"
+-
+-#: templates/home/base.html:254 templates/home/base.html:340
+-#: templates/home/sarkari.html:95 templates/home/viewVatikas.html:122
+-msgid "Register"
+-msgstr "पंजीकरण"
+-
+-#: templates/home/base.html:260 templates/home/base.html:362
+-#: templates/home/sarkari.html:101 templates/home/viewVatikas.html:126
+-msgid "DATA CONTRIBUTION AND FORMS"
+-msgstr "डाटा संग्रह और फॉर्म"
+-
+-#: templates/home/base.html:263 templates/home/base.html:365
+-#: templates/home/sarkari.html:104 templates/home/viewVatikas.html:127
+-msgid "PoshanVaitka Form"
+-msgstr "पोषण वाटिका फॉर्म"
+-
+-#: templates/home/base.html:264 templates/home/base.html:366
+-#: templates/home/sarkari.html:105 templates/home/viewVatikas.html:128
+-msgid "Capture PoshanVatikas"
+-msgstr "पोषण वाटिका का फ़ोटो लें"
+-
+-#: templates/home/base.html:266 templates/home/base.html:368
+-#: templates/home/sarkari.html:107 templates/home/viewVatikas.html:129
+-msgid "Capture Wells"
+-msgstr "कुआँ  का फ़ोटो लें"
+-
+-#: templates/home/base.html:268 templates/home/base.html:370
+-#: templates/home/sarkari.html:109 templates/home/viewVatikas.html:130
+-msgid "Capture Seed"
+-msgstr "बीजों का फ़ोटो लें "
+-
+-#: templates/home/base.html:269 templates/home/base.html:371
+-#: templates/home/sarkari.html:110 templates/home/viewVatikas.html:131
+-msgid "View All PoshanVatikas"
+-msgstr "सभी पोषण वाटिका दिखाएं"
+-
+-#: templates/home/base.html:270 templates/home/base.html:372
+-#: templates/home/sarkari.html:113 templates/home/viewVatikas.html:136
+-msgid "View Wells Data"
+-msgstr "कूँओं का डाटा दिखाएं"
++#: templates/home/base.html:333
++msgid "Language"
++msgstr "भाषा"
+ 
+-#: templates/home/base.html:271 templates/home/base.html:373
+-#: templates/home/sarkari.html:114 templates/home/viewVatikas.html:137
+-msgid "View Wells"
+-msgstr "कुआँ दिखाएं"
++#: templates/home/base.html:343
++msgid "Menu"
++msgstr "मेनू"
+ 
+-#: templates/home/base.html:273 templates/home/base.html:375
+-#: templates/home/sarkari.html:116 templates/home/viewVatikas.html:139
+-msgid "Archived PoshanVatikas"
+-msgstr "संग्रहित पोषण वाटिका"
++#: templates/home/base.html:398
++msgid "The website is under construction"
++msgstr "वेबसाइट निर्माणाधीन है"
+ 
+ #: templates/home/captureVatikaPic.html:25
+-#, fuzzy
+-#| msgid "- Welcome Guest"
+ msgid "Welcome, "
+-msgstr "- आपका स्वागत है"
++msgstr "स्वागत है, "
+ 
+ #: templates/home/captureVatikaPic.html:29
+-#, fuzzy
+-#| msgid "PoshanVatika"
+ msgid "Poshan vatika"
+ msgstr "पोषण वाटिका"
+ 
+@@ -267,18 +180,16 @@ msgid "Add NutriGarden"
+ msgstr "पोषण वाटिका  की जानकारी दें"
+ 
+ #: templates/home/captureVatikaPic.html:71
+-#, fuzzy
+ msgid "Capture"
+-msgstr "फ़ोटो लें"
++msgstr "फ़ोटो लें"
+ 
+ #: templates/home/captureVatikaPic.html:74
+ msgid "Allow Camera access to app"
+ msgstr "ऐप को कैमरा एक्सेस की अनुमति दें"
+ 
+ #: templates/home/captureVatikaPic.html:80
+-#, fuzzy
+ msgid "Beneficiary Name:"
+-msgstr "लाभार्थी"
++msgstr "लाभार्थी का नाम:"
+ 
+ #: templates/home/captureVatikaPic.html:87
+ msgid ""
+@@ -295,28 +206,22 @@ msgid "Name of Village:"
+ msgstr "गांव का नाम"
+ 
+ #: templates/home/captureVatikaPic.html:94
+-#, fuzzy
+-#| msgid "Nutrient Name"
+ msgid "Village Name"
+-msgstr "गांव का नाम"
++msgstr "गाँव का नाम"
+ 
+ #: templates/home/captureVatikaPic.html:99
+ msgid "Name of District:"
+ msgstr "जिला का नाम"
+ 
+ #: templates/home/captureVatikaPic.html:100
+-#, fuzzy
+-#| msgid "Nutrient Name"
+ msgid "District Name"
+-msgstr "जिला का नाम"
++msgstr "ज़िले का नाम"
+ 
+ #: templates/home/captureVatikaPic.html:105
+ msgid "Name of State:"
+ msgstr "राज्य का नाम"
+ 
+ #: templates/home/captureVatikaPic.html:106
+-#, fuzzy
+-#| msgid "Nutrient Name"
+ msgid "State Name"
+ msgstr "राज्य का नाम"
+ 
+@@ -342,10 +247,8 @@ msgstr "लोंजीट्यूड डालिए"
+ 
+ #: templates/home/captureVatikaPic.html:129
+ #: templates/home/uploadVatikaPic.html:85
+-#, fuzzy
+-#| msgid "Add NutriGarden"
+ msgid "Type of Nutri-Garden:"
+-msgstr "पोषणवाटिका का प्रकार:"
++msgstr "पोषण वाटिका का प्रकार:"
+ 
+ #: templates/home/captureVatikaPic.html:130
+ #: templates/home/uploadVatikaPic.html:88
+@@ -374,23 +277,17 @@ msgstr "सामुदायिक स्तर - बाहरी सहाय
+ 
+ #: templates/home/captureVatikaPic.html:135
+ #: templates/home/uploadVatikaPic.html:93
+-#, fuzzy
+-#| msgid "Add NutriGarden"
+ msgid "School Nutri-Garden"
+ msgstr "स्कूल पोषण वाटिका"
+ 
+ #: templates/home/captureVatikaPic.html:136
+ #: templates/home/uploadVatikaPic.html:94
+-#, fuzzy
+-#| msgid "Add NutriGarden"
+ msgid "Anganwadi level Nutri-Garden"
+-msgstr "आंगनवाड़ी स्तरीय पोषण वाटिका"
++msgstr "आंगनवाड़ी स्तर की पोषण वाटिका"
+ 
+ #: templates/home/captureVatikaPic.html:137
+-#, fuzzy
+-#| msgid "Add NutriGarden"
+ msgid "Type of Nutri-Garden"
+-msgstr "पोषण वाटिका जोड़ें"
++msgstr "पोषण वाटिका का प्रकार"
+ 
+ #: templates/home/captureVatikaPic.html:137
+ #: templates/home/captureVatikaPic.html:162
+@@ -415,7 +312,8 @@ msgstr "अन्य"
+ #: templates/home/captureVatikaPic.html:143
+ #: templates/home/uploadVatikaPic.html:104
+ msgid "If getting support from local NGO, name the NGO and locality of NGO"
+-msgstr "यदि स्थानीय संस्था से समर्थन मिल रहा है, तो संस्था क्षेत्र का नाम बताएं"
++msgstr ""
++"यदि स्थानीय संस्था से समर्थन मिल रहा है, तो संस्था क्षेत्र का नाम बताएं"
+ 
+ #: templates/home/captureVatikaPic.html:145
+ msgid "Local NGO Name and Locality"
+@@ -425,7 +323,9 @@ msgstr "स्थानीय संस्था का नाम और क्
+ msgid ""
+ "If getting support from Government, name of the Department/ Ministry "
+ "providing support"
+-msgstr "यदि सरकार से सहायता मिल रही है तो विभाग/मंत्रालय का नाम देंसमर्थन प्रदान करना"
++msgstr ""
++"यदि सरकार से सहायता मिल रही है तो विभाग/मंत्रालय का नाम देंसमर्थन प्रदान "
++"करना"
+ 
+ #: templates/home/captureVatikaPic.html:152
+ msgid "Government Department/Ministry"
+@@ -433,8 +333,6 @@ msgstr "सरकारी विभाग/मंत्रालय "
+ 
+ #: templates/home/captureVatikaPic.html:158
+ #: templates/home/uploadVatikaPic.html:111
+-#, fuzzy
+-#| msgid "Add NutriGarden"
+ msgid "Level of Nutri-Garden"
+ msgstr "पोषण वाटिका का स्तर"
+ 
+@@ -455,17 +353,13 @@ msgstr "अतिरिक्त उपज का मूल्य वर्ध
+ 
+ #: templates/home/captureVatikaPic.html:162
+ #: templates/home/captureVatikaPic.html:171
+-#, fuzzy
+-#| msgid "Add NutriGarden"
+ msgid "level of Nutri-Garden"
+ msgstr "पोषण वाटिका का स्तर"
+ 
+ #: templates/home/captureVatikaPic.html:167
+ #: templates/home/uploadVatikaPic.html:120
+-#, fuzzy
+-#| msgid "Nutrient Name"
+ msgid "Nutri-garden scale"
+-msgstr "पोषण वाटिका का स्तर"
++msgstr "पोषण वाटिका का पैमाना"
+ 
+ #: templates/home/captureVatikaPic.html:168
+ #: templates/home/uploadVatikaPic.html:121
+@@ -706,10 +600,8 @@ msgid "Canel"
+ msgstr "कैनल"
+ 
+ #: templates/home/captureVatikaPic.html:289
+-#, fuzzy
+-#| msgid "Nal coup (Sarkari Nal), grey /wastewate"
+ msgid "Nal coup (Sarkari Nal), grey /wastewate"
+-msgstr "नल"
++msgstr "नल/कूप (सरकारी नल), ग्रे/अपशिष्ट जल"
+ 
+ #: templates/home/captureVatikaPic.html:295
+ msgid "Irrigation Water Availability"
+@@ -740,7 +632,8 @@ msgstr "अतिरिक्त पानी की उपलब्धता"
+ msgid ""
+ "Name the organizations / government schemes supporting the school Nutri-"
+ "Garden"
+-msgstr "स्कूल में पोषण वाटिका करने वाले संस्था/ सरकारी योजनाओं के नाम बताएं-बगीचा"
++msgstr ""
++"स्कूल में पोषण वाटिका करने वाले संस्था/ सरकारी योजनाओं के नाम बताएं-बगीचा"
+ 
+ #: templates/home/captureVatikaPic.html:306
+ msgid "name the organization"
+@@ -752,7 +645,8 @@ msgid ""
+ "Any weekly classes/course work dedicated to Nutri-Garden and training to "
+ "students?"
+ msgstr ""
+-"पोषण वाटिका और प्रशिक्षण को समर्पित कोई भी साप्ताहिक कक्षा/पाठ्यक्रम कार्यछात्र?"
++"पोषण वाटिका और प्रशिक्षण को समर्पित कोई भी साप्ताहिक कक्षा/पाठ्यक्रम "
++"कार्यछात्र?"
+ 
+ #: templates/home/captureVatikaPic.html:313
+ msgid "Any weekly classes"
+@@ -780,7 +674,7 @@ msgstr "साप्ताहिक 3 घंटे"
+ #: templates/home/captureVatikaPic.html:323
+ #: templates/home/uploadVatikaPic.html:273
+ msgid "Weekly 4 hr"
+-msgstr ""
++msgstr "साप्ताहिक 4 घंटे"
+ 
+ #: templates/home/captureVatikaPic.html:324
+ #: templates/home/uploadVatikaPic.html:274
+@@ -810,7 +704,8 @@ msgstr "पोषण वाटिका से अतिरिक्त उप
+ #: templates/home/captureVatikaPic.html:334
+ #: templates/home/uploadVatikaPic.html:284
+ msgid "Using Nutri-Garden as a open field science laboratory"
+-msgstr "पोषण वाटिका को एक खुले क्षेत्र की विज्ञान प्रयोगशाला के रूप में उपयोग करना"
++msgstr ""
++"पोषण वाटिका को एक खुले क्षेत्र की विज्ञान प्रयोगशाला के रूप में उपयोग करना"
+ 
+ #: templates/home/captureVatikaPic.html:335
+ #: templates/home/uploadVatikaPic.html:285
+@@ -822,7 +717,8 @@ msgstr "आंगनवाड़ी के ताजे पके हुए भ
+ msgid ""
+ "sharing the excess produce from Nutri-Garden to families of school children"
+ msgstr ""
+-" पोषण वाटिका से प्राप्त अतिरिक्त उपज को स्कूली बच्चों के परिवारों के साथ साझा करना"
++" पोषण वाटिका से प्राप्त अतिरिक्त उपज को स्कूली बच्चों के परिवारों के साथ "
++"साझा करना"
+ 
+ #: templates/home/captureVatikaPic.html:344
+ #: templates/home/uploadVatikaPic.html:294
+@@ -841,8 +737,6 @@ msgstr "एएफआईएफ"
+ 
+ #: templates/home/captureVatikaPic.html:353
+ #: templates/home/uploadVatikaPic.html:304
+-#, fuzzy
+-#| msgid "PoshanVatika"
+ msgid "Poshanvatika"
+ msgstr "पोषण वाटिका"
+ 
+@@ -850,118 +744,334 @@ msgstr "पोषण वाटिका"
+ msgid "Submit"
+ msgstr "दर्ज करों"
+ 
+-#: templates/home/sarkari.html:88 templates/home/viewVatikas.html:117
+-#: templates/home/viewVatikas.html:120
+-msgid "USER AUTHENTICATION"
+-msgstr "उपभोक्ता प्रमाणीकरण"
++#: templates/home/login.html:18 templates/home/login.html:22
++#: templates/home/viewVatikas.html:317
++msgid "Login"
++msgstr "लॉग इन"
+ 
+-#: templates/home/sarkari.html:111 templates/home/viewVatikas.html:135
+-#, fuzzy
+-#| msgid "View All PoshanVatikas"
+-msgid "View AFIF PoshanVatikas"
+-msgstr "सभी पोषण वाटिका दिखाए"
++#: templates/home/login.html:25
++msgid "New user?"
++msgstr "नए उपयोगकर्ता?"
+ 
+-#: templates/home/sarkari.html:124 templates/home/viewVatikas.html:144
+-msgid "Reports(coming soon..)"
+-msgstr "रिपोर्ट्स (जल्द ही अपलोड करेंगे)"
++#: templates/home/login.html:25
++msgid "Create your account"
++msgstr "अपना खाता बनाएँ"
+ 
+-#: templates/home/sarkari.html:126 templates/home/viewVatikas.html:145
+-msgid "Feedback(coming soon..)"
+-msgstr "अभिप्राय(जल्द ही अपलोड करेंगे)"
++#: templates/home/register.html:29
++msgid "Signup Form"
++msgstr "साइन अप फ़ॉर्म"
++
++#: templates/home/register.html:51
++msgid "Signup"
++msgstr "साइन अप करें"
++
++#: templates/home/register.html:55
++msgid "Already have an account?"
++msgstr "क्या आपका पहले से खाता है?"
++
++#: templates/home/register.html:55
++msgid "Log in"
++msgstr "लॉग इन करें"
+ 
+ #: templates/home/uploadVatikaPic.html:43
+-#, fuzzy
+-#| msgid "name the organization"
+ msgid "Name of the organization"
+ msgstr "संस्था का नाम"
+ 
+ #: templates/home/uploadVatikaPic.html:129
+-#, fuzzy
+-#| msgid "Are you selling the surplus from Nutri-Garden"
+ msgid "Are you selling the surplus from Nutri-Garden "
+-msgstr "क्या आप पोषण वाटिका की अतिरिक्त उपज बेच रहे हैं?"
++msgstr "क्या आप पोषण वाटिका का अतिरिक्त उत्पादन बेच रहे हैं "
+ 
+ #: templates/home/uploadVatikaPic.html:202
+-#, fuzzy
+-#| msgid "More than 10000 Rs"
+ msgid "More than 1000 Rs/month"
+-msgstr "10000 रु से ज्यादा"
++msgstr "1000 रु./माह से अधिक"
+ 
+ #: templates/home/uploadVatikaPic.html:203
+-#, fuzzy
+-#| msgid "2000 to 5000 Rs"
+ msgid "1000 to 2500 Rs/month"
+-msgstr "2000 से 5000 रु"
++msgstr "1000 से 2500 रु./माह"
+ 
+ #: templates/home/uploadVatikaPic.html:204
+-#, fuzzy
+-#| msgid "2000 to 5000 Rs"
+ msgid "2500 to 5000 Rs/month"
+-msgstr "2000 से 5000 रु"
++msgstr "2500 से 5000 रु./माह"
+ 
+ #: templates/home/uploadVatikaPic.html:205
+-#, fuzzy
+-#| msgid "5000 to 10000 Rs"
+ msgid "5000 to 10000 Rs/month"
+-msgstr "5000 से 10000 रु"
++msgstr "5000 से 10000 रु./माह"
+ 
+ #: templates/home/uploadVatikaPic.html:206
+-#, fuzzy
+-#| msgid "2000 to 5000 Rs"
+ msgid "10000 to 15000 Rs/month"
+-msgstr "2000 से 5000 रु"
++msgstr "10000 से 15000 रु./माह"
+ 
+ #: templates/home/uploadVatikaPic.html:207
+-#, fuzzy
+-#| msgid "5000 to 10000 Rs"
+ msgid "15000 to 20000 Rs/month"
+-msgstr "5000 से 10000 रु"
++msgstr "15000 से 20000 रु./माह"
+ 
+ #: templates/home/uploadVatikaPic.html:208
+-#, fuzzy
+-#| msgid "Less than 2000"
+ msgid "Less than 20000 Rs/month"
+-msgstr "2000 से कम"
++msgstr "20000 रु./माह से कम"
+ 
+ #: templates/home/uploadVatikaPic.html:239
+-#, fuzzy
+-#| msgid "Nal coup (Sarkari Nal), grey /wastewate"
+ msgid "Nal coup (Sarkari Nal), grey /wastewate "
+-msgstr "नल"
++msgstr "नल/कूप (सरकारी नल), ग्रे/अपशिष्ट जल "
+ 
+ #: templates/home/uploadVatikaPic.html:305
+-#, fuzzy
+-#| msgid "Nutrient Name"
+ msgid "Nutri-garden"
+-msgstr "पोषण वाटिका का स्तर"
++msgstr "पोषण वाटिका"
+ 
+-#: templates/home/viewVatikas.html:133
+-#, fuzzy
+-#| msgid "View All PoshanVatikas"
+-msgid "View MWCD PoshanVatikas"
++#: templates/home/viewVatikas.html:302 templates/map/map.html:87
++msgid "Forms & Login"
++msgstr "फ़ॉर्म और लॉगिन"
++
++#: templates/home/viewVatikas.html:313 templates/home/viewVatikas.html:316
++msgid "USER AUTHENTICATION"
++msgstr "उपभोक्ता प्रमाणीकरण"
++
++#: templates/home/viewVatikas.html:314
++msgid "Logout"
++msgstr "लॉग आउट"
++
++#: templates/home/viewVatikas.html:318
++msgid "Register"
++msgstr "पंजीकरण"
++
++#: templates/home/viewVatikas.html:322
++msgid "DATA CONTRIBUTION AND FORMS"
++msgstr "डाटा संग्रह और फॉर्म"
++
++#: templates/home/viewVatikas.html:323 templates/map/map.html:113
++msgid "Offline PoshanVaitka Form"
++msgstr "ऑफ़लाइन पोषण वाटिका फ़ॉर्म"
++
++#: templates/home/viewVatikas.html:324 templates/map/map.html:114
++msgid "Online PoshanVatika Form"
++msgstr "ऑनलाइन पोषण वाटिका फ़ॉर्म"
++
++#: templates/home/viewVatikas.html:325
++msgid "Capture Wells"
++msgstr "कुआँ  का फ़ोटो लें"
++
++#: templates/home/viewVatikas.html:326
++msgid "Capture Seed"
++msgstr "बीजों का फ़ोटो लें "
++
++#: templates/home/viewVatikas.html:327
++msgid "View All PoshanVatikas"
+ msgstr "सभी पोषण वाटिका दिखाएं"
+ 
+-#~ msgid "PoshanVatika"
+-#~ msgstr "पोषण वाटिका"
++#: templates/home/viewVatikas.html:329
++msgid "View MWCD PoshanVatikas"
++msgstr "MWCD पोषण वाटिकाएँ देखें"
++
++#: templates/home/viewVatikas.html:331
++msgid "View AFIF PoshanVatikas"
++msgstr "AFIF पोषण वाटिकाएँ देखें"
++
++#: templates/home/viewVatikas.html:332
++msgid "View Wells Data"
++msgstr "कूँओं का डाटा दिखाएं"
++
++#: templates/home/viewVatikas.html:333
++msgid "View Wells"
++msgstr "कुआँ दिखाएं"
++
++#: templates/home/viewVatikas.html:335
++msgid "Archived PoshanVatikas"
++msgstr "संग्रहित पोषण वाटिका"
+ 
+-#~ msgid " - Welcome Guest"
+-#~ msgstr "- आपका स्वागत हैं"
++#: templates/home/viewVatikas.html:339
++msgid "POSHANVATIKA"
++msgstr "पोषण वाटिका"
+ 
+-#~ msgid "Name:"
+-#~ msgstr "लाभार्थी का नाम"
++#: templates/home/viewVatikas.html:340
++msgid "Reports(coming soon..)"
++msgstr "रिपोर्ट्स (जल्द ही अपलोड करेंगे)"
+ 
+-#, fuzzy
+-#~| msgid "View All PoshanVatikas"
+-#~ msgid "View PoshanVaitka"
+-#~ msgstr "सभी पोषण वाटिका दिखाए"
++#: templates/home/viewVatikas.html:341
++msgid "Feedback(coming soon..)"
++msgstr "अभिप्राय(जल्द ही अपलोड करेंगे)"
+ 
+-#, fuzzy
+-#~| msgid "Contact"
+-#~ msgid "Contact details"
+-#~ msgstr "संपर्क"
++#: templates/home/viewVatikas.html:352
++msgid "Show Statistics"
++msgstr "आँकड़े दिखाएँ"
++
++#: templates/home/viewVatikas.html:363
++msgid "Statistics"
++msgstr "आँकड़े"
++
++#: templates/home/viewVatikas.html:375
++msgid "By year"
++msgstr "वर्षवार"
++
++#: templates/home/viewVatikas.html:378
++msgid "By state"
++msgstr "राज्यवार"
++
++#: templates/home/viewVatikas.html:387
++msgid "AFIF Total Vatikas"
++msgstr "AFIF कुल वाटिकाएँ"
++
++#: templates/home/viewVatikas.html:391
++#, python-format
++msgid "Spread across %(n)s state"
++msgid_plural "Spread across %(n)s states"
++msgstr[0] "%(n)s राज्य में फैली हुई"
++msgstr[1] "%(n)s राज्यों में फैली हुई"
++
++#: templates/home/viewVatikas.html:392
++msgid "See the By year and By state tabs for the breakdown."
++msgstr "विवरण के लिए वर्षवार और राज्यवार टैब देखें।"
++
++#: templates/home/viewVatikas.html:401 templates/home/viewVatikas.html:421
++msgid "Year"
++msgstr "वर्ष"
++
++#: templates/home/viewVatikas.html:401
++msgid "Vatikas added"
++msgstr "जोड़ी गई वाटिकाएँ"
++
++#: templates/home/viewVatikas.html:405 templates/home/viewVatikas.html:425
++msgid "Unknown"
++msgstr "अज्ञात"
++
++#: templates/home/viewVatikas.html:409 templates/home/viewVatikas.html:435
++#: templates/home/viewVatikas.html:1725
++msgid "Total"
++msgstr "कुल"
++
++#: templates/home/viewVatikas.html:413 templates/home/viewVatikas.html:440
++msgid "No data yet."
++msgstr "अभी कोई डेटा नहीं है।"
++
++#: templates/home/viewVatikas.html:423
++msgid "All years"
++msgstr "सभी वर्ष"
++
++#: templates/home/viewVatikas.html:430
++msgid "Vatikas"
++msgstr "वाटिकाएँ"
++
++#: templates/home/viewVatikas.html:778 templates/home/viewVatikas.html:909
++#: templates/home/viewVatikas.html:963
++msgid "Organization name"
++msgstr "संस्था का नाम"
+ 
+-#~ msgid "Current Language:"
+-#~ msgstr "वर्तमान भाषा"
++#: templates/home/viewVatikas.html:787 templates/home/viewVatikas.html:917
++#: templates/home/viewVatikas.html:971
++msgid "District/Village"
++msgstr "ज़िला/गाँव"
++
++#: templates/home/viewVatikas.html:795 templates/home/viewVatikas.html:925
++#: templates/home/viewVatikas.html:979 templates/home/viewVatikas.html:1072
++#: templates/home/viewVatikas.html:1086
++msgid "Type of Nutrigarden"
++msgstr "पोषण वाटिका का प्रकार"
++
++#: templates/home/viewVatikas.html:802 templates/home/viewVatikas.html:932
++#: templates/home/viewVatikas.html:986 templates/home/viewVatikas.html:993
++#: templates/home/viewVatikas.html:1000 templates/home/viewVatikas.html:1007
++#: templates/home/viewVatikas.html:1079
++msgid "Area of Nutrigarden"
++msgstr "पोषण वाटिका का क्षेत्रफल"
++
++#: templates/home/viewVatikas.html:809 templates/home/viewVatikas.html:1100
++msgid "Level of Nutrigarden"
++msgstr "पोषण वाटिका का स्तर"
++
++#: templates/home/viewVatikas.html:816 templates/home/viewVatikas.html:1107
++msgid "Scale of Nutrigarden"
++msgstr "पोषण वाटिका का पैमाना"
++
++#: templates/home/viewVatikas.html:824
++msgid "Seasonal Vegetable"
++msgstr "मौसमी सब्ज़ी"
++
++#: templates/home/viewVatikas.html:831
++msgid "Perennial Vegetable"
++msgstr "बारहमासी सब्ज़ी"
++
++#: templates/home/viewVatikas.html:838
++msgid "Fruits Name"
++msgstr "फलों के नाम"
++
++#: templates/home/viewVatikas.html:845
++msgid "Monthly Earnings"
++msgstr "मासिक आय"
++
++#: templates/home/viewVatikas.html:1041 templates/home/viewVatikas.html:1224
++msgid "Beneficiary name"
++msgstr "लाभार्थी का नाम"
++
++#: templates/home/viewVatikas.html:1049
++msgid "Organisation name"
++msgstr "संस्था का नाम"
++
++#: templates/home/viewVatikas.html:1093
++msgid "Name of Local NGO giving Support"
++msgstr "सहयोग देने वाले स्थानीय एनजीओ का नाम"
++
++#: templates/home/viewVatikas.html:1114
++msgid "Seaonal Vegetables"
++msgstr "मौसमी सब्ज़ियाँ"
++
++#: templates/home/viewVatikas.html:1121
++msgid "Perennial Vegetables"
++msgstr "बारहमासी सब्ज़ियाँ"
++
++#: templates/home/viewVatikas.html:1128
++msgid "Earning Per Month"
++msgstr "मासिक आय"
++
++#: templates/home/viewVatikas.html:1135
++msgid "Expenses per Month"
++msgstr "मासिक खर्च"
++
++#: templates/home/viewVatikas.html:1142
++msgid "Source of Irrigation"
++msgstr "सिंचाई का स्रोत"
++
++#: templates/home/viewVatikas.html:1245
++msgid "Tehsil"
++msgstr "तहसील"
++
++#: templates/home/viewVatikas.html:1266
++msgid "Area of nutrigarden"
++msgstr "पोषण वाटिका का क्षेत्रफल"
++
++#: templates/home/viewVatikas.html:1273
++msgid "Number of Varieties grown"
++msgstr "उगाई गई किस्मों की संख्या"
++
++#: templates/home/viewVatikas.html:1280
++msgid "List of varieties"
++msgstr "किस्मों की सूची"
++
++#: templates/home/viewVatikas.html:1287
++msgid "Type of seed"
++msgstr "बीज का प्रकार"
++
++#: templates/home/viewVatikas.html:1294
++msgid "Source of seed"
++msgstr "बीज का स्रोत"
++
++#: templates/home/viewVatikas.html:1301
++msgid "Estimated Yield"
++msgstr "अनुमानित उपज"
++
++#: templates/home/viewVatikas.html:1308
++msgid "External support"
++msgstr "बाहरी सहयोग"
++
++#: templates/home/viewVatikas.html:1315
++msgid "Support from AFIF"
++msgstr "AFIF से सहयोग"
++
++#: templates/home/viewVatikas.html:1322
++msgid "Location"
++msgstr "स्थान"
++
++#: templates/home/viewVatikas.html:1567
++msgid "PoshanVatika"
++msgstr "पोषण वाटिका"
+ 
+-#~ msgid "Available Languages:"
+-#~ msgstr "उपलब्ध भाषाए"
++#: templates/home/viewVatikas.html:1664
++msgid "Reset view"
++msgstr "दृश्य रीसेट करें"
+diff --git a/locale/mr/LC_MESSAGES/django.mo b/locale/mr/LC_MESSAGES/django.mo
+index 748288938e5f475e1ebb422c29482ad037b16f76..5cd7cbe4c529ec4392e40383385a382d70b8d748 100644
+GIT binary patch
+literal 23141
+zcmc(m36xw_na3}R2oVPbLDW$nDv}_bP69z_me5IOlU`!F6F}T5U9Y=~R9CgNBs3!$
+z5C|#=jz$<11Ev~~eKBk@z_{S(;5dr7j?k_sj*dsq9FK}RzyJO2tF5aSkU3Mw+y8gB
+z?|%Dt-y=S@|DHP>zhBV)o|b;Tb8p<kxf}mZqt0D;fO9VZ-w*B!?f?%4KLs8LeinQw
+z`1OFl2=jZq#JT+#e>pf0JRH>erJ(ko42o_V)KO#Li@^7S2Z5J@dxF=3`-3-v&jTL-
+zMfZ!K_<a=I2mCGga_}io^k2$hnqLIAgFT?=oDHrAF9mhZkHI$ZkKjUZK7%^<6cAC|
+zTLX@PqH`X2H24|taPXI)_&x|F2oD2a2p$vqtH2l2KPB`tp!hut+#5U(MCI;cQ1a~v
+z{f~pv_byQMZUwdeeo%6K2|N<~3Ag|}7@?)l<)G;Gg5rN8_zLh0Q2Q?cMeh<&{9Xwz
+z25$z%=Oie5{1%j+_jsB0UmP$3rN{Pw%R!y90fZHo0Y&E=Q2Rd;`ny7Zcfc=#9N``X
+zMeo<3_}K#^iq8HZrgVpc;&&M+`Fg-tfv178)0yC2;Mw3t@H}t@_<isg@YM(}eV+=>
+z2RDICxetPG0IvaG34Q~Vetr}151{rv2W4yhzM%AS7%0Av2E|t&i0inwf#SCaO8yH$
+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
+W`uNM7NyUTS!XSnIQ4ZB~yZc|NxVw)4
+
+literal 3127
+zcmb`HTWl0%6vqd_TfLy*4ZQG`sG-3v7elN|OPID>*wEc=w%ZzrF;2Hb8N1zSW@f>L
+zkRXYuF}_i1h^CUxYULi1BD_dqOiX<7Ss%<i@S-m!#s`cK`a9q3wzL)u>SSkr^WDz*
+zpUdozE0&ELTx+?X;(lR?VQhe{cktl44j+QQ!{xAHsbM?~SHnAD3w#W2gAc$y_$VyG
+z`{7t^{wTbU@iBNe`~*G;r=jfs8a@txfMWMoco)15`5Axmkn>BI#X6Ql(X|HhGdA*&
+z^IM?!&A^A@p4zws?_oR!AAv`p=$?Qp;knxQE7-vJdnoZ<gU`a>U^}^4g}C*MUq#$A
+z@LkvnKZBCLYp?|_A;>3S5^jgRa0@(E<F{}HV-Y1>315cK!%p~mja4Xd{tQLuA5e5H
+zzc=O@_#)#Ca5F4Iv3DFk2S0~v;CFB%`~@ng2vYQ#Fa=+O;x~jZ!JnYS)kxCU$~u&N
+zZ$TG+14)O@J<zp6n$Df%mv+&5#fMyt+=Q$zQmA7PU2;i%S8+ecEj5$=l1p)~=9WB4
+zO{Gujm-HGEbPc5rlB4=1@e`)*ulk(yhQu*@sf2pPE*0GoTkWXWeqh{ueDI*E__o(9
+zkFv#qLx&7=z^w#^=@s`m`|Uy1<NEuoa=#Tg!<KKf+hu#NQ*<oPv3;Y%8VxF*y<ks$
+zw%4`?XSblJ!~u6?)GiM?l@WO_2UamKI?aNqI&#@UKHc6|NawQ3%yz1-Tt3rlbYWt^
+zDh{tB8mBy@eAg{EEjruW++=jSLrz(q5<tcp<@Sc{V6<cvZ6h;=Od{D|i$sqlwE9HW
+zKHwYKO5izx<CfL@NPBX<JI!prSxE0Pje1I)VAxV!t~W9}BS|vy_K@QTw#Un;>jnON
+z@rz7~_P*X!UYUJ`ovCag-GQH6*64Ta1IjFw7UWk?$N8LlRh?E~8N1zzrv`abj<5X6
+zz=#tB)X=XKi?;9Yt&~b*jYf~>zF`-GM0zmMZ+kw$CRLBwvCG_%QvIoXFRmM6m5Gc$
+z<P0X-D?@&w;3ic=PcD(S_d9YXfkQi~cBjmIB9lvWnrde*nMtqTlgp+Wx-CCQ6g;c!
+zm#o0`lB%n(yIW<=OiHz;GG@AayV=>9Pxbb0V{3V+Vh!1ef^Cf?RkxYl(I-k;ySulS
+zoMzV>n%jedOgfXAlf9{VV}taOUB=zmD0%|>&0qr+cgkB;ai8V+cF@*W=t{KA?Gssh
+zZ7-237u`X+DydoqoS>nnRPn4*Lh9)!Re4ko{kF|pRs7nvuB;l{)TXAb4SZ2icr*%6
+zMd8J$`VNE3QT2l;oQc9Oqi`Y$!+8A)i+b<BURHdeH@a$OG_AeN$hR7WAL+qVR6W81
+ziyvws=b2^kauhN>p{FiH;gu-78f!ZhRo{=oFQRaYBeCj9y*M5pyr`|7)z1t1cr~gX
+z#^NmxV(Ublj?>!yBv0nBOjc@^&tNAC(Kn@Mk;jq4?3&g`7=J2jdWs{cmOzk*@>oB5
+zun-@V)Zg3};p13L=>3;46la9G#ZiqjbrQ+3NQ|A=DySeTI3*dS&S<^L8=l^)pFGFO
+zx1*30A&jh0{n*iYwNAQ1B**$saFU&IuaNbVjP*+ONYnpigf2wc1eOV98mn^?$Y*Ji
+zIr;{_M0JTL<1=~?H_!#f=k)kv9g8%O`loW=#u+J@IOhl@h&`Rq{>1aVuDZS6yTR~0
+zD>K^oTvMwB<x>mY)(_MT%7$C^B;}4vPfg=)!rSHBslK@Q?^ZBEfoZR^x_8HQ{leM$
+z#f=$fT)wM%TTXF~QpCz<)Pf?^vmqf$-B^#mh~x491&7(f;@mg6$d-Bb>-$B*4d1Y~
+zeX?Gy#T?PW`s4ZgPVAr7ADe`$Bj9hL77@Bp#17h==#e_fnC$R{NQ*Jxk8y5*7yWnr
+E7sj|lwg3PC
+
+diff --git a/locale/mr/LC_MESSAGES/django.po b/locale/mr/LC_MESSAGES/django.po
+index d2618ce..740e624 100755
+--- a/locale/mr/LC_MESSAGES/django.po
++++ b/locale/mr/LC_MESSAGES/django.po
+@@ -3,16 +3,15 @@
+ # This file is distributed under the same license as the PACKAGE package.
+ # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+ #
+-#, fuzzy
+ msgid ""
+ msgstr ""
+ "Project-Id-Version: PACKAGE VERSION\n"
+ "Report-Msgid-Bugs-To: \n"
+-"POT-Creation-Date: 2024-07-10 07:58+0000\n"
++"POT-Creation-Date: 2026-12-10 05:35-0600\n"
+ "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+ "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+ "Language-Team: LANGUAGE <LL@li.org>\n"
+-"Language: \n"
++"Language: mr\n"
+ "MIME-Version: 1.0\n"
+ "Content-Type: text/plain; charset=UTF-8\n"
+ "Content-Transfer-Encoding: 8bit\n"
+@@ -20,357 +19,276 @@ msgstr ""
+ 
+ #: home/forms.py:28 home/models.py:173
+ msgid "Picture"
+-msgstr ""
++msgstr "फोटो"
+ 
+-#: home/forms.py:29
++#: home/forms.py:29 templates/home/uploadVatikaPic.html:39
+ msgid "Name"
+-msgstr ""
++msgstr "नाव"
+ 
+ #: home/forms.py:30
+ msgid "Nutrient Name"
+-msgstr ""
++msgstr "पोषक घटकाचे नाव"
+ 
+ #: home/forms.py:31
+ msgid "Area"
+-msgstr ""
++msgstr "क्षेत्रफळ"
+ 
+-#: home/forms.py:32 home/models.py:167
++#: home/forms.py:32 home/models.py:167 templates/home/uploadVatikaPic.html:60
++#: templates/home/viewVatikas.html:1252
+ msgid "Village"
+-msgstr ""
++msgstr "गाव"
+ 
+-#: home/forms.py:33
++#: home/forms.py:33 templates/home/uploadVatikaPic.html:64
++#: templates/home/viewVatikas.html:1058 templates/home/viewVatikas.html:1238
+ msgid "District"
+-msgstr ""
++msgstr "जिल्हा"
+ 
+-#: home/forms.py:34 home/models.py:169
++#: home/forms.py:34 home/models.py:169 templates/home/uploadVatikaPic.html:68
++#: templates/home/viewVatikas.html:430 templates/home/viewVatikas.html:1231
+ msgid "State"
+-msgstr ""
++msgstr "राज्य"
+ 
+ #: home/forms.py:35 templates/home/captureVatikaPic.html:112
++#: templates/home/uploadVatikaPic.html:72 templates/home/viewVatikas.html:1065
++#: templates/home/viewVatikas.html:1259
+ msgid "Pincode"
+-msgstr ""
++msgstr "पिनकोड"
+ 
+-#: home/forms.py:36
++#: home/forms.py:36 templates/home/uploadVatikaPic.html:76
+ msgid "Latitude"
+-msgstr ""
++msgstr "अक्षांश"
+ 
+-#: home/forms.py:37
++#: home/forms.py:37 templates/home/uploadVatikaPic.html:80
+ msgid "Longitude"
+-msgstr ""
++msgstr "रेखांश"
+ 
+ #: home/forms.py:40
+ msgid "Upload a picture"
+-msgstr ""
++msgstr "फोटो अपलोड करा"
+ 
+ #: home/forms.py:41
+ msgid "Enter your name"
+-msgstr ""
++msgstr "तुमचे नाव नोंदवा"
+ 
+ #: home/forms.py:42
+ msgid "Enter the nutrient name"
+-msgstr ""
++msgstr "पोषक घटकाचे नाव नोंदवा"
+ 
+ #: home/forms.py:43
+ msgid "Enter the area"
+-msgstr ""
++msgstr "क्षेत्रफळ नोंदवा"
+ 
+ #: home/forms.py:44
+ msgid "Enter the village"
+-msgstr ""
++msgstr "गाव नोंदवा"
+ 
+ #: home/forms.py:45
+ msgid "Enter the district"
+-msgstr ""
++msgstr "जिल्हा नोंदवा"
+ 
+ #: home/forms.py:46
+ msgid "Enter the state"
+-msgstr ""
++msgstr "राज्य नोंदवा"
+ 
+ #: home/forms.py:47
+ msgid "Enter the pincode"
+-msgstr ""
++msgstr "पिनकोड नोंदवा"
+ 
+ #: home/forms.py:48
+ msgid "Enter the latitude"
+-msgstr ""
++msgstr "अक्षांश नोंदवा"
+ 
+ #: home/forms.py:49
+ msgid "Enter the longitude"
+-msgstr ""
++msgstr "रेखांश नोंदवा"
+ 
+ #: home/models.py:164 templates/home/captureVatikaPic.html:81
+-#, fuzzy
+-#| msgid "Beneficiaries"
+ msgid "Beneficiary Name"
+-msgstr "लाभार्थी"
++msgstr "लाभार्थ्याचे नाव"
++
++#: home/views.py:260
++msgid "Not specified"
++msgstr "नमूद नाही"
+ 
+-#: home/views.py:520 home/views_6feb23.py:477 home/views_6march23.py:500
++#: home/views.py:805 home/views_6march23.py:500
+ msgid "Your data is submitted successfully!"
+ msgstr "आपला डाटा सफलतापूर्वक सबमिट केला गेला आहे"
+ 
+-#: templates/home/base.html:166
+-msgid "PoshanVatika"
+-msgstr "पोषण वाटीका "
++#: templates/home/base.html:313 templates/home/base.html:320
++#: templates/home/base.html:355
++msgid "Home"
++msgstr "मुख्यपृष्ठ"
+ 
+-#: templates/home/base.html:167
+-msgid " - Welcome Guest"
+-msgstr "- आपले स्वागत आहे"
++#: templates/home/base.html:316 templates/home/base.html:353
++msgid "Poshan Vatika"
++msgstr "पोषण वाटिका"
+ 
+-#: templates/home/base.html:181 templates/home/base.html:234
++#: templates/home/base.html:321 templates/home/base.html:356
+ msgid "About"
+ msgstr "जाणून घ्या"
+ 
+-#: templates/home/base.html:182
++#: templates/home/base.html:322 templates/home/base.html:357
+ msgid "My Poshanvatikas"
+ msgstr "माझ्या पोषण वाटीका"
+ 
+-#: templates/home/base.html:184
++#: templates/home/base.html:323 templates/home/base.html:358
+ msgid "Beneficiaries"
+ msgstr "लाभार्थी"
+ 
+-#: templates/home/base.html:185 templates/home/base.html:238
++#: templates/home/base.html:324 templates/home/base.html:359
+ msgid "Compendiums"
+ msgstr "सारांश"
+ 
+-#: templates/home/base.html:188 templates/home/base.html:239
+-msgid "Marketplace"
+-msgstr "बाजार"
+-
+-#: templates/home/base.html:194 templates/home/base.html:241
++#: templates/home/base.html:325 templates/home/base.html:360
+ msgid "Contact"
+ msgstr "संपर्क"
+ 
+-#: templates/home/base.html:224 templates/home/base.html:242
+-#: templates/home/base.html:322 templates/home/sarkari.html:122
+-#: templates/home/viewVatikas.html:108
+-msgid "POSHANVATIKA"
+-msgstr "पोषण वाटीका"
+-
+-#: templates/home/base.html:226
+-msgid "- Welcome {{ user.username }}"
+-msgstr "- स्वागत आहे {{ आपले. नाव }}"
+-
+-#: templates/home/base.html:228
+-msgid "- Welcome Guest"
+-msgstr "- स्वागत आहे"
+-
+-#: templates/home/base.html:235
+-msgid "My Pohanvatikas"
+-msgstr "माझ्या पोषण वाटिका "
+-
+-#: templates/home/base.html:237
+-msgid "Nutrition Beneficiaries"
+-msgstr "पोषण लाभार्थी"
++#: templates/home/base.html:333
++msgid "Language"
++msgstr "भाषा"
+ 
+-#: templates/home/base.html:240
+-msgid "News"
+-msgstr "समाचार"
++#: templates/home/base.html:343
++msgid "Menu"
++msgstr "मेनू"
+ 
+-#: templates/home/base.html:243 templates/home/base.html:323
+-msgid "Map"
+-msgstr "नकाशा"
+-
+-#: templates/home/base.html:244 templates/home/base.html:325
+-msgid "Reports(coming soon)"
+-msgstr "रिपोर्टस (लवकरच अपलोड करू) "
+-
+-#: templates/home/base.html:246 templates/home/base.html:327
+-msgid "Feedback(coming soon)"
+-msgstr "अभिप्राय (लवकरच अपलोड करू)"
+-
+-#: templates/home/base.html:254 templates/home/base.html:337
+-#: templates/home/sarkari.html:92 templates/home/viewVatikas.html:78
+-msgid "Logout"
+-msgstr "लॉग आउट"
+-
+-#: templates/home/base.html:256 templates/home/base.html:339
+-#: templates/home/sarkari.html:94 templates/home/viewVatikas.html:80
+-msgid "Login"
+-msgstr "लॉग इन"
+-
+-#: templates/home/base.html:257 templates/home/base.html:340
+-#: templates/home/sarkari.html:95 templates/home/viewVatikas.html:81
+-msgid "Register"
+-msgstr "नोंदणी करा"
+-
+-#: templates/home/base.html:263 templates/home/base.html:362
+-#: templates/home/sarkari.html:101 templates/home/viewVatikas.html:87
+-msgid "DATA CONTRIBUTION AND FORMS"
+-msgstr "डेटा योगदान आणि फॉर्म"
+-
+-#: templates/home/base.html:266 templates/home/base.html:365
+-#: templates/home/sarkari.html:104 templates/home/viewVatikas.html:90
+-msgid "PoshanVaitka Form"
+-msgstr "पोषण वाटिका फॉर्म "
+-
+-#: templates/home/base.html:267 templates/home/base.html:366
+-#: templates/home/sarkari.html:105 templates/home/viewVatikas.html:91
+-msgid "Capture PoshanVatikas"
+-msgstr "पोषण वाटिका चे फोटो टाका"
+-
+-#: templates/home/base.html:269 templates/home/base.html:368
+-#: templates/home/sarkari.html:107 templates/home/viewVatikas.html:93
+-msgid "Capture Wells"
+-msgstr "विहिरींचे फोटो टाका"
+-
+-#: templates/home/base.html:271 templates/home/base.html:370
+-#: templates/home/sarkari.html:109 templates/home/viewVatikas.html:95
+-msgid "Capture Seed"
+-msgstr "बीयणांची नोंदणी करा"
+-
+-#: templates/home/base.html:272 templates/home/base.html:371
+-#: templates/home/sarkari.html:110 templates/home/viewVatikas.html:96
+-msgid "View All PoshanVatikas"
+-msgstr "सर्व पोषण वाटिका दाखवा"
+-
+-#: templates/home/base.html:273 templates/home/base.html:372
+-#: templates/home/sarkari.html:113 templates/home/viewVatikas.html:99
+-msgid "View Wells Data"
+-msgstr "सर्व विहीरींचा डाटा दाखवा"
+-
+-#: templates/home/base.html:274 templates/home/base.html:373
+-#: templates/home/sarkari.html:114 templates/home/viewVatikas.html:100
+-msgid "View Wells"
+-msgstr "विहिरी दाखवा"
+-
+-#: templates/home/base.html:276 templates/home/base.html:375
+-#: templates/home/sarkari.html:116 templates/home/viewVatikas.html:102
+-msgid "Archived PoshanVatikas"
+-msgstr "संग्रहित पोषण वाटिका"
++#: templates/home/base.html:398
++msgid "The website is under construction"
++msgstr "संकेतस्थळाचे काम सुरू आहे"
+ 
+ #: templates/home/captureVatikaPic.html:25
+-#, fuzzy
+-#| msgid "- Welcome Guest"
+ msgid "Welcome, "
+-msgstr "- स्वागत आहे"
++msgstr "स्वागत आहे, "
+ 
+ #: templates/home/captureVatikaPic.html:29
+-#, fuzzy
+-#| msgid "PoshanVatika"
+ msgid "Poshan vatika"
+-msgstr "पोषण वाटीका "
++msgstr "पोषण वाटिका"
+ 
+ #: templates/home/captureVatikaPic.html:36
+ msgid "Add Nutrigardens Information"
+-msgstr ""
++msgstr "पोषण वाटिकेची माहिती जोडा"
+ 
+ #: templates/home/captureVatikaPic.html:54
+ msgid "Click image from your camera"
+-msgstr ""
++msgstr "तुमच्या कॅमेऱ्याने फोटो काढा"
+ 
+ #: templates/home/captureVatikaPic.html:60
+ msgid "Upload images"
+-msgstr ""
++msgstr "फोटो अपलोड करा"
+ 
+ #: templates/home/captureVatikaPic.html:66
+ msgid "Add NutriGarden"
+-msgstr ""
++msgstr "पोषण वाटिका जोडा"
+ 
+ #: templates/home/captureVatikaPic.html:71
+-#, fuzzy
+-#| msgid "Capture Seed"
+ msgid "Capture"
+-msgstr "बीयणांची नोंदणी करा"
++msgstr "फोटो काढा"
+ 
+ #: templates/home/captureVatikaPic.html:74
+ msgid "Allow Camera access to app"
+-msgstr ""
++msgstr "ॲपला कॅमेरा वापरण्याची परवानगी द्या"
+ 
+ #: templates/home/captureVatikaPic.html:80
+-#, fuzzy
+-#| msgid "Beneficiaries"
+ msgid "Beneficiary Name:"
+-msgstr "लाभार्थी"
++msgstr "लाभार्थ्याचे नाव:"
+ 
+ #: templates/home/captureVatikaPic.html:87
+ msgid ""
+ "Name of individual / organization / school under which Nutri-Garden is "
+ "cultivated:"
+ msgstr ""
++"ज्या व्यक्ती/संस्था/शाळेअंतर्गत पोषण वाटिका लागवड केली जाते त्याचे नाव:"
+ 
+ #: templates/home/captureVatikaPic.html:88
+ msgid "Organization Name"
+-msgstr ""
++msgstr "संस्थेचे नाव"
+ 
+ #: templates/home/captureVatikaPic.html:93
+ msgid "Name of Village:"
+-msgstr ""
++msgstr "गावाचे नाव:"
+ 
+ #: templates/home/captureVatikaPic.html:94
+ msgid "Village Name"
+-msgstr ""
++msgstr "गावाचे नाव"
+ 
+ #: templates/home/captureVatikaPic.html:99
+ msgid "Name of District:"
+-msgstr ""
++msgstr "जिल्ह्याचे नाव:"
+ 
+ #: templates/home/captureVatikaPic.html:100
+ msgid "District Name"
+-msgstr ""
++msgstr "जिल्ह्याचे नाव"
+ 
+ #: templates/home/captureVatikaPic.html:105
+ msgid "Name of State:"
+-msgstr ""
++msgstr "राज्याचे नाव:"
+ 
+ #: templates/home/captureVatikaPic.html:106
+ msgid "State Name"
+-msgstr ""
++msgstr "राज्याचे नाव"
+ 
+ #: templates/home/captureVatikaPic.html:111
+ msgid "Enter Pincode:"
+-msgstr ""
++msgstr "पिनकोड नोंदवा:"
+ 
+ #: templates/home/captureVatikaPic.html:117
+ msgid "Latitude:"
+-msgstr ""
++msgstr "अक्षांश:"
+ 
+ #: templates/home/captureVatikaPic.html:118
+ msgid "Enter Latitude"
+-msgstr ""
++msgstr "अक्षांश नोंदवा"
+ 
+ #: templates/home/captureVatikaPic.html:123
+ msgid "Longitude:"
+-msgstr ""
++msgstr "रेखांश:"
+ 
+ #: templates/home/captureVatikaPic.html:124
+ msgid "Enter Longitude"
+-msgstr ""
++msgstr "रेखांश नोंदवा"
+ 
+ #: templates/home/captureVatikaPic.html:129
++#: templates/home/uploadVatikaPic.html:85
+ msgid "Type of Nutri-Garden:"
+-msgstr ""
++msgstr "पोषण वाटिकेचा प्रकार:"
+ 
+ #: templates/home/captureVatikaPic.html:130
++#: templates/home/uploadVatikaPic.html:88
+ msgid "Individual level-self made"
+-msgstr ""
++msgstr "वैयक्तिक स्तर - स्वतः तयार केलेली"
+ 
+ #: templates/home/captureVatikaPic.html:131
++#: templates/home/uploadVatikaPic.html:89
+ msgid "Individual level-got help from local NGO"
+-msgstr ""
++msgstr "वैयक्तिक स्तर - स्थानिक स्वयंसेवी संस्थेची मदत"
+ 
+ #: templates/home/captureVatikaPic.html:132
++#: templates/home/uploadVatikaPic.html:90
+ msgid "Community level- without external support"
+-msgstr ""
++msgstr "सामुदायिक स्तर - बाह्य मदतीशिवाय"
+ 
+ #: templates/home/captureVatikaPic.html:133
++#: templates/home/uploadVatikaPic.html:91
+ msgid "Individual level-through Government support"
+-msgstr ""
++msgstr "वैयक्तिक स्तर - सरकारी मदतीने"
+ 
+ #: templates/home/captureVatikaPic.html:134
++#: templates/home/uploadVatikaPic.html:92
+ msgid "Community level - with support from external agency"
+-msgstr ""
++msgstr "सामुदायिक स्तर - बाह्य संस्थेच्या मदतीने"
+ 
+ #: templates/home/captureVatikaPic.html:135
++#: templates/home/uploadVatikaPic.html:93
+ msgid "School Nutri-Garden"
+-msgstr ""
++msgstr "शाळेतील पोषण वाटिका"
+ 
+ #: templates/home/captureVatikaPic.html:136
++#: templates/home/uploadVatikaPic.html:94
+ msgid "Anganwadi level Nutri-Garden"
+-msgstr ""
++msgstr "अंगणवाडी स्तरावरील पोषण वाटिका"
+ 
+ #: templates/home/captureVatikaPic.html:137
+ msgid "Type of Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेचा प्रकार"
+ 
+ #: templates/home/captureVatikaPic.html:137
+ #: templates/home/captureVatikaPic.html:162
+@@ -381,389 +299,773 @@ msgstr ""
+ #: templates/home/captureVatikaPic.html:268
+ #: templates/home/captureVatikaPic.html:290
+ #: templates/home/captureVatikaPic.html:337
++#: templates/home/uploadVatikaPic.html:97
++#: templates/home/uploadVatikaPic.html:115
++#: templates/home/uploadVatikaPic.html:124
++#: templates/home/uploadVatikaPic.html:154
++#: templates/home/uploadVatikaPic.html:196
++#: templates/home/uploadVatikaPic.html:218
++#: templates/home/uploadVatikaPic.html:240
++#: templates/home/uploadVatikaPic.html:287
+ msgid "Others:"
+-msgstr ""
++msgstr "इतर:"
+ 
+ #: templates/home/captureVatikaPic.html:143
++#: templates/home/uploadVatikaPic.html:104
+ msgid "If getting support from local NGO, name the NGO and locality of NGO"
+-msgstr ""
++msgstr "स्थानिक स्वयंसेवी संस्थेकडून मदत मिळत असल्यास, संस्थेचे नाव आणि ठिकाण"
+ 
+ #: templates/home/captureVatikaPic.html:145
+ msgid "Local NGO Name and Locality"
+-msgstr ""
++msgstr "स्थानिक स्वयंसेवी संस्थेचे नाव आणि ठिकाण"
+ 
+ #: templates/home/captureVatikaPic.html:151
+ msgid ""
+ "If getting support from Government, name of the Department/ Ministry "
+ "providing support"
+-msgstr ""
++msgstr "सरकारकडून मदत मिळत असल्यास, मदत करणाऱ्या विभाग/मंत्रालयाचे नाव"
+ 
+ #: templates/home/captureVatikaPic.html:152
+ msgid "Government Department/Ministry"
+-msgstr ""
++msgstr "सरकारी विभाग/मंत्रालय"
+ 
+ #: templates/home/captureVatikaPic.html:158
++#: templates/home/uploadVatikaPic.html:111
+ msgid "Level of Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेचा स्तर"
+ 
+ #: templates/home/captureVatikaPic.html:159
++#: templates/home/uploadVatikaPic.html:112
+ msgid "For self consumption"
+-msgstr ""
++msgstr "स्वतःच्या वापरासाठी"
+ 
+ #: templates/home/captureVatikaPic.html:160
++#: templates/home/uploadVatikaPic.html:113
+ msgid "Selling surplus"
+-msgstr ""
++msgstr "जास्तीच्या उत्पादनाची विक्री"
+ 
+ #: templates/home/captureVatikaPic.html:161
++#: templates/home/uploadVatikaPic.html:114
+ msgid "Selling surplus with value addition"
+-msgstr ""
++msgstr "मूल्यवर्धनासह जास्तीच्या उत्पादनाची विक्री"
+ 
+ #: templates/home/captureVatikaPic.html:162
+ #: templates/home/captureVatikaPic.html:171
+ msgid "level of Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेचा स्तर"
+ 
+ #: templates/home/captureVatikaPic.html:167
++#: templates/home/uploadVatikaPic.html:120
+ msgid "Nutri-garden scale"
+-msgstr ""
++msgstr "पोषण वाटिकेचे प्रमाण"
+ 
+ #: templates/home/captureVatikaPic.html:168
++#: templates/home/uploadVatikaPic.html:121
+ msgid "Only for vegetables and fruits"
+-msgstr ""
++msgstr "फक्त भाज्या आणि फळांसाठी"
+ 
+ #: templates/home/captureVatikaPic.html:169
++#: templates/home/uploadVatikaPic.html:122
+ msgid "Backyard Poultry"
+-msgstr ""
++msgstr "परसातील कुक्कुटपालन"
+ 
+ #: templates/home/captureVatikaPic.html:170
++#: templates/home/uploadVatikaPic.html:123
+ msgid "Backyard Fishery"
+-msgstr ""
++msgstr "परसातील मत्स्यपालन"
+ 
+ #: templates/home/captureVatikaPic.html:176
+ msgid "Are you selling the surplus from Nutri-Garden"
+-msgstr ""
++msgstr "तुम्ही पोषण वाटिकेतील जास्तीचे उत्पादन विकता का"
+ 
+ #: templates/home/captureVatikaPic.html:177
+ #: templates/home/captureVatikaPic.html:206
++#: templates/home/uploadVatikaPic.html:130
++#: templates/home/uploadVatikaPic.html:160
+ msgid "Yes"
+-msgstr ""
++msgstr "होय"
+ 
+ #: templates/home/captureVatikaPic.html:178
+ #: templates/home/captureVatikaPic.html:207
++#: templates/home/uploadVatikaPic.html:131
++#: templates/home/uploadVatikaPic.html:161
+ msgid "No"
+-msgstr ""
++msgstr "नाही"
+ 
+ #: templates/home/captureVatikaPic.html:185
++#: templates/home/uploadVatikaPic.html:138
+ msgid "If yes How much surplus you sell per month (in Kg/month)"
+-msgstr ""
++msgstr "होय असल्यास, दरमहा किती जास्तीचे उत्पादन विकता (कि.ग्रॅ./महिना)"
+ 
+ #: templates/home/captureVatikaPic.html:186
+ msgid "per month"
+-msgstr ""
++msgstr "दरमहा"
+ 
+ #: templates/home/captureVatikaPic.html:193
++#: templates/home/uploadVatikaPic.html:148
+ msgid "What standard area of Nutri-Gardens?"
+-msgstr ""
++msgstr "पोषण वाटिकेचे प्रमाणित क्षेत्रफळ किती आहे?"
+ 
+ #: templates/home/captureVatikaPic.html:194
++#: templates/home/uploadVatikaPic.html:149
+ msgid "Less than 1000 sq.ft model"
+-msgstr ""
++msgstr "1000 चौ.फूटपेक्षा कमी मॉडेल"
+ 
+ #: templates/home/captureVatikaPic.html:195
++#: templates/home/uploadVatikaPic.html:150
+ msgid "1000 to 2000 sq.ft model"
+-msgstr ""
++msgstr "1000 ते 2000 चौ.फूट मॉडेल"
+ 
+ #: templates/home/captureVatikaPic.html:196
++#: templates/home/uploadVatikaPic.html:151
+ msgid "2000 to 3000 sq.ft model"
+-msgstr ""
++msgstr "2000 ते 3000 चौ.फूट मॉडेल"
+ 
+ #: templates/home/captureVatikaPic.html:197
++#: templates/home/uploadVatikaPic.html:152
+ msgid "3000 to 4000 sq.ft model"
+-msgstr ""
++msgstr "3000 ते 4000 चौ.फूट मॉडेल"
+ 
+ #: templates/home/captureVatikaPic.html:198
++#: templates/home/uploadVatikaPic.html:153
+ msgid "More than 4000 sq.ft model"
+-msgstr ""
++msgstr "4000 चौ.फूटपेक्षा जास्त मॉडेल"
+ 
+ #: templates/home/captureVatikaPic.html:205
++#: templates/home/uploadVatikaPic.html:159
+ msgid "Does the NGO/ supporter provide seeds every year?"
+-msgstr ""
++msgstr "स्वयंसेवी संस्था/मदतनीस दरवर्षी बियाणे देतात का?"
+ 
+ #: templates/home/captureVatikaPic.html:213
++#: templates/home/uploadVatikaPic.html:166
+ msgid "Name the Seasonal vegetables grown in Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेत घेतलेल्या हंगामी भाज्यांची नावे"
+ 
+ #: templates/home/captureVatikaPic.html:214
+ msgid "seasonal vegetable"
+-msgstr ""
++msgstr "हंगामी भाजी"
+ 
+ #: templates/home/captureVatikaPic.html:220
++#: templates/home/uploadVatikaPic.html:173
+ msgid "Name the Perennial vegetables grown in Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेत घेतलेल्या बारमाही भाज्यांची नावे"
+ 
+ #: templates/home/captureVatikaPic.html:221
+ msgid "perennial vegetable"
+-msgstr ""
++msgstr "बारमाही भाजी"
+ 
+ #: templates/home/captureVatikaPic.html:227
++#: templates/home/uploadVatikaPic.html:180
+ msgid "Name the Fruits grown in Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेत घेतलेल्या फळांची नावे"
+ 
+ #: templates/home/captureVatikaPic.html:228
+ msgid "fruits"
+-msgstr ""
++msgstr "फळे"
+ 
+ #: templates/home/captureVatikaPic.html:234
++#: templates/home/uploadVatikaPic.html:187
+ msgid "Average daily Fruit output from Nutri-Garden in Kg/Day"
+-msgstr ""
++msgstr "पोषण वाटिकेतून सरासरी दैनिक फळ उत्पादन (कि.ग्रॅ./दिवस)"
+ 
+ #: templates/home/captureVatikaPic.html:235
+ msgid "daily fruits"
+-msgstr ""
++msgstr "दैनिक फळे"
+ 
+ #: templates/home/captureVatikaPic.html:241
++#: templates/home/uploadVatikaPic.html:193
+ msgid "Type of Seeds used in Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेत वापरलेल्या बियाण्यांचा प्रकार"
+ 
+ #: templates/home/captureVatikaPic.html:242
++#: templates/home/uploadVatikaPic.html:194
+ msgid "Indigeous"
+-msgstr ""
++msgstr "देशी"
+ 
+ #: templates/home/captureVatikaPic.html:243
++#: templates/home/uploadVatikaPic.html:195
+ msgid "Hybrid"
+-msgstr ""
++msgstr "संकरित (हायब्रिड)"
+ 
+ #: templates/home/captureVatikaPic.html:250
++#: templates/home/uploadVatikaPic.html:201
+ msgid "What is the average monthly income from a Nutri-Garden?"
+-msgstr ""
++msgstr "पोषण वाटिकेतून सरासरी मासिक उत्पन्न किती आहे?"
+ 
+ #: templates/home/captureVatikaPic.html:251
+ msgid "0 to 500 Rs"
+-msgstr ""
++msgstr "0 ते 500 रु."
+ 
+ #: templates/home/captureVatikaPic.html:252
+ msgid "500 to 2000 Rs"
+-msgstr ""
++msgstr "500 ते 2000 रु."
+ 
+ #: templates/home/captureVatikaPic.html:253
+ msgid "2000 to 5000 Rs"
+-msgstr ""
++msgstr "2000 ते 5000 रु."
+ 
+ #: templates/home/captureVatikaPic.html:254
+ msgid "5000 to 10000 Rs"
+-msgstr ""
++msgstr "5000 ते 10000 रु."
+ 
+ #: templates/home/captureVatikaPic.html:255
+ msgid "More than 10000 Rs"
+-msgstr ""
++msgstr "10000 रु. पेक्षा जास्त"
+ 
+ #: templates/home/captureVatikaPic.html:263
++#: templates/home/uploadVatikaPic.html:213
+ msgid "Type of Cultivation method in Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेतील लागवड पद्धत"
+ 
+ #: templates/home/captureVatikaPic.html:264
++#: templates/home/uploadVatikaPic.html:214
+ msgid "Open Cultivation"
+-msgstr ""
++msgstr "खुली लागवड"
+ 
+ #: templates/home/captureVatikaPic.html:265
++#: templates/home/uploadVatikaPic.html:215
+ msgid "Open Cultivation with multilayer croping"
+-msgstr ""
++msgstr "बहुस्तरीय पीक पद्धतीसह खुली लागवड"
+ 
+ #: templates/home/captureVatikaPic.html:266
++#: templates/home/uploadVatikaPic.html:216
+ msgid "Protected Cultivation using Shed-Net"
+-msgstr ""
++msgstr "शेडनेटमध्ये संरक्षित लागवड"
+ 
+ #: templates/home/captureVatikaPic.html:267
++#: templates/home/uploadVatikaPic.html:217
+ msgid "Protected Cultivation using Polyhouse"
+-msgstr ""
++msgstr "पॉलिहाऊसमध्ये संरक्षित लागवड"
+ 
+ #: templates/home/captureVatikaPic.html:273
++#: templates/home/uploadVatikaPic.html:223
+ msgid "Average per month expenses on Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेवरील सरासरी मासिक खर्च"
+ 
+ #: templates/home/captureVatikaPic.html:274
++#: templates/home/uploadVatikaPic.html:224
+ msgid "Less than 250"
+-msgstr ""
++msgstr "250 पेक्षा कमी"
+ 
+ #: templates/home/captureVatikaPic.html:275
++#: templates/home/uploadVatikaPic.html:225
+ msgid "250 to 500"
+-msgstr ""
++msgstr "250 ते 500"
+ 
+ #: templates/home/captureVatikaPic.html:276
++#: templates/home/uploadVatikaPic.html:226
+ msgid "500 to 1000"
+-msgstr ""
++msgstr "500 ते 1000"
+ 
+ #: templates/home/captureVatikaPic.html:277
++#: templates/home/uploadVatikaPic.html:227
+ msgid "1000 to 2000"
+-msgstr ""
++msgstr "1000 ते 2000"
+ 
+ #: templates/home/captureVatikaPic.html:278
++#: templates/home/uploadVatikaPic.html:228
+ msgid "Less than 2000"
+-msgstr ""
++msgstr "2000 पेक्षा कमी"
+ 
+ #: templates/home/captureVatikaPic.html:283
++#: templates/home/uploadVatikaPic.html:233
+ msgid "Source of Water for irrigation"
+-msgstr ""
++msgstr "सिंचनासाठी पाण्याचा स्रोत"
+ 
+ #: templates/home/captureVatikaPic.html:284
++#: templates/home/uploadVatikaPic.html:234
+ msgid "Well"
+-msgstr ""
++msgstr "विहीर"
+ 
+ #: templates/home/captureVatikaPic.html:285
++#: templates/home/uploadVatikaPic.html:235
+ msgid "Bore well"
+-msgstr ""
++msgstr "बोअरवेल"
+ 
+ #: templates/home/captureVatikaPic.html:286
++#: templates/home/uploadVatikaPic.html:236
+ msgid "Pond"
+-msgstr ""
++msgstr "तलाव"
+ 
+ #: templates/home/captureVatikaPic.html:287
++#: templates/home/uploadVatikaPic.html:237
+ msgid "River"
+-msgstr ""
++msgstr "नदी"
+ 
+ #: templates/home/captureVatikaPic.html:288
++#: templates/home/uploadVatikaPic.html:238
+ msgid "Canel"
+-msgstr ""
++msgstr "कालवा"
+ 
+ #: templates/home/captureVatikaPic.html:289
+ msgid "Nal coup (Sarkari Nal), grey /wastewate"
+-msgstr ""
++msgstr "नळ/विहीर (सरकारी नळ), सांडपाणी"
+ 
+ #: templates/home/captureVatikaPic.html:295
+ msgid "Irrigation Water Availability"
+-msgstr ""
++msgstr "सिंचनासाठी पाण्याची उपलब्धता"
+ 
+ #: templates/home/captureVatikaPic.html:296
++#: templates/home/uploadVatikaPic.html:246
+ msgid "No water available for irrigation"
+-msgstr ""
++msgstr "सिंचनासाठी पाणी उपलब्ध नाही"
+ 
+ #: templates/home/captureVatikaPic.html:297
++#: templates/home/uploadVatikaPic.html:247
+ msgid "Very less water available"
+-msgstr ""
++msgstr "खूप कमी पाणी उपलब्ध"
+ 
+ #: templates/home/captureVatikaPic.html:298
++#: templates/home/uploadVatikaPic.html:248
+ msgid "Sufficient Water available for Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेसाठी पुरेसे पाणी उपलब्ध"
+ 
+ #: templates/home/captureVatikaPic.html:299
++#: templates/home/uploadVatikaPic.html:249
+ msgid "Excess Water Availablity"
+-msgstr ""
++msgstr "पाण्याची जास्त उपलब्धता"
+ 
+ #: templates/home/captureVatikaPic.html:305
++#: templates/home/uploadVatikaPic.html:255
+ msgid ""
+ "Name the organizations / government schemes supporting the school Nutri-"
+ "Garden"
+-msgstr ""
++msgstr "शाळेतील पोषण वाटिकेला मदत करणाऱ्या संस्था/सरकारी योजनांची नावे"
+ 
+ #: templates/home/captureVatikaPic.html:306
+ msgid "name the organization"
+-msgstr ""
++msgstr "संस्थेचे नाव सांगा"
+ 
+ #: templates/home/captureVatikaPic.html:312
++#: templates/home/uploadVatikaPic.html:262
+ msgid ""
+ "Any weekly classes/course work dedicated to Nutri-Garden and training to "
+ "students?"
+ msgstr ""
++"पोषण वाटिकेसाठी साप्ताहिक वर्ग/अभ्यासक्रम आणि विद्यार्थ्यांना प्रशिक्षण आहे "
++"का?"
+ 
+ #: templates/home/captureVatikaPic.html:313
+ msgid "Any weekly classes"
+-msgstr ""
++msgstr "साप्ताहिक वर्ग"
+ 
+ #: templates/home/captureVatikaPic.html:319
+ msgid "Weekly time spent by students in Nutri-Garden"
+-msgstr ""
++msgstr "विद्यार्थ्यांनी पोषण वाटिकेत घालवलेला साप्ताहिक वेळ"
+ 
+ #: templates/home/captureVatikaPic.html:320
++#: templates/home/uploadVatikaPic.html:270
+ msgid "Weekly 1 hr"
+-msgstr ""
++msgstr "आठवड्याला 1 तास"
+ 
+ #: templates/home/captureVatikaPic.html:321
++#: templates/home/uploadVatikaPic.html:271
+ msgid "Weekly 2 hr"
+-msgstr ""
++msgstr "आठवड्याला 2 तास"
+ 
+ #: templates/home/captureVatikaPic.html:322
++#: templates/home/uploadVatikaPic.html:272
+ msgid "Weekly 3 hr"
+-msgstr ""
++msgstr "आठवड्याला 3 तास"
+ 
+ #: templates/home/captureVatikaPic.html:323
++#: templates/home/uploadVatikaPic.html:273
+ msgid "Weekly 4 hr"
+-msgstr ""
++msgstr "आठवड्याला 4 तास"
+ 
+ #: templates/home/captureVatikaPic.html:324
++#: templates/home/uploadVatikaPic.html:274
+ msgid "Weekly 5 hr"
+-msgstr ""
++msgstr "आठवड्याला 5 तास"
+ 
+ #: templates/home/captureVatikaPic.html:325
++#: templates/home/uploadVatikaPic.html:275
+ msgid "More than 5 hr"
+-msgstr ""
++msgstr "5 तासांपेक्षा जास्त"
+ 
+ #: templates/home/captureVatikaPic.html:331
++#: templates/home/uploadVatikaPic.html:281
+ msgid "At what scale School Nutri-Garden is operating:"
+-msgstr ""
++msgstr "शाळेतील पोषण वाटिका कोणत्या प्रमाणात चालते:"
+ 
+ #: templates/home/captureVatikaPic.html:332
++#: templates/home/uploadVatikaPic.html:282
+ msgid "Using output in school Mid-day-meal"
+-msgstr ""
++msgstr "शालेय पोषण आहारात उत्पादनाचा वापर"
+ 
+ #: templates/home/captureVatikaPic.html:333
++#: templates/home/uploadVatikaPic.html:283
+ msgid "Selling the surplus produce from Nutri-Garden"
+-msgstr ""
++msgstr "पोषण वाटिकेतील जास्तीच्या उत्पादनाची विक्री"
+ 
+ #: templates/home/captureVatikaPic.html:334
++#: templates/home/uploadVatikaPic.html:284
+ msgid "Using Nutri-Garden as a open field science laboratory"
+-msgstr ""
++msgstr "पोषण वाटिकेचा खुली विज्ञान प्रयोगशाळा म्हणून वापर"
+ 
+ #: templates/home/captureVatikaPic.html:335
++#: templates/home/uploadVatikaPic.html:285
+ msgid "Using Nutri-Garden output in hot cooked meal of Anganwadi"
+-msgstr ""
++msgstr "अंगणवाडीच्या गरम शिजवलेल्या आहारात पोषण वाटिकेच्या उत्पादनाचा वापर"
+ 
+ #: templates/home/captureVatikaPic.html:336
++#: templates/home/uploadVatikaPic.html:286
+ msgid ""
+ "sharing the excess produce from Nutri-Garden to families of school children"
+-msgstr ""
++msgstr "पोषण वाटिकेतील जास्तीचे उत्पादन शालेय मुलांच्या कुटुंबांना देणे"
+ 
+ #: templates/home/captureVatikaPic.html:344
++#: templates/home/uploadVatikaPic.html:294
+ msgid "Any Innovative practices in School Nutri-Garden"
+-msgstr ""
++msgstr "शाळेतील पोषण वाटिकेतील नाविन्यपूर्ण पद्धती"
+ 
+ #: templates/home/captureVatikaPic.html:351
++#: templates/home/uploadVatikaPic.html:302
+ msgid "Category"
+-msgstr ""
++msgstr "प्रकार"
+ 
+ #: templates/home/captureVatikaPic.html:352
++#: templates/home/uploadVatikaPic.html:303
+ msgid "AFIF"
+-msgstr ""
++msgstr "AFIF"
+ 
+ #: templates/home/captureVatikaPic.html:353
+-#, fuzzy
+-#| msgid "PoshanVatika"
++#: templates/home/uploadVatikaPic.html:304
+ msgid "Poshanvatika"
+-msgstr "पोषण वाटीका "
++msgstr "पोषण वाटिका"
+ 
+ #: templates/home/captureVatikaPic.html:378
+ msgid "Submit"
+-msgstr ""
++msgstr "सबमिट करा"
++
++#: templates/home/login.html:18 templates/home/login.html:22
++#: templates/home/viewVatikas.html:317
++msgid "Login"
++msgstr "लॉग इन"
++
++#: templates/home/login.html:25
++msgid "New user?"
++msgstr "नवीन वापरकर्ता?"
++
++#: templates/home/login.html:25
++msgid "Create your account"
++msgstr "तुमचे खाते तयार करा"
++
++#: templates/home/register.html:29
++msgid "Signup Form"
++msgstr "साइन अप फॉर्म"
++
++#: templates/home/register.html:51
++msgid "Signup"
++msgstr "साइन अप करा"
++
++#: templates/home/register.html:55
++msgid "Already have an account?"
++msgstr "आधीच खाते आहे का?"
++
++#: templates/home/register.html:55
++msgid "Log in"
++msgstr "लॉग इन करा"
++
++#: templates/home/uploadVatikaPic.html:43
++msgid "Name of the organization"
++msgstr "संस्थेचे नाव"
++
++#: templates/home/uploadVatikaPic.html:129
++msgid "Are you selling the surplus from Nutri-Garden "
++msgstr "तुम्ही पोषण वाटिकेतील जास्तीचे उत्पादन विकता का "
++
++#: templates/home/uploadVatikaPic.html:202
++msgid "More than 1000 Rs/month"
++msgstr "1000 रु./महिन्यापेक्षा जास्त"
++
++#: templates/home/uploadVatikaPic.html:203
++msgid "1000 to 2500 Rs/month"
++msgstr "1000 ते 2500 रु./महिना"
++
++#: templates/home/uploadVatikaPic.html:204
++msgid "2500 to 5000 Rs/month"
++msgstr "2500 ते 5000 रु./महिना"
+ 
+-#: templates/home/sarkari.html:88 templates/home/viewVatikas.html:74
++#: templates/home/uploadVatikaPic.html:205
++msgid "5000 to 10000 Rs/month"
++msgstr "5000 ते 10000 रु./महिना"
++
++#: templates/home/uploadVatikaPic.html:206
++msgid "10000 to 15000 Rs/month"
++msgstr "10000 ते 15000 रु./महिना"
++
++#: templates/home/uploadVatikaPic.html:207
++msgid "15000 to 20000 Rs/month"
++msgstr "15000 ते 20000 रु./महिना"
++
++#: templates/home/uploadVatikaPic.html:208
++msgid "Less than 20000 Rs/month"
++msgstr "20000 रु./महिन्यापेक्षा कमी"
++
++#: templates/home/uploadVatikaPic.html:239
++msgid "Nal coup (Sarkari Nal), grey /wastewate "
++msgstr "नळ/विहीर (सरकारी नळ), सांडपाणी "
++
++#: templates/home/uploadVatikaPic.html:305
++msgid "Nutri-garden"
++msgstr "पोषण वाटिका"
++
++#: templates/home/viewVatikas.html:302 templates/map/map.html:87
++msgid "Forms & Login"
++msgstr "फॉर्म आणि लॉगिन"
++
++#: templates/home/viewVatikas.html:313 templates/home/viewVatikas.html:316
+ msgid "USER AUTHENTICATION"
+ msgstr "उपभोक्ता प्रमाणीकरण"
+ 
+-#: templates/home/sarkari.html:111 templates/home/viewVatikas.html:97
+-#, fuzzy
+-#| msgid "View All PoshanVatikas"
+-msgid "View AFIF PoshanVatikas"
++#: templates/home/viewVatikas.html:314
++msgid "Logout"
++msgstr "लॉग आउट"
++
++#: templates/home/viewVatikas.html:318
++msgid "Register"
++msgstr "नोंदणी करा"
++
++#: templates/home/viewVatikas.html:322
++msgid "DATA CONTRIBUTION AND FORMS"
++msgstr "डेटा योगदान आणि फॉर्म"
++
++#: templates/home/viewVatikas.html:323 templates/map/map.html:113
++msgid "Offline PoshanVaitka Form"
++msgstr "ऑफलाइन पोषण वाटिका फॉर्म"
++
++#: templates/home/viewVatikas.html:324 templates/map/map.html:114
++msgid "Online PoshanVatika Form"
++msgstr "ऑनलाइन पोषण वाटिका फॉर्म"
++
++#: templates/home/viewVatikas.html:325
++msgid "Capture Wells"
++msgstr "विहिरींचे फोटो टाका"
++
++#: templates/home/viewVatikas.html:326
++msgid "Capture Seed"
++msgstr "बीयणांची नोंदणी करा"
++
++#: templates/home/viewVatikas.html:327
++msgid "View All PoshanVatikas"
+ msgstr "सर्व पोषण वाटिका दाखवा"
+ 
+-#: templates/home/sarkari.html:124 templates/home/viewVatikas.html:110
++#: templates/home/viewVatikas.html:329
++msgid "View MWCD PoshanVatikas"
++msgstr "MWCD पोषण वाटिका पहा"
++
++#: templates/home/viewVatikas.html:331
++msgid "View AFIF PoshanVatikas"
++msgstr "AFIF पोषण वाटिका पहा"
++
++#: templates/home/viewVatikas.html:332
++msgid "View Wells Data"
++msgstr "सर्व विहीरींचा डाटा दाखवा"
++
++#: templates/home/viewVatikas.html:333
++msgid "View Wells"
++msgstr "विहिरी दाखवा"
++
++#: templates/home/viewVatikas.html:335
++msgid "Archived PoshanVatikas"
++msgstr "संग्रहित पोषण वाटिका"
++
++#: templates/home/viewVatikas.html:339
++msgid "POSHANVATIKA"
++msgstr "पोषण वाटीका"
++
++#: templates/home/viewVatikas.html:340
+ msgid "Reports(coming soon..)"
+ msgstr "रिपोर्टस (लवकरच अपलोड करू)"
+ 
+-#: templates/home/sarkari.html:126 templates/home/viewVatikas.html:112
++#: templates/home/viewVatikas.html:341
+ msgid "Feedback(coming soon..)"
+ msgstr "अभिप्राय (लवकरच अपलोड करू)"
+ 
+-#~ msgid "Current Language:"
+-#~ msgstr "सध्याची भाषा"
++#: templates/home/viewVatikas.html:352
++msgid "Show Statistics"
++msgstr "आकडेवारी दाखवा"
++
++#: templates/home/viewVatikas.html:363
++msgid "Statistics"
++msgstr "आकडेवारी"
++
++#: templates/home/viewVatikas.html:375
++msgid "By year"
++msgstr "वर्षनिहाय"
++
++#: templates/home/viewVatikas.html:378
++msgid "By state"
++msgstr "राज्यनिहाय"
++
++#: templates/home/viewVatikas.html:387
++msgid "AFIF Total Vatikas"
++msgstr "AFIF एकूण वाटिका"
++
++#: templates/home/viewVatikas.html:391
++#, python-format
++msgid "Spread across %(n)s state"
++msgid_plural "Spread across %(n)s states"
++msgstr[0] "%(n)s राज्यात पसरलेल्या"
++msgstr[1] "%(n)s राज्यांत पसरलेल्या"
++
++#: templates/home/viewVatikas.html:392
++msgid "See the By year and By state tabs for the breakdown."
++msgstr "तपशीलासाठी वर्षनिहाय आणि राज्यनिहाय टॅब पहा."
++
++#: templates/home/viewVatikas.html:401 templates/home/viewVatikas.html:421
++msgid "Year"
++msgstr "वर्ष"
++
++#: templates/home/viewVatikas.html:401
++msgid "Vatikas added"
++msgstr "जोडलेल्या वाटिका"
++
++#: templates/home/viewVatikas.html:405 templates/home/viewVatikas.html:425
++msgid "Unknown"
++msgstr "अज्ञात"
++
++#: templates/home/viewVatikas.html:409 templates/home/viewVatikas.html:435
++#: templates/home/viewVatikas.html:1725
++msgid "Total"
++msgstr "एकूण"
++
++#: templates/home/viewVatikas.html:413 templates/home/viewVatikas.html:440
++msgid "No data yet."
++msgstr "अद्याप माहिती नाही."
++
++#: templates/home/viewVatikas.html:423
++msgid "All years"
++msgstr "सर्व वर्षे"
++
++#: templates/home/viewVatikas.html:430
++msgid "Vatikas"
++msgstr "वाटिका"
++
++#: templates/home/viewVatikas.html:778 templates/home/viewVatikas.html:909
++#: templates/home/viewVatikas.html:963
++msgid "Organization name"
++msgstr "संस्थेचे नाव"
++
++#: templates/home/viewVatikas.html:787 templates/home/viewVatikas.html:917
++#: templates/home/viewVatikas.html:971
++msgid "District/Village"
++msgstr "जिल्हा/गाव"
++
++#: templates/home/viewVatikas.html:795 templates/home/viewVatikas.html:925
++#: templates/home/viewVatikas.html:979 templates/home/viewVatikas.html:1072
++#: templates/home/viewVatikas.html:1086
++msgid "Type of Nutrigarden"
++msgstr "पोषण वाटिकेचा प्रकार"
++
++#: templates/home/viewVatikas.html:802 templates/home/viewVatikas.html:932
++#: templates/home/viewVatikas.html:986 templates/home/viewVatikas.html:993
++#: templates/home/viewVatikas.html:1000 templates/home/viewVatikas.html:1007
++#: templates/home/viewVatikas.html:1079
++msgid "Area of Nutrigarden"
++msgstr "पोषण वाटिकेचे क्षेत्रफळ"
++
++#: templates/home/viewVatikas.html:809 templates/home/viewVatikas.html:1100
++msgid "Level of Nutrigarden"
++msgstr "पोषण वाटिकेचा स्तर"
++
++#: templates/home/viewVatikas.html:816 templates/home/viewVatikas.html:1107
++msgid "Scale of Nutrigarden"
++msgstr "पोषण वाटिकेचे प्रमाण"
++
++#: templates/home/viewVatikas.html:824
++msgid "Seasonal Vegetable"
++msgstr "हंगामी भाजी"
++
++#: templates/home/viewVatikas.html:831
++msgid "Perennial Vegetable"
++msgstr "बारमाही भाजी"
++
++#: templates/home/viewVatikas.html:838
++msgid "Fruits Name"
++msgstr "फळांची नावे"
++
++#: templates/home/viewVatikas.html:845
++msgid "Monthly Earnings"
++msgstr "मासिक उत्पन्न"
++
++#: templates/home/viewVatikas.html:1041 templates/home/viewVatikas.html:1224
++msgid "Beneficiary name"
++msgstr "लाभार्थ्याचे नाव"
++
++#: templates/home/viewVatikas.html:1049
++msgid "Organisation name"
++msgstr "संस्थेचे नाव"
++
++#: templates/home/viewVatikas.html:1093
++msgid "Name of Local NGO giving Support"
++msgstr "मदत करणाऱ्या स्थानिक स्वयंसेवी संस्थेचे नाव"
++
++#: templates/home/viewVatikas.html:1114
++msgid "Seaonal Vegetables"
++msgstr "हंगामी भाज्या"
++
++#: templates/home/viewVatikas.html:1121
++msgid "Perennial Vegetables"
++msgstr "बारमाही भाज्या"
++
++#: templates/home/viewVatikas.html:1128
++msgid "Earning Per Month"
++msgstr "मासिक उत्पन्न"
++
++#: templates/home/viewVatikas.html:1135
++msgid "Expenses per Month"
++msgstr "मासिक खर्च"
++
++#: templates/home/viewVatikas.html:1142
++msgid "Source of Irrigation"
++msgstr "सिंचनाचा स्रोत"
++
++#: templates/home/viewVatikas.html:1245
++msgid "Tehsil"
++msgstr "तालुका"
++
++#: templates/home/viewVatikas.html:1266
++msgid "Area of nutrigarden"
++msgstr "पोषण वाटिकेचे क्षेत्रफळ"
++
++#: templates/home/viewVatikas.html:1273
++msgid "Number of Varieties grown"
++msgstr "घेतलेल्या वाणांची संख्या"
++
++#: templates/home/viewVatikas.html:1280
++msgid "List of varieties"
++msgstr "वाणांची यादी"
++
++#: templates/home/viewVatikas.html:1287
++msgid "Type of seed"
++msgstr "बियाण्याचा प्रकार"
++
++#: templates/home/viewVatikas.html:1294
++msgid "Source of seed"
++msgstr "बियाण्याचा स्रोत"
++
++#: templates/home/viewVatikas.html:1301
++msgid "Estimated Yield"
++msgstr "अंदाजे उत्पादन"
++
++#: templates/home/viewVatikas.html:1308
++msgid "External support"
++msgstr "बाह्य मदत"
++
++#: templates/home/viewVatikas.html:1315
++msgid "Support from AFIF"
++msgstr "AFIF कडून मदत"
++
++#: templates/home/viewVatikas.html:1322
++msgid "Location"
++msgstr "ठिकाण"
++
++#: templates/home/viewVatikas.html:1567
++msgid "PoshanVatika"
++msgstr "पोषण वाटीका "
+ 
+-#~ msgid "Available Languages:"
+-#~ msgstr "उपलब्ध भाषा"
++#: templates/home/viewVatikas.html:1664
++msgid "Reset view"
++msgstr "नकाशा पूर्ववत करा"
+diff --git a/templates/home/login.html b/templates/home/login.html
+index fea9ad8..dfcb53b 100644
+--- a/templates/home/login.html
++++ b/templates/home/login.html
+@@ -2,6 +2,7 @@
+ {% load socialaccount %}
+ 
+ {% load static %}
++{% load i18n %}
+ {% block content %}
+ <style>
+   .pv-login-wrap { margin-top: 100px; }
+@@ -14,14 +15,14 @@
+         <div class="row">
+         <div class="container">
+             <div  class="z-depth-3 y-depth-3 x-depth-3 grey  lighten-4 row" style="padding:20px; border: 1px; width: 100%; max-width: 700px; margin: 0 auto;">
+-                <h3 class="heading" style="text-align: center; font-size:28px; color: #4CAF50;"><b>Login </b></h3>
++                <h3 class="heading" style="text-align: center; font-size:28px; color: #4CAF50;"><b>{% trans "Login" %}</b></h3>
+                 {{ login_form.as_p }}
+                 
+                 <div class="form-field" style="margin-bottom: 10px; text-align:center;">
+-                    <button class="login-btn btn-large waves-effect waves-dark" style="width: 180px; max-width: 100%; background-color: #4CAF50;">Login</button>               
++                    <button class="login-btn btn-large waves-effect waves-dark" style="width: 180px; max-width: 100%; background-color: #4CAF50;">{% trans "Login" %}</button>               
+                 </div>
+                 
+-                <p class="text-center" style="text-align: center;">New user? <a href="/register" style="font-size: 14; color:#0645AD;"> Create your account</a></p>
++                <p class="text-center" style="text-align: center;">{% trans "New user?" %} <a href="/register" style="font-size: 14; color:#0645AD;"> {% trans "Create your account" %}</a></p>
+                <!--  <div class="form-field" style="margin-bottom: 10px ;text-align:center; padding-top:10px;">
+                     <a class="oauth-container btn darken-4 white black-text" href="{% provider_login_url 'google' %}" style="text-transform:none; height : 50px; padding-top:8px; ">
+                         <div class="left" style="align-items: center;">
+diff --git a/templates/home/register.html b/templates/home/register.html
+index da16752..43aa5c0 100644
+--- a/templates/home/register.html
++++ b/templates/home/register.html
+@@ -1,4 +1,4 @@
+-{% extends 'home/base.html'%}{% load static%} {% block content %} 
++{% extends 'home/base.html'%}{% load static%}{% load i18n %} {% block content %} 
+ {% block css %}
+ <style>
+   body
+@@ -26,7 +26,7 @@ h3{font-size: x-large; color:#4CAF50;;}
+         <center>
+          <div class="container">
+             <div  class="z-depth-3 y-depth-3 x-depth-3 grey green-text lighten-4 row pv-register-card" style="display: inline-block; border: 1px;">
+-              <h3><b>Signup Form </b></h3>
++              <h3><b>{% trans "Signup Form" %}</b></h3>
+               <div style="text-align: left; color: black;">
+               <div class="input-field">
+                {{ form.username.label }}
+@@ -48,11 +48,11 @@ h3{font-size: x-large; color:#4CAF50;;}
+             </div>
+               <center>
+                 <div class="form-field">
+-                    <button class="btn-large waves-effect waves-dark add-btn" style="background-color: #4CAF50;">Signup</button>
++                    <button class="btn-large waves-effect waves-dark add-btn" style="background-color: #4CAF50;">{% trans "Signup" %}</button>
+                   </div><br>
+             </center>
+             {{ form.errors }}
+-            <p class="text-center">Already have an account, <a href="/login" style="font-size: 14; color:#0645AD;">login</a> instead.</p>
++            <p class="text-center">{% trans "Already have an account?" %} <a href="/login" style="font-size: 14; color:#0645AD;">{% trans "Log in" %}</a></p>
+               </div>               
+                 <br/>
+                
+diff --git a/templates/home/viewVatikas.html b/templates/home/viewVatikas.html
+index 9d333f8..34b4b9f 100644
+--- a/templates/home/viewVatikas.html
++++ b/templates/home/viewVatikas.html
+@@ -349,7 +349,7 @@
+ <button id="show-legend-btn" class="btn btn-sm btn-secondary"
+ style="position: fixed; bottom: 60px; right: 10px; z-index: 1000; display: none;"
+ onclick="document.getElementById('legend').style.display='block'; this.style.display='none';">
+-Show Statistics
++{% trans "Show Statistics" %}
+ </button>
+   
+ <div id="legend" class="leaflet-control leaflet-control-custom" style="position: fixed; bottom: 60px; right: 10px; z-index: 999; padding: 10px; background: white; border: 1px solid #ccc; border-radius: 5px; max-width: 300px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+@@ -360,7 +360,7 @@ Show Statistics
+     &times;
+   </button> 
+   <div style="max-height: 60vh; overflow-y: auto; padding-right: 5px;">
+-    <centre><b>Statistics</b></centre><br>
++    <centre><b>{% trans "Statistics" %}</b></centre><br>
+     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+     <!-- Tab navigation -->
+@@ -384,7 +384,7 @@ Show Statistics
+       <div class="tab-pane fade show active" id="afif" role="tabpanel" aria-labelledby="afif-tab">
+         <div class="afif-legend">
+           <span class="afif-green-dot"></span>
+-          <span>AFIF Total Vatikas : {{ vatikascount }}</span>
++          <span>{% trans "AFIF Total Vatikas" %} : {{ vatikascount }}</span>
+       </div>
+         {% if stats_total %}
+         <p class="pv-stats-note" style="font-size: 13px; color: #444;">
+@@ -775,7 +775,7 @@ if (sarkariLink) sarkariLink.addEventListener('click', function(event) {
+           
+       {% if i.organization_name %}
+       <tr>
+-          <th>Organization name</th>
++          <th>{% trans "Organization name" %}</th>
+           <th>{{ i.organization_name }}</th>
+       </tr>
+       
+@@ -784,7 +784,7 @@ if (sarkariLink) sarkariLink.addEventListener('click', function(event) {
+       
+       {% if i.district_village_taluka_name %}
+       <tr>
+-        <td>District/Village</td>
++        <td>{% trans "District/Village" %}</td>
+         <td>{{ i.district_village_taluka_name }}</td>
+       </tr>
+       {% endif %}
+@@ -792,28 +792,28 @@ if (sarkariLink) sarkariLink.addEventListener('click', function(event) {
+         
+       {% if i.type_of_nutri %}
+       <tr>
+-        <td>Type of Nutrigarden</td>
++        <td>{% trans "Type of Nutrigarden" %}</td>
+         <td>{{ i.type_of_nutri }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.area_nutri_garden %}
+       <tr>
+-        <td>Area of Nutrigarden</td>
++        <td>{% trans "Area of Nutrigarden" %}</td>
+         <td>{{ i.area_nutri_garden }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.level_nutri_garden %}
+       <tr>
+-        <td>Level of Nutrigarden</td>
++        <td>{% trans "Level of Nutrigarden" %}</td>
+         <td>{{ i.level_nutri_garden }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.nutri_garden_scale %}
+       <tr>
+-        <td>Scale of Nutrigarden</td>
++        <td>{% trans "Scale of Nutrigarden" %}</td>
+         <td>{{ i.nutri_garden_scale }}</td>
+       </tr>
+       {% endif %}
+@@ -821,28 +821,28 @@ if (sarkariLink) sarkariLink.addEventListener('click', function(event) {
+ 
+       {% if i.seasonal_veg_name %}
+       <tr>
+-        <td>Seasonal Vegetable</td>
++        <td>{% trans "Seasonal Vegetable" %}</td>
+         <td>{{ i.seasonal_veg_name }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.perennial_veg_name %}
+       <tr>
+-        <td>Perennial Vegetable</td>
++        <td>{% trans "Perennial Vegetable" %}</td>
+         <td>{{ i.perennial_veg_name }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.fruits_name %}
+       <tr>
+-        <td>Fruits Name</td>
++        <td>{% trans "Fruits Name" %}</td>
+         <td>{{ i.fruits_name }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.month_earnings %}
+       <tr>
+-        <td>Monthly Earnings</td>
++        <td>{% trans "Monthly Earnings" %}</td>
+         <td>{{ i.month_earnings }}</td>
+       </tr>
+       {% endif %}
+@@ -906,7 +906,7 @@ var table =
+            
+             {% if i.organization_name %}
+          <tr>
+-          <th>Organization name</th>
++          <th>{% trans "Organization name" %}</th>
+           <th>{{ i.organization_name }}</th>
+           </tr>
+       
+@@ -914,7 +914,7 @@ var table =
+       
+       {% if i.district_village_taluka_name %}
+       <tr>
+-        <td>District/Village</td>
++        <td>{% trans "District/Village" %}</td>
+         <td>{{ i.district_village_taluka_name }}</td>
+       </tr>
+       {% endif %}
+@@ -922,14 +922,14 @@ var table =
+         
+       {% if i.type_of_nutri %}
+       <tr>
+-        <td>Type of Nutrigarden</td>
++        <td>{% trans "Type of Nutrigarden" %}</td>
+         <td>{{ i.type_of_nutri }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.area_nutri_garden %}
+       <tr>
+-        <td>Area of Nutrigarden</td>
++        <td>{% trans "Area of Nutrigarden" %}</td>
+         <td>{{ i.area_nutri_garden }}</td>
+       </tr>
+       {% endif %}
+@@ -960,7 +960,7 @@ var table =
+           <tbody>
+             {% if i.organization_name %}
+          <tr>
+-          <th>Organization name</th>
++          <th>{% trans "Organization name" %}</th>
+           <th>{{ i.organization_name }}</th>
+           </tr>
+       
+@@ -968,7 +968,7 @@ var table =
+       
+       {% if i.district_village_taluka_name %}
+       <tr>
+-        <td>District/Village</td>
++        <td>{% trans "District/Village" %}</td>
+         <td>{{ i.district_village_taluka_name }}</td>
+       </tr>
+       {% endif %}
+@@ -976,35 +976,35 @@ var table =
+         
+       {% if i.type_of_nutri %}
+       <tr>
+-        <td>Type of Nutrigarden</td>
++        <td>{% trans "Type of Nutrigarden" %}</td>
+         <td>{{ i.type_of_nutri }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.area_nutri_garden %}
+       <tr>
+-        <td>Area of Nutrigarden</td>
++        <td>{% trans "Area of Nutrigarden" %}</td>
+         <td>{{ i.area_nutri_garden }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.area_nutri_garden %}
+       <tr>
+-        <td>Area of Nutrigarden</td>
++        <td>{% trans "Area of Nutrigarden" %}</td>
+         <td>{{ i.area_nutri_garden }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.area_nutri_garden %}
+       <tr>
+-        <td>Area of Nutrigarden</td>
++        <td>{% trans "Area of Nutrigarden" %}</td>
+         <td>{{ i.area_nutri_garden }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.area_nutri_garden %}
+       <tr>
+-        <td>Area of Nutrigarden</td>
++        <td>{% trans "Area of Nutrigarden" %}</td>
+         <td>{{ i.area_nutri_garden }}</td>
+       </tr>
+       {% endif %}
+@@ -1038,7 +1038,7 @@ var table =
+ 
+       {% if i.organization %}
+       <tr>
+-          <th>Beneficiary name</th>
++          <th>{% trans "Beneficiary name" %}</th>
+           <th>{{ i.organization }}</th>
+       </tr>
+       
+@@ -1046,7 +1046,7 @@ var table =
+ 
+       {% if i.org_name_school %}
+       <tr>
+-          <th>Organisation name</th>
++          <th>{% trans "Organisation name" %}</th>
+           <th>{{ i.org_name_school }}</th>
+       </tr>
+       
+@@ -1055,91 +1055,91 @@ var table =
+       
+       {% if i.district %}
+       <tr>
+-        <td>District</td>
++        <td>{% trans "District" %}</td>
+         <td>{{ i.district }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.pincode %}
+       <tr>
+-        <td>Pincode</td>
++        <td>{% trans "Pincode" %}</td>
+         <td>{{ i.pincode }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.type_nutri %}
+       <tr>
+-        <td>Type of Nutrigarden</td>
++        <td>{% trans "Type of Nutrigarden" %}</td>
+         <td>{{ i.type_nutri }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.nutri_area %}
+       <tr>
+-        <td>Area of Nutrigarden</td>
++        <td>{% trans "Area of Nutrigarden" %}</td>
+         <td>{{ i.nutri_area }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.type_nutri %}
+       <tr>
+-        <td>Type of Nutrigarden</td>
++        <td>{% trans "Type of Nutrigarden" %}</td>
+         <td>{{ i.type_nutri }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.local_ngo %}
+       <tr>
+-        <td>Name of Local NGO giving Support</td>
++        <td>{% trans "Name of Local NGO giving Support" %}</td>
+         <td>{{ i.local_ngo }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.level_nutri %}
+       <tr>
+-        <td>Level of Nutrigarden</td>
++        <td>{% trans "Level of Nutrigarden" %}</td>
+         <td>{{ i.level_nutri }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.nutri_scale %}
+       <tr>
+-        <td>Scale of Nutrigarden</td>
++        <td>{% trans "Scale of Nutrigarden" %}</td>
+         <td>{{ i.nutri_scale }}</td>
+       </tr>
+       {% endif %}
+       
+       {% if i.seasonal_veg %}
+       <tr>
+-        <td>Seaonal Vegetables</td>
++        <td>{% trans "Seaonal Vegetables" %}</td>
+         <td>{{ i.seasonal_veg }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.perennial_veg %}
+       <tr>
+-        <td>Perennial Vegetables</td>
++        <td>{% trans "Perennial Vegetables" %}</td>
+         <td>{{ i.perennial_veg }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.earning_per_month %}
+       <tr>
+-        <td>Earning Per Month</td>
++        <td>{% trans "Earning Per Month" %}</td>
+         <td>{{ i.earning_per_month }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.monthly_expenses %}
+       <tr>
+-        <td>Expenses per Month</td>
++        <td>{% trans "Expenses per Month" %}</td>
+         <td>{{ i.monthly_expenses }}</td>
+       </tr>
+       {% endif %}
+ 
+       {% if i.water_source %}
+       <tr>
+-        <td>Source of Irrigation</td>
++        <td>{% trans "Source of Irrigation" %}</td>
+         <td>{{ i.water_source }}</td>
+       </tr>
+       {% endif %}
+@@ -1221,105 +1221,105 @@ var table =
+  
+          {% if i.owner %}
+          <tr>
+-           <th>Beneficiary name</th>
++           <th>{% trans "Beneficiary name" %}</th>
+            <th>{{ i.owner }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.state %}
+          <tr>
+-           <th>State</th>
++           <th>{% trans "State" %}</th>
+            <th>{{ i.state }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.district %}
+          <tr>
+-           <th>District</th>
++           <th>{% trans "District" %}</th>
+            <th>{{ i.district }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.tehsil %}
+          <tr>
+-           <th>Tehsil</th>
++           <th>{% trans "Tehsil" %}</th>
+            <th>{{ i.tehsil }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.village %}
+          <tr>
+-           <th>Village</th>
++           <th>{% trans "Village" %}</th>
+            <th>{{ i.village }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.pincode %}
+          <tr>
+-           <th>Pincode</th>
++           <th>{% trans "Pincode" %}</th>
+            <th>{{ i.pincode }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.nutri_area %}
+          <tr>
+-           <th>Area of nutrigarden</th>
++           <th>{% trans "Area of nutrigarden" %}</th>
+            <th>{{ i.nutri_area }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.variety_num %}
+          <tr>
+-           <th>Number of Varieties grown</th>
++           <th>{% trans "Number of Varieties grown" %}</th>
+            <th>{{ i.variety_num }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.variety_list %}
+          <tr>
+-           <th>List of varieties</th>
++           <th>{% trans "List of varieties" %}</th>
+            <th>{{ i.variety_list }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.seed_type %}
+          <tr>
+-           <th>Type of seed</th>
++           <th>{% trans "Type of seed" %}</th>
+            <th>{{ i.seed_type }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.seed_source %}
+          <tr>
+-           <th>Source of seed</th>
++           <th>{% trans "Source of seed" %}</th>
+            <th>{{ i.seed_source }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.est_yield %}
+          <tr>
+-           <th>Estimated Yield</th>
++           <th>{% trans "Estimated Yield" %}</th>
+            <th>{{ i.est_yield }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.support %}
+          <tr>
+-           <th>External support</th>
++           <th>{% trans "External support" %}</th>
+            <th>{{ i.support }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.afif_support %}
+          <tr>
+-           <th>Support from AFIF</th>
++           <th>{% trans "Support from AFIF" %}</th>
+            <th>{{ i.afif_support }}</th>
+          </tr>
+          {% endif %}
+  
+          {% if i.lat_lng %}
+          <tr>
+-           <th>Location</th>
++           <th>{% trans "Location" %}</th>
+            <th>{{ i.lat_lng }}</th>
+          </tr>
+          {% endif %}
+@@ -1556,15 +1556,16 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
+     // Popups: card layout with a title, sized to fit the map, scroll when long.
+     // Done before any popup opens, so Leaflet pans the map to the right size.
+     function popupTitle(holder) {
++      // The first text row of every popup is the name (beneficiary / organisation),
++      // whatever language its label is shown in.
+       var title = '';
+       holder.querySelectorAll('tr').forEach(function (tr) {
+         var cells = tr.querySelectorAll('th, td');
+-        if (!title && cells.length >= 2) {
+-          var label = cells[0].textContent.toLowerCase();
+-          if (/name|owner|organi[sz]ation|beneficiary/.test(label)) title = cells[1].textContent.trim();
++        if (!title && cells.length >= 2 && !cells[1].querySelector('img')) {
++          title = cells[1].textContent.trim();
+         }
+       });
+-      return title || 'PoshanVatika';
++      return title || '{% trans "PoshanVatika" as pv_label %}{{ pv_label|escapejs }}';
+     }
+     function decorate(content) {
+       if (typeof content !== 'string' || content.indexOf('pv-popup-head') !== -1) return content;
+@@ -1661,7 +1662,7 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
+       onAdd: function () {
+         var box = L.DomUtil.create('div', 'leaflet-bar leaflet-control pv-reset-view');
+         var a = L.DomUtil.create('a', '', box);
+-        a.href = '#'; a.title = 'Reset view'; a.setAttribute('role', 'button');
++        a.href = '#'; a.title = '{% trans "Reset view" as reset_label %}{{ reset_label|escapejs }}'; a.setAttribute('role', 'button');
+         a.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="#2e7d32" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7a6 6 0 11-6 6H4a8 8 0 108-8z"/></svg>';
+         L.DomEvent.on(a, 'click', function (ev) {
+           L.DomEvent.preventDefault(ev); L.DomEvent.stopPropagation(ev);
