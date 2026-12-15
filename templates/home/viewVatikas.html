@@ -757,6 +757,61 @@ if (sarkariLink) sarkariLink.addEventListener('click', function(event) {
 
     var poshanlayerGroup2 = L.layerGroup().addTo(mymap);
 
+    // ---- Popup images -------------------------------------------------------
+    // Builds a popup <img> from a stored picture value. The value can be a full
+    // path ("poshanvatika/a.jpg"), a bare file name from a Kobo export ("a.jpg"),
+    // or a full http(s) URL. Each path part is URL-encoded, so file names with
+    // spaces, #, ?, & or quotes still load. A bare file name is looked for in
+    // each picture folder in turn; the image is hidden only if none has it.
+    var PV_MEDIA_URL = "{% get_media_prefix %}";
+    var PV_IMAGE_FOLDERS = ['poshanvatika/', 'kobo_poshan_pics/', 'PoshanVatikaPics/', 'VatikaPics/'];
+
+    function pvEncodePath(path) {
+      return path.split('/').map(function (part) {
+        try { part = decodeURIComponent(part); } catch (e) { /* keep as is */ }
+        return encodeURIComponent(part).replace(/'/g, '%27');
+      }).join('/');
+    }
+
+    function pvImageCandidates(value) {
+      var v = String(value || '').trim().replace(/\\/g, '/');
+      if (!v) return [];
+      if (/^https?:\/\//i.test(v)) {
+        return [v.replace(/"/g, '%22').replace(/'/g, '%27').replace(/</g, '%3C').replace(/>/g, '%3E').replace(/ /g, '%20')];
+      }
+      v = v.replace(/^\/+/, '').replace(/^media\//, '');
+      var base = v.split('/').pop();
+      var paths = (v.indexOf('/') !== -1 ? [v] : []).concat(
+        PV_IMAGE_FOLDERS.map(function (folder) { return folder + base; })
+      );
+      var seen = {};
+      return paths.filter(function (p) {
+        if (seen[p]) return false;
+        seen[p] = true;
+        return true;
+      }).map(function (p) { return PV_MEDIA_URL + pvEncodePath(p); });
+    }
+
+    function pvImageTag(value) {
+      var urls = pvImageCandidates(value);
+      if (!urls.length) return '';
+      return '<img src="' + urls[0] + '" data-pv-fallbacks="' + urls.slice(1).join('|') + '"' +
+             ' alt="Image not Uploaded" loading="lazy" onerror="pvImageFallback(this)"' +
+             ' style="height:100px; width:170px; border:2px solid #555;"/>';
+    }
+
+    function pvImageFallback(img) {
+      var rest = (img.getAttribute('data-pv-fallbacks') || '').split('|').filter(Boolean);
+      if (rest.length) {
+        img.setAttribute('data-pv-fallbacks', rest.slice(1).join('|'));
+        img.src = rest[0];
+      } else {
+        img.onerror = null;
+        img.style.display = 'none';
+      }
+    }
+    window.pvImageFallback = pvImageFallback;
+
 </script>
   <style>
   .another-popup .leaflet-popup-content-wrapper .leaflet-popup-content{
@@ -1032,7 +1087,7 @@ var table =
       
         {% if i.picture %}
            <tr>
-             <tr><img src=../media/kobo_poshan_pics/{{i.picture}} alt="Image not Uploaded" style="height:100px; width:170px; border:2px solid #555;"/>
+             <td>${pvImageTag("{{ i.picture|escapejs }}")}</td>
            </tr>
            {% endif %}  
 
@@ -1209,13 +1264,7 @@ var table =
  
          {% if i.picture %}
          <tr>
-           <td>
-             <img
-               src="../media/poshanvatika/{{ i.picture }}"
-               alt="Image not Uploaded"
-               style="height:100px; width:170px; border:2px solid #555;"
-             />
-           </td>
+           <td>${pvImageTag("{{ i.picture|escapejs }}")}</td>
          </tr>
          {% endif %}
  
@@ -1386,6 +1435,95 @@ var table =
  
  {% endfor %}
  <!-- kobo poshan 2 ends-->
+ <!-- AFIF vatikas (UploadPictureModel): the same records as "AFIF Total Vatikas" in the stats -->
+ <script>
+ (function () {
+   var afifRecords = [
+   {% for i in vatikas %}
+     {
+       lat: "{{ i.lat|default_if_none:''|escapejs }}",
+       lng: "{{ i.lng|default_if_none:''|escapejs }}",
+       picture: "{% if i.picture %}{{ i.picture.name|escapejs }}{% endif %}",
+       name: "{{ i.name|default_if_none:''|escapejs }}",
+       organization: "{{ i.organization|default_if_none:''|escapejs }}",
+       state: "{{ i.state|default_if_none:''|escapejs }}",
+       district: "{{ i.district|default_if_none:''|escapejs }}",
+       village: "{{ i.village|default_if_none:''|escapejs }}",
+       pincode: "{{ i.pincode|default_if_none:''|escapejs }}",
+       date: "{% if i.submission_date %}{{ i.submission_date|date:'d M Y'|escapejs }}{% endif %}"
+     }{% if not forloop.last %},{% endif %}
+   {% endfor %}
+   ];
+
+   {% trans "Beneficiary name" as l_name %}{% trans "Organization name" as l_org %}{% trans "State" as l_state %}{% trans "District" as l_district %}{% trans "Village" as l_village %}{% trans "Pincode" as l_pincode %}{% trans "Submitted on" as l_date %}{% trans "Location" as l_location %}
+   var rows = [
+     ['name', "{{ l_name|escapejs }}"],
+     ['organization', "{{ l_org|escapejs }}"],
+     ['state', "{{ l_state|escapejs }}"],
+     ['district', "{{ l_district|escapejs }}"],
+     ['village', "{{ l_village|escapejs }}"],
+     ['pincode', "{{ l_pincode|escapejs }}"],
+     ['date', "{{ l_date|escapejs }}"]
+   ];
+   var locationLabel = "{{ l_location|escapejs }}";
+
+   function esc(text) {
+     return String(text).replace(/[&<>"']/g, function (c) {
+       return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+     });
+   }
+
+   function popupHtml(rec) {
+     var html = '<table class="table table-bordered table-striped mb-0" id="popup" style="font-size:12px;"><tbody>';
+     var img = rec.picture ? pvImageTag(rec.picture) : '';
+     if (img) {
+       html += '<tr><td>' + img + '</td></tr>';
+     }
+     rows.forEach(function (r) {
+       var value = rec[r[0]];
+       if (value && String(value).trim()) {
+         html += '<tr><th>' + esc(r[1]) + '</th><th>' + esc(value) + '</th></tr>';
+       }
+     });
+     html += '<tr><th>' + esc(locationLabel) + '</th><th>' + esc(rec.lat + ', ' + rec.lng) + '</th></tr>';
+     return html + '</tbody></table><br>';
+   }
+
+   var popupOptions = {
+     'maxWidth': '500',
+     'className': 'another-popup'
+   };
+
+   var skipped = 0;
+   afifRecords.forEach(function (rec) {
+     var lat = parseFloat(String(rec.lat).trim());
+     var lng = parseFloat(String(rec.lng).trim());
+
+     // Same check as the Kobo form loop, plus 0,0 (an unset GPS reading).
+     if (
+       Number.isFinite(lat) &&
+       Number.isFinite(lng) &&
+       lat >= -90 && lat <= 90 &&
+       lng >= -180 && lng <= 180 &&
+       !(lat === 0 && lng === 0)
+     ) {
+       var marker = L.marker([lat, lng], {icon: vatikaIcon}).bindPopup(popupHtml(rec), popupOptions);
+       poshanlayerGroup3.addLayer(marker);
+       marker.on('click', function (e) {
+         this.openPopup(e.latlng);
+       });
+     } else {
+       skipped++;
+     }
+   });
+
+   console.info(
+     "AFIF vatikas: " + (afifRecords.length - skipped) + " of " + afifRecords.length +
+     " drawn on the map; " + skipped + " skipped because lat/lng is empty or invalid."
+   );
+ })();
+ </script>
+ <!-- AFIF vatikas end -->
 <script>
   var schoolIcon = L.icon({
         iconUrl: "{% static 'map/images/leaf-icon-forschool.png' %}",  // Replace with the path to your school icon
@@ -1568,9 +1706,10 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
     }
     function decorate(content) {
       if (typeof content !== 'string' || content.indexOf('pv-popup-head') !== -1) return content;
-      var holder = document.createElement('div');
-      holder.innerHTML = content;
-      var head = document.createElement('div');
+      // Parse in a separate, inert document so popup images are only
+      // downloaded when the popup is opened, not all at page load.
+      var holder = new DOMParser().parseFromString('<div>' + content + '</div>', 'text/html').body.firstChild;
+      var head = holder.ownerDocument.createElement('div');
       head.className = 'pv-popup-head';
       head.innerHTML = '<span class="pv-dot"></span><span></span>';
       head.lastChild.textContent = popupTitle(holder);
