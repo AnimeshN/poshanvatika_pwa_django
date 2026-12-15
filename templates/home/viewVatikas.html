@@ -146,6 +146,38 @@
 
 /* ---------- Phones: map full width, sidebar becomes a slide-in panel ---------- */
 #pv-options-btn { display: none; }
+
+/* ---------- One menu only: the header's menu button is hidden on the map page;
+   its page links are in the left sidebar instead (tablets and phones) ---------- */
+nav.pv-header .pv-menu-btn { display: none !important; }
+#pv-options-btn { display: none !important; }
+/* The single menu button (top-left of the map) */
+.leaflet-control.pv-menu-control { border: none; }
+.pv-menu-toggle {
+    display: flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; padding: 0; border: none; cursor: pointer;
+    background: #fff; color: #1b5e20;
+}
+.pv-menu-toggle:hover, .pv-menu-toggle:focus { background: #e8f5e9; outline: none; }
+.pv-menu-toggle[aria-expanded="true"] { background: #1b5e20; color: #fff; }
+/* Computers and tablets: the menu is a column beside the map that can be hidden */
+@media screen and (min-width: 601px) {
+    #container.pv-menu-closed #side-bar { display: none !important; }
+    #container.pv-menu-closed #mapid { width: 100% !important; }
+}
+#side-bar .pv-site-links { display: none; }
+/* Close (x) at the top of the menu: phones only, where the menu covers the menu button */
+#side-bar .pv-menu-close-row { display: none; }
+@media screen and (max-width: 600px) {
+    #side-bar .pv-menu-close-row { display: flex; justify-content: flex-end; position: sticky; top: 0; background: #fff; z-index: 1; }
+    #side-bar .pv-menu-close {
+        width: 40px; height: 40px; border: none; background: none;
+        font-size: 28px; line-height: 1; color: #1b5e20; cursor: pointer;
+    }
+}
+@media only screen and (max-width: 992px) {
+    #side-bar .pv-site-links { display: block; }
+}
 @media screen and (max-width: 600px) {
     #container { margin-left: 0 !important; height: calc(100vh - 86px) !important; }
     #mapid { height: calc(100vh - 86px) !important; }
@@ -297,14 +329,20 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-<button type="button" id="pv-options-btn" aria-controls="side-bar" aria-expanded="false">
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
-  {% trans "Forms & Login" %}
-</button>
 <div id="container" style="display: flex; height: 100vh; width: 100%; margin-left:10px;">
   <div id="side-bar">
     <!-- Sidebar content here -->
-    <ul id="mobile-nav">
+    <ul id="map-side-nav">
+      {% url 'viewVatikas' as url_viewVatikas %}{% url 'about' as url_about %}{% url 'myPoshan' as url_myPoshan %}{% url 'news' as url_news %}{% url 'compendium' as url_compendium %}{% url 'contact' as url_contact %}
+      <li class="pv-menu-close-row"><button type="button" class="pv-menu-close" onclick="pvSetMenu(false)" aria-label="{% trans "Close" %}">&times;</button></li>
+      <li class="pv-site-links"><a class="subheader">{% trans "Menu" %}</a></li>
+      <li class="pv-site-links"><a href="{{ url_viewVatikas }}" class="custom-link">{% trans "Home" %}</a></li>
+      <li class="pv-site-links"><a href="{{ url_about }}" class="custom-link">{% trans "About" %}</a></li>
+      <li class="pv-site-links"><a href="{{ url_myPoshan }}" class="custom-link">{% trans "My Poshanvatikas" %}</a></li>
+      <li class="pv-site-links"><a href="{{ url_news }}" class="custom-link">{% trans "Beneficiaries" %}</a></li>
+      <li class="pv-site-links"><a href="{{ url_compendium }}" class="custom-link">{% trans "Compendiums" %}</a></li>
+      <li class="pv-site-links"><a href="{{ url_contact }}" class="custom-link">{% trans "Contact" %}</a></li>
+      <li class="pv-site-links"><div class="divider"></div></li>
       <br>
       <!-- Language picker moved to the top-right corner of the header -->
       
@@ -1640,10 +1678,37 @@ document.addEventListener('DOMContentLoaded', () => {
 //           mySideBar.style.display = 'none';
 //         }
 // }
-function openNav() {
-        var sidebar = document.getElementById("side-bar");
-        sidebar.style.display = (sidebar.style.display === "block") ? "none" : "block";
+// ---------- One menu for every screen size ----------
+// Phones: the menu slides in over the map. Computers and tablets: it is a
+// column beside the map. The one menu button opens and closes it everywhere.
+var PV_PHONE = window.matchMedia('(max-width: 600px)');
+function pvMenuIsOpen() {
+    var sideBar = document.getElementById('side-bar');
+    var container = document.getElementById('container');
+    if (!sideBar || !container) return false;
+    return PV_PHONE.matches ? sideBar.classList.contains('pv-open')
+                            : !container.classList.contains('pv-menu-closed');
+}
+function pvSyncMenuButtons() {
+    var open = pvMenuIsOpen();
+    document.querySelectorAll('[data-pv-menu-toggle]').forEach(function (btn) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+}
+function pvSetMenu(open) {
+    var sideBar = document.getElementById('side-bar');
+    var container = document.getElementById('container');
+    if (!sideBar || !container) return;
+    sideBar.style.display = '';
+    if (PV_PHONE.matches) {
+        sideBar.classList.toggle('pv-open', open);
+    } else {
+        container.classList.toggle('pv-menu-closed', !open);
     }
+    pvSyncMenuButtons();
+    setTimeout(function () { if (typeof mymap !== 'undefined') mymap.invalidateSize(); }, 300);
+}
+function openNav() { pvSetMenu(!pvMenuIsOpen()); }
 L.control.layers(baseLayers, overlays).addTo(mymap);
  
 
@@ -1654,9 +1719,20 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
   // Define a custom control for closing the sidebar
   var CloseControl = L.Control.extend({
       onAdd: function(map) {
-          var container = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom');
-          container.innerHTML = '<button class="btn btn-primary" onclick="openNav()"><span class ="fa fa-bars"></span> </button>';
-          
+          var container = L.DomUtil.create('div', 'leaflet-bar leaflet-control leaflet-control-custom pv-menu-control');
+          var btn = L.DomUtil.create('button', 'pv-menu-toggle', container);
+          btn.type = 'button';
+          btn.setAttribute('data-pv-menu-toggle', '');
+          btn.setAttribute('aria-controls', 'side-bar');
+          btn.setAttribute('aria-label', '{% trans "Menu" as menu_label %}{{ menu_label|escapejs }}');
+          btn.title = btn.getAttribute('aria-label');
+          btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>';
+          L.DomEvent.disableClickPropagation(container);
+          L.DomEvent.on(btn, 'click', function (e) {
+              L.DomEvent.stop(e);
+              openNav();
+          });
+          setTimeout(pvSyncMenuButtons, 0);
           return container;
       }
   });
@@ -1816,21 +1892,23 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
 
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    // Phones: slide-in panel for the sidebar (forms, login)
-    var optionsBtn = document.getElementById('pv-options-btn');
+    // Menu: on phones, a tap outside the open menu closes it.
     var sideBar = document.getElementById('side-bar');
-    if (optionsBtn && sideBar) {
-      optionsBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var open = sideBar.classList.toggle('pv-open');
-        optionsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      });
+    if (sideBar) {
       document.addEventListener('click', function (e) {
-        if (sideBar.classList.contains('pv-open') && !sideBar.contains(e.target)) {
-          sideBar.classList.remove('pv-open');
-          optionsBtn.setAttribute('aria-expanded', 'false');
+        if (PV_PHONE.matches && sideBar.classList.contains('pv-open') &&
+            !sideBar.contains(e.target) && !e.target.closest('[data-pv-menu-toggle]')) {
+          pvSetMenu(false);
         }
       });
+      // Moving between phone and wider layouts (rotating, resizing): keep the button in step.
+      var onLayoutChange = function () {
+        sideBar.classList.remove('pv-open');
+        pvSyncMenuButtons();
+      };
+      if (PV_PHONE.addEventListener) PV_PHONE.addEventListener('change', onLayoutChange);
+      else if (PV_PHONE.addListener) PV_PHONE.addListener(onLayoutChange);
+      pvSyncMenuButtons();
     }
 
     // Phones: start with the statistics box collapsed so the map is visible
