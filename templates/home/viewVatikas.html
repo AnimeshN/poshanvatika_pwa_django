@@ -426,7 +426,7 @@ Show Statistics
       </div>
         {% if stats_total %}
         <p class="pv-stats-note" style="font-size: 13px; color: #444;">
-          {% blocktrans count n=stats_by_state|length %}Spread across {{ n }} state{% plural %}Spread across {{ n }} states{% endblocktrans %}.
+          <!-- {% blocktrans count n=stats_by_state|length %}Spread across {{ n }} state{% plural %}Spread across {{ n }} states{% endblocktrans %}. -->
           {% trans "See the By year and By state tabs for the breakdown." %}
         </p>
         {% endif %}
