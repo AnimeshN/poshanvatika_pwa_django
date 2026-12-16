@@ -249,9 +249,9 @@ def viewselfconsVatikas(request):
 
 def viewAFIFVatikas(request):
     vatikas2 = UploadPictureModel.objects.filter(type='AFIF')
-    vatikascount = UploadPictureModel.objects.count()
+    vatikascount = UploadPictureModel.objects.count() + KoboPoshan2.objects.count() + KoboPoshan.objects.count()
     view_name = 'viewAFIFVatikas'
-    context = {'vatikas2': vatikas2,'vatikascount':vatikascount,'view_name': view_name,'is_view_AFIF_Vatikas': view_name == 'viewAFIFVatikas' }
+    context = {'vatikas2': vatikas2,'vatikas': vatikas2,'vatikascount':vatikascount,'view_name': view_name,'is_view_AFIF_Vatikas': view_name == 'viewAFIFVatikas' }
     return render(request, 'home/viewVatikas.html', context )
 
 def _clean_state_name(raw):
@@ -260,18 +260,63 @@ def _clean_state_name(raw):
     return name.title() if name else str(_('Not specified'))
 
 
-def _vatika_year_state_stats():
-    """Year-wise and state-wise counts of AFIF PoshanVatikas.
+def _pincode_key(raw):
+    """'411001', ' 411001 ', '411001.0' -> '411001'; anything without 6 digits -> ''."""
+    digits = ''.join(ch for ch in str(raw or '').split('.')[0] if ch.isdigit())
+    return digits if len(digits) == 6 else ''
 
-    Counts every row of UploadPictureModel, the same table as the "AFIF Total Vatikas"
-    figure (vatikascount), so the year-wise and state-wise totals always add up to it.
-    Rows with no submission date are shown as year "Unknown"; rows with no state as
-    "Not specified".
+
+def _old_kobo_rows():
+    """Year/state counts for the old Kobo form (KoboPoshan), which has no state field.
+
+    The state is looked up from the pincode in the postal pincode table
+    (PincodeCentroid.circle, e.g. "Maharashtra Circle" -> "Maharashtra").
+    Rows whose pincode is missing or unknown count as "Not specified".
     """
-    rows = (UploadPictureModel.objects
-            .annotate(year=ExtractYear('submission_date'))
-            .values('year', 'state')
-            .annotate(count=Count('*')))
+    rows = list(KoboPoshan.objects
+                .annotate(year=ExtractYear('endtime1'))
+                .values('year', 'pincode')
+                .annotate(count=Count('*')))
+    pins = {_pincode_key(r['pincode']) for r in rows} - {''}
+    circle_by_pin = {}
+    if pins:
+        try:
+            for pin, circle in (PincodeCentroid.objects
+                                .filter(pincode__in=pins)
+                                .values_list('pincode', 'circle')):
+                if circle:
+                    circle_by_pin[_pincode_key(pin)] = circle
+        except Exception:
+            # Pincode table not available: still count the rows, as "Not specified".
+            circle_by_pin = {}
+    out = []
+    for r in rows:
+        circle = circle_by_pin.get(_pincode_key(r['pincode']), '')
+        state = ' '.join(w for w in circle.split() if w.lower() != 'circle')
+        out.append({'year': r['year'], 'state': state, 'count': r['count']})
+    return out
+
+
+def _vatika_year_state_stats():
+    """Year-wise and state-wise counts of all PoshanVatikas shown on the map.
+
+    Counts every row of UploadPictureModel (photo uploads), KoboPoshan2
+    (the online PoshanVatika form and the Kobo form) and KoboPoshan (the old
+    Kobo form, whose state comes from its pincode), the same tables as the
+    "Total" figure (vatikascount), so a vatika added through the online form is
+    counted straight away and the year-wise and state-wise totals always add up
+    to the total. Rows with no date are shown as year "Unknown"; rows with no
+    state as "Not specified".
+    """
+    rows = list(UploadPictureModel.objects
+                .annotate(year=ExtractYear('submission_date'))
+                .values('year', 'state')
+                .annotate(count=Count('*')))
+    rows += list(KoboPoshan2.objects
+                 .annotate(year=ExtractYear('endtime1'))
+                 .values('year', 'state')
+                 .annotate(count=Count('*')))
+    rows += _old_kobo_rows()
 
     by_year, by_state, by_year_state = {}, {}, {}
     for row in rows:
@@ -294,11 +339,12 @@ def _vatika_year_state_stats():
     }
 
 
+
 def viewVatikas(request):
     wells = UploadWellPictureModel.objects.all()
     view_name = 'viewVatikas'
     vatikas = UploadPictureModel.objects.all()
-    vatikascount = UploadPictureModel.objects.count()
+    vatikascount = UploadPictureModel.objects.count() + KoboPoshan2.objects.count() + KoboPoshan.objects.count()
     AFIF_yearly_counts = UploadPictureModel.objects.annotate(year=ExtractYear('submission_date')) \
     .values('year') \
     .annotate(count=Count('id')) \
@@ -314,7 +360,7 @@ def viewVatikas(request):
     selfconscount =selfcons.count()
     sellsurp = PoshanFormInformation.objects.filter(level_nutri_garden='selling_surplus')
     sellsurpcount = sellsurp.count()
-    context = {'vatikas1': vatikas1,'vatikas2': vatikas2, 'vatikas':vatikas,'selfcons':selfcons,'sellsurp':sellsurp,'vatikas3':vatikas3,'vatikas3a':vatikas3a,'vatikascount':vatikascount,'onlinevatikascount':onlinevatikascount,'kobovatiakscount':kobovatiakscount,'AFIF_yearly_counts':AFIF_yearly_counts,'selfconscount':selfconscount,'sellsurpcount':sellsurpcount,'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas' }
+    context = {'vatikas1': vatikas1,'vatikas2': vatikas2, 'vatikas':vatikas,'selfcons':selfcons,'sellsurp':sellsurp,'vatikas3':vatikas3,'vatikas3a':vatikas3a,'vatikascount':vatikascount,'onlinevatikascount':onlinevatikascount,'kobovatiakscount':kobovatiakscount,'kobo2vatiakscount':kobo2vatiakscount,'AFIF_yearly_counts':AFIF_yearly_counts,'selfconscount':selfconscount,'sellsurpcount':sellsurpcount,'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas' }
     context.update(_vatika_year_state_stats())
     # context = {'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas','vatikascount':vatikascount,'vatikas3a':vatikas3a,'kobo2vatiakscount':kobo2vatiakscount}
     return render(request, 'home/viewVatikas.html', context )
