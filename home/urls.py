@@ -2,9 +2,13 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from . import views
+from . import vatika_admin
 from map.views import map
 from django.conf.urls.i18n import urlpatterns as i18n_urls
 urlpatterns = [
+    path('manage-vatikas/', vatika_admin.manage_vatikas, name='manage_vatikas'),
+    path('manage-vatikas/action/', vatika_admin.manage_vatikas_action, name='manage_vatikas_action'),
+    path('manage-vatikas/logout/', vatika_admin.manage_vatikas_logout, name='manage_vatikas_logout'),
     path('compendium', map, name='compendium'),
     path('about/', views.about, name='about'),
     path('contact/', views.contact, name='contact'),

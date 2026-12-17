@@ -42,6 +42,7 @@ from xml.etree import ElementTree as ET
 
 #For autocad uplaod files
 from .forms import AutoCADFileUploadForm,PoshanVatikaForm
+from .vatika_admin import visible  # leaves out vatikas deleted on /manage-vatikas/ (DB view poshanvatika_all)
 
 #for rendering the data from database 
 
@@ -273,7 +274,7 @@ def _old_kobo_rows():
     (PincodeCentroid.circle, e.g. "Maharashtra Circle" -> "Maharashtra").
     Rows whose pincode is missing or unknown count as "Not specified".
     """
-    rows = list(KoboPoshan.objects
+    rows = list(visible('kobo')
                 .annotate(year=ExtractYear('endtime1'))
                 .values('year', 'pincode')
                 .annotate(count=Count('*')))
@@ -308,11 +309,11 @@ def _vatika_year_state_stats():
     to the total. Rows with no date are shown as year "Unknown"; rows with no
     state as "Not specified".
     """
-    rows = list(UploadPictureModel.objects
+    rows = list(visible('photo')
                 .annotate(year=ExtractYear('submission_date'))
                 .values('year', 'state')
                 .annotate(count=Count('*')))
-    rows += list(KoboPoshan2.objects
+    rows += list(visible('kobo2')
                  .annotate(year=ExtractYear('endtime1'))
                  .values('year', 'state')
                  .annotate(count=Count('*')))
@@ -343,22 +344,22 @@ def _vatika_year_state_stats():
 def viewVatikas(request):
     wells = UploadWellPictureModel.objects.all()
     view_name = 'viewVatikas'
-    vatikas = UploadPictureModel.objects.all()
-    vatikascount = UploadPictureModel.objects.count() + KoboPoshan2.objects.count() + KoboPoshan.objects.count()
-    AFIF_yearly_counts = UploadPictureModel.objects.annotate(year=ExtractYear('submission_date')) \
+    vatikas = visible('photo').all()
+    vatikascount = visible('photo').count() + visible('kobo2').count() + visible('kobo').count()
+    AFIF_yearly_counts = visible('photo').annotate(year=ExtractYear('submission_date')) \
     .values('year') \
     .annotate(count=Count('id')) \
     .order_by('year')
-    vatikas1 = PoshanFormInformation.objects.all()
-    onlinevatikascount = PoshanFormInformation.objects.count()
-    vatikas3 = KoboPoshan.objects.all()
-    vatikas3a = KoboPoshan2.objects.all()
-    kobovatiakscount = KoboPoshan.objects.count()+ KoboPoshan2.objects.count()
-    kobo2vatiakscount = (KoboPoshan2.objects.annotate(year=ExtractYear('endtime1')).values('year').annotate(count=Count('*')).order_by('year'))    
-    vatikas2 = UploadPictureModel.objects.filter(type='AFIF')
-    selfcons = PoshanFormInformation.objects.filter(level_nutri_garden='for_self_consumption',nutri_garden_scale ='Only for vegetables and fruits, Backyard Poultry')
+    vatikas1 = visible('online').all()
+    onlinevatikascount = visible('online').count()
+    vatikas3 = visible('kobo').all()
+    vatikas3a = visible('kobo2').all()
+    kobovatiakscount = visible('kobo').count()+ visible('kobo2').count()
+    kobo2vatiakscount = (visible('kobo2').annotate(year=ExtractYear('endtime1')).values('year').annotate(count=Count('*')).order_by('year'))    
+    vatikas2 = visible('photo').filter(type='AFIF')
+    selfcons = visible('online').filter(level_nutri_garden='for_self_consumption',nutri_garden_scale ='Only for vegetables and fruits, Backyard Poultry')
     selfconscount =selfcons.count()
-    sellsurp = PoshanFormInformation.objects.filter(level_nutri_garden='selling_surplus')
+    sellsurp = visible('online').filter(level_nutri_garden='selling_surplus')
     sellsurpcount = sellsurp.count()
     context = {'vatikas1': vatikas1,'vatikas2': vatikas2, 'vatikas':vatikas,'selfcons':selfcons,'sellsurp':sellsurp,'vatikas3':vatikas3,'vatikas3a':vatikas3a,'vatikascount':vatikascount,'onlinevatikascount':onlinevatikascount,'kobovatiakscount':kobovatiakscount,'kobo2vatiakscount':kobo2vatiakscount,'AFIF_yearly_counts':AFIF_yearly_counts,'selfconscount':selfconscount,'sellsurpcount':sellsurpcount,'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas' }
     context.update(_vatika_year_state_stats())

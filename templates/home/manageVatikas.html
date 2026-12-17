@@ -1,0 +1,203 @@
+{% extends 'home/base.html' %}{% load static %}
+{% block content %}
+<style>
+  .mv-wrap { max-width: 1200px; margin: 20px auto; padding: 0 12px 70px; font-family: 'Poppins', sans-serif; }
+  .mv-wrap h5 { color: #1b5e20; margin: 10px 0 6px; }
+  .mv-msg { padding: 10px 14px; border-radius: 6px; margin: 8px 0; }
+  .mv-msg.success { background: #e8f5e9; color: #1b5e20; }
+  .mv-msg.error { background: #ffebee; color: #b71c1c; }
+  .mv-login { max-width: 340px; margin: 40px auto; padding: 24px; border: 1px solid #c8e6c9; border-radius: 8px; }
+  .mv-login input[type=password] { width: 100%; }
+  .mv-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+  .mv-bar input[type=search] { flex: 1 1 240px; margin: 0; height: 2.4rem; }
+  .mv-bar select { display: block; width: auto; height: 2.4rem; }
+  .mv-table-wrap { overflow-x: auto; }
+  table.mv-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .mv-table th, .mv-table td { border-bottom: 1px solid #e0e0e0; padding: 6px 8px; vertical-align: top; text-align: left; }
+  .mv-table th { background: #f1f8e9; position: sticky; top: 0; }
+  .mv-table img { width: 90px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #ccc; }
+  .mv-btn { border: none; border-radius: 4px; padding: 6px 12px; cursor: pointer; color: #fff; font-size: 13px; }
+  .mv-btn.del { background: #c62828; }
+  .mv-btn.res { background: #2e7d32; }
+  .mv-btn.plain { background: #607d8b; }
+  .mv-btn.dl { background: #1565c0; display: inline-block; }
+  .mv-filters select { flex: 0 1 180px; color: #222; background-color: #fff; border: 1px solid #9e9e9e; border-radius: 4px; }
+  /* base.html makes every dropdown option white; Firefox then shows white text on white */
+  .mv-wrap select option { color: #222 !important; background-color: #fff !important; }
+  .mv-pages { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; align-items: center; }
+  .mv-pages a, .mv-pages span { padding: 4px 10px; border: 1px solid #c8e6c9; border-radius: 4px; color: #1b5e20; }
+  .mv-pages .cur { background: #1b5e20; color: #fff; border-color: #1b5e20; }
+  .mv-muted { color: #777; font-size: 12px; }
+  details.mv-deleted { margin-top: 28px; }
+  details.mv-deleted summary { cursor: pointer; font-weight: 600; color: #b71c1c; }
+</style>
+
+<div class="mv-wrap">
+  {% if messages %}{% for m in messages %}
+    <div class="mv-msg {{ m.tags }}">{{ m }}</div>
+  {% endfor %}{% endif %}
+
+{% if need_password %}
+  <form class="mv-login" method="post" action="{% url 'manage_vatikas' %}">
+    {% csrf_token %}
+    <h5>Manage PoshanVatikas</h5>
+    <p class="mv-muted">Enter the password to see and manage all PoshanVatikas.</p>
+    <input type="password" name="password" placeholder="Password" autofocus required>
+    <button type="submit" class="mv-btn res" style="margin-top:12px;">Open</button>
+  </form>
+{% else %}
+  <div class="mv-bar">
+    <h5 style="flex: 1 1 auto;">All PoshanVatikas till date: <span id="mv-total">{{ grand_total }}</span></h5>
+    <form method="post" action="{% url 'manage_vatikas_logout' %}">
+      {% csrf_token %}<button type="submit" class="mv-btn plain">Log out</button>
+    </form>
+  </div>
+  <form method="get" action="{% url 'manage_vatikas' %}" class="mv-bar mv-filters">
+    <input type="search" name="q" value="{{ filters.q }}" placeholder="Search name, village, district, pincode...">
+    <select name="state" class="browser-default">
+      <option value="">All states</option>
+      {% for s in states %}<option value="{{ s }}" {% if filters.state == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+    <select name="year" class="browser-default">
+      <option value="">All years</option>
+      {% for y in years %}<option value="{{ y }}" {% if filters.year == y %}selected{% endif %}>{{ y }}</option>{% endfor %}
+      {% if has_no_year %}<option value="none" {% if filters.year == "none" %}selected{% endif %}>No date</option>{% endif %}
+    </select>
+    <select name="source" class="browser-default">
+      <option value="">All sources</option>
+      {% for key, label in sources %}<option value="{{ key }}" {% if filters.source == key %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="mv-btn res">Apply</button>
+    {% if query %}<a href="{% url 'manage_vatikas' %}" class="mv-muted">Clear filters</a>{% endif %}
+  </form>
+  <div class="mv-bar">
+    <span>
+      {% if query %}<b>{{ filtered_total }}</b> match these filters.{% endif %}
+      {% if page.paginator.count %}Showing {{ page.start_index }}&ndash;{{ page.end_index }} of {{ page.paginator.count }}.{% endif %}
+    </span>
+    <a class="mv-btn dl" href="{% url 'manage_vatikas' %}?{% if query %}{{ query }}&amp;{% endif %}download=csv">
+      Download {% if query %}these {{ filtered_total }}{% else %}all {{ grand_total }}{% endif %} (CSV / Excel)
+    </a>
+  </div>
+  <p class="mv-muted">Delete only hides a vatika from the map and the counts. Its record stays in the database, and you can restore it from the list at the bottom of this page.</p>
+
+  <div class="mv-table-wrap">
+  <table class="mv-table" id="mv-table">
+    <thead><tr>
+      <th>#</th><th>Photo</th><th>Name / Organisation</th><th>Village / District / Pincode</th>
+      <th>State</th><th>Added on</th><th>Source</th><th></th>
+    </tr></thead>
+    <tbody>
+    {% for r in page.object_list %}
+      <tr data-source="{{ r.source }}">
+        <td>{{ page.start_index|add:forloop.counter0 }}</td>
+        <td>{% if r.picture %}<span class="mv-img" data-picture="{{ r.picture }}"></span>{% endif %}</td>
+        <td>{{ r.name|default:"-" }}{% if r.kind %}<div class="mv-muted">{{ r.kind }}</div>{% endif %}</td>
+        <td>{{ r.place|default:"-" }}</td>
+        <td>{{ r.state|default:"-" }}</td>
+        <td>{% if r.added_on %}{{ r.added_on|date:"d M Y" }}{% else %}-{% endif %}</td>
+        <td>{{ r.source_label }}</td>
+        <td>
+          <form method="post" action="{% url 'manage_vatikas_action' %}"
+                onsubmit="return window.confirm('Delete this PoshanVatika from the map? You can restore it later.');">
+            {% csrf_token %}
+            <input type="hidden" name="source" value="{{ r.source }}">
+            <input type="hidden" name="key" value="{{ r.key }}">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="back" value="{{ query }}{% if page.number > 1 %}&page={{ page.number }}{% endif %}">
+            <button type="submit" class="mv-btn del">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="8">No PoshanVatikas match these filters.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  {% if page.paginator.num_pages > 1 %}
+  <div class="mv-pages">
+    {% if page.has_previous %}<a href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">&laquo; Prev</a>{% endif %}
+    {% for n in page_numbers %}
+      {% if n == page.paginator.ELLIPSIS %}<span>&hellip;</span>
+      {% elif n == page.number %}<span class="cur">{{ n }}</span>
+      {% else %}<a href="?{% if query %}{{ query }}&amp;{% endif %}page={{ n }}">{{ n }}</a>{% endif %}
+    {% endfor %}
+    {% if page.has_next %}<a href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.next_page_number }}">Next &raquo;</a>{% endif %}
+  </div>
+  {% endif %}
+
+  <details class="mv-deleted">
+    <summary>Deleted PoshanVatikas ({{ deleted_rows|length }})</summary>
+    {% if deleted_rows %}
+    <p><a class="mv-btn dl" href="{% url 'manage_vatikas' %}?download=deleted">Download deleted (CSV / Excel)</a></p>
+    <div class="mv-table-wrap">
+    <table class="mv-table">
+      <thead><tr><th>Name / Organisation</th><th>Village / District / Pincode</th><th>State</th><th>Added on</th><th>Source</th><th></th></tr></thead>
+      <tbody>
+      {% for r in deleted_rows %}
+        <tr>
+          <td>{{ r.name|default:"-" }}</td>
+          <td>{{ r.place|default:"-" }}</td>
+          <td>{{ r.state|default:"-" }}</td>
+          <td>{% if r.added_on %}{{ r.added_on|date:"d M Y" }}{% else %}-{% endif %}</td>
+          <td>{{ r.source_label }}</td>
+          <td>
+            <form method="post" action="{% url 'manage_vatikas_action' %}">
+              {% csrf_token %}
+              <input type="hidden" name="source" value="{{ r.source }}">
+              <input type="hidden" name="key" value="{{ r.key }}">
+              <input type="hidden" name="action" value="restore">
+            <input type="hidden" name="back" value="{{ query }}{% if page.number > 1 %}&page={{ page.number }}{% endif %}">
+              <button type="submit" class="mv-btn res">Restore</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    {% else %}<p class="mv-muted">Nothing has been deleted.</p>{% endif %}
+  </details>
+{% endif %}
+</div>
+
+{% if not need_password %}
+<script>
+(function () {
+  // Thumbnails: same picture lookup as the map popups (full path, bare Kobo
+  // file name or http URL; a bare name is tried in each picture folder).
+  var MEDIA = "{% get_media_prefix %}";
+  var FOLDERS = ['poshanvatika/', 'kobo_poshan_pics/', 'PoshanVatikaPics/', 'VatikaPics/'];
+  function enc(path) {
+    return path.split('/').map(function (p) {
+      try { p = decodeURIComponent(p); } catch (e) {}
+      return encodeURIComponent(p);
+    }).join('/');
+  }
+  function candidates(v) {
+    v = String(v || '').trim().replace(/\\/g, '/');
+    if (!v) return [];
+    if (/^https?:\/\//i.test(v)) return [v];
+    v = v.replace(/^\/+/, '').replace(/^media\//, '');
+    var base = v.split('/').pop();
+    var list = (v.indexOf('/') !== -1 ? [v] : []).concat(FOLDERS.map(function (f) { return f + base; }));
+    return list.filter(function (p, i) { return list.indexOf(p) === i; })
+               .map(function (p) { return MEDIA + enc(p); });
+  }
+  document.querySelectorAll('.mv-img').forEach(function (span) {
+    var urls = candidates(span.getAttribute('data-picture'));
+    if (!urls.length) return;
+    var img = document.createElement('img');
+    img.loading = 'lazy';
+    img.alt = '';
+    var i = 0;
+    img.onerror = function () { i++; if (i < urls.length) img.src = urls[i]; else img.remove(); };
+    img.src = urls[0];
+    span.appendChild(img);
+  });
+})();
+</script>
+{% endif %}
+{% endblock %}
