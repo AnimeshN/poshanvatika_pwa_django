@@ -256,6 +256,18 @@ def _filter(rows, params):
     return out
 
 
+def _page_numbers(current, last, around=2):
+    """Page links like 1 … 4 5 [6] 7 8 … 20. None marks a gap (…). Works on any Django version."""
+    shown = {1, last} | set(range(current - around, current + around + 1))
+    out, prev = [], 0
+    for n in sorted(x for x in shown if 1 <= x <= last):
+        if n - prev > 1:
+            out.append(None)
+        out.append(n)
+        prev = n
+    return out
+
+
 def _csv_response(rows, filename):
     import csv
     from django.http import HttpResponse
@@ -315,7 +327,7 @@ def manage_vatikas(request):
     years = sorted({r['year'] for r in all_rows} - {''}, reverse=True)
     return render(request, 'home/manageVatikas.html', {
         'page': page,
-        'page_numbers': page.paginator.get_elided_page_range(page.number, on_each_side=2, on_ends=1),
+        'page_numbers': _page_numbers(page.number, page.paginator.num_pages),
         'grand_total': len(all_rows),
         'filtered_total': len(rows),
         'filters': {k: request.GET.get(k, '') for k in ('q', 'source', 'state', 'year')},

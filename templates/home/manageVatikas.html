@@ -120,7 +120,7 @@
   <div class="mv-pages">
     {% if page.has_previous %}<a href="?{% if query %}{{ query }}&amp;{% endif %}page={{ page.previous_page_number }}">&laquo; Prev</a>{% endif %}
     {% for n in page_numbers %}
-      {% if n == page.paginator.ELLIPSIS %}<span>&hellip;</span>
+      {% if not n %}<span>&hellip;</span>
       {% elif n == page.number %}<span class="cur">{{ n }}</span>
       {% else %}<a href="?{% if query %}{{ query }}&amp;{% endif %}page={{ n }}">{{ n }}</a>{% endif %}
     {% endfor %}
