@@ -42,6 +42,7 @@ from xml.etree import ElementTree as ET
 
 #For autocad uplaod files
 from .forms import AutoCADFileUploadForm,PoshanVatikaForm
+from .vatika_map import map_data
 from .vatika_admin import visible  # leaves out vatikas deleted on /manage-vatikas/ (DB view poshanvatika_all)
 
 #for rendering the data from database 
@@ -249,16 +250,74 @@ def viewselfconsVatikas(request):
     return render(request, 'home/viewVatikas.html', context )
 
 def viewAFIFVatikas(request):
-    vatikas2 = UploadPictureModel.objects.filter(type='AFIF')
-    vatikascount = UploadPictureModel.objects.count() + KoboPoshan2.objects.count() + KoboPoshan.objects.count()
+    vatikas2 = visible('photo').filter(type='AFIF')
+    vatikascount = visible('photo').count() + visible('kobo2').count() + visible('kobo').count()
     view_name = 'viewAFIFVatikas'
     context = {'vatikas2': vatikas2,'vatikas': vatikas2,'vatikascount':vatikascount,'view_name': view_name,'is_view_AFIF_Vatikas': view_name == 'viewAFIFVatikas' }
+    context.update(map_data({'photo': vatikas2}))
     return render(request, 'home/viewVatikas.html', context )
 
+# Indian state names as they come in from the forms, in English, Hindi or Marathi,
+# mapped to one English name, so "महाराष्ट्र", "Maharashtra" and "maharashtra " count together.
+_STATE_ALIASES = {
+    'Andhra Pradesh': ['andhra pradesh', 'आंध्र प्रदेश', 'आन्ध्र प्रदेश'],
+    'Arunachal Pradesh': ['arunachal pradesh', 'अरुणाचल प्रदेश'],
+    'Assam': ['assam', 'असम', 'आसाम'],
+    'Bihar': ['bihar', 'बिहार'],
+    'Chhattisgarh': ['chhattisgarh', 'chattisgarh', 'chhatisgarh', 'छत्तीसगढ़', 'छत्तीसगड', 'छत्तिसगड'],
+    'Delhi': ['delhi', 'new delhi', 'nct of delhi', 'दिल्ली', 'नई दिल्ली'],
+    'Goa': ['goa', 'गोवा'],
+    'Gujarat': ['gujarat', 'gujrat', 'गुजरात'],
+    'Haryana': ['haryana', 'हरियाणा', 'हरयाणा'],
+    'Himachal Pradesh': ['himachal pradesh', 'हिमाचल प्रदेश'],
+    'Jammu and Kashmir': ['jammu and kashmir', 'jammu & kashmir', 'jammu kashmir', 'जम्मू और कश्मीर', 'जम्मू कश्मीर', 'जम्मू आणि काश्मीर', 'जम्मू काश्मीर'],
+    'Jharkhand': ['jharkhand', 'झारखंड', 'झारखण्ड'],
+    'Karnataka': ['karnataka', 'कर्नाटक'],
+    'Kerala': ['kerala', 'केरल', 'केरळ'],
+    'Madhya Pradesh': ['madhya pradesh', 'mp', 'm.p.', 'मध्य प्रदेश', 'मध्यप्रदेश', 'म.प्र.', 'म प्र'],
+    'Maharashtra': ['maharashtra', 'maharastra', 'महाराष्ट्र', 'महाराष्ट्रा'],
+    'Manipur': ['manipur', 'मणिपुर'],
+    'Meghalaya': ['meghalaya', 'मेघालय'],
+    'Mizoram': ['mizoram', 'मिजोरम', 'मिझोराम'],
+    'Nagaland': ['nagaland', 'नागालैंड', 'नागालँड'],
+    'Odisha': ['odisha', 'orissa', 'ओडिशा', 'ओड़िशा', 'उड़ीसा', 'ओरिसा'],
+    'Punjab': ['punjab', 'पंजाब'],
+    'Rajasthan': ['rajasthan', 'राजस्थान'],
+    'Sikkim': ['sikkim', 'सिक्किम'],
+    'Tamil Nadu': ['tamil nadu', 'tamilnadu', 'तमिलनाडु', 'तमिल नाडु', 'तमिळनाडू', 'तामिळनाडू'],
+    'Telangana': ['telangana', 'तेलंगाना', 'तेलंगणा'],
+    'Tripura': ['tripura', 'त्रिपुरा'],
+    'Uttar Pradesh': ['uttar pradesh', 'up', 'u.p.', 'उत्तर प्रदेश', 'उत्तरप्रदेश', 'उ.प्र.'],
+    'Uttarakhand': ['uttarakhand', 'uttaranchal', 'उत्तराखंड', 'उत्तराखण्ड'],
+    'West Bengal': ['west bengal', 'पश्चिम बंगाल', 'पश्चिम बंगाळ'],
+}
+
+
+def _state_key(text):
+    """Comparison key: lower case, no spaces/punctuation, no nukta or zero-width marks."""
+    import unicodedata
+    text = unicodedata.normalize('NFD', text or '').lower()
+    return ''.join(ch for ch in text
+                   if (ch.isalnum() or unicodedata.category(ch).startswith('M'))
+                   and ch not in ('\u093c', '\u200c', '\u200d'))
+
+
+_STATE_LOOKUP = {_state_key(alias): name
+                 for name, aliases in _STATE_ALIASES.items()
+                 for alias in aliases + [name]}
+
+
 def _clean_state_name(raw):
-    """Normalise state names from the Kobo form, e.g. 'andhra_pradesh ' -> 'Andhra Pradesh'."""
+    """One display name per state, whatever language or spelling it was entered in.
+
+    'महाराष्ट्र', 'Maharashtra' and 'maharashtra ' -> 'Maharashtra';
+    'मध्य प्रदेश', 'मध्यप्रदेश' and 'Madhya Pradesh' -> 'Madhya Pradesh'.
+    Names not in the list are tidied ('andhra_pradesh ' -> 'Andhra Pradesh') and kept.
+    """
     name = ' '.join((raw or '').replace('_', ' ').split())
-    return name.title() if name else str(_('Not specified'))
+    if not name:
+        return str(_('Not specified'))
+    return _STATE_LOOKUP.get(_state_key(name), name.title())
 
 
 def _pincode_key(raw):
@@ -332,9 +391,23 @@ def _vatika_year_state_stats():
     def sorted_states(counts):
         return [{'state': k, 'count': v} for k, v in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))]
 
+    # Running total: all vatikas added up to the end of each year
+    # (rows with no date have year 0, so they are in every running total).
+    cumulative, running = {}, 0
+    for year in sorted(by_year):
+        running += by_year[year]
+        cumulative[year] = running
+
     return {
+        # Where the vatikas come from (each form / table)
+        'stats_by_source': [
+            {'source': str(_('Kobo form (old)')), 'count': visible('kobo').count()},
+            {'source': str(_('Kobo form 2 and online form')), 'count': visible('kobo2').count()},
+            {'source': str(_('Photo uploads (other)')), 'count': visible('photo').count()},
+        ],
         'stats_total': sum(by_year.values()),
-        'stats_by_year': [{'year': y, 'count': c} for y, c in sorted(by_year.items(), reverse=True)],
+        'stats_by_year': [{'year': y, 'count': c, 'cumulative': cumulative[y]}
+                          for y, c in sorted(by_year.items(), reverse=True)],
         'stats_by_state': sorted_states(by_state),
         'stats_by_year_state': {y: sorted_states(c) for y, c in by_year_state.items()},
     }
@@ -363,6 +436,7 @@ def viewVatikas(request):
     sellsurpcount = sellsurp.count()
     context = {'vatikas1': vatikas1,'vatikas2': vatikas2, 'vatikas':vatikas,'selfcons':selfcons,'sellsurp':sellsurp,'vatikas3':vatikas3,'vatikas3a':vatikas3a,'vatikascount':vatikascount,'onlinevatikascount':onlinevatikascount,'kobovatiakscount':kobovatiakscount,'kobo2vatiakscount':kobo2vatiakscount,'AFIF_yearly_counts':AFIF_yearly_counts,'selfconscount':selfconscount,'sellsurpcount':sellsurpcount,'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas' }
     context.update(_vatika_year_state_stats())
+    context.update(map_data({'photo': vatikas, 'kobo2': vatikas3a, 'kobo': vatikas3}))
     # context = {'view_name': view_name,'is_view_Vatikas': view_name == 'viewVatikas','vatikascount':vatikascount,'vatikas3a':vatikas3a,'kobo2vatiakscount':kobo2vatiakscount}
     return render(request, 'home/viewVatikas.html', context )
     # return render(request, 'map/map.html', context)
@@ -1939,28 +2013,10 @@ def capture_poshanvatika(request):
 
             if picture:
 
-                upload_dir = os.path.join(
-                    settings.MEDIA_ROOT,
-                    "poshanvatika"
-                )
-
-                os.makedirs(upload_dir, exist_ok=True)
-
-                filename = picture.name
-
-                file_path = os.path.join(
-                    upload_dir,
-                    filename
-                )
-
-                with open(file_path, "wb+") as destination:
-
-                    for chunk in picture.chunks():
-                        destination.write(chunk)
-
-                picture_path = os.path.join(
-                    "poshanvatika",
-                    filename
+                # FileSystemStorage gives the file a new name if that name is
+                # taken, so a second "image.jpg" no longer replaces the first.
+                picture_path = FileSystemStorage().save(
+                    "poshanvatika/" + picture.name, picture
                 )
 
             # ---------------------------------------------------------

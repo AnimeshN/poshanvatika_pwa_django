@@ -97,27 +97,25 @@
       border: none !important;
   }
 
-  .vatika-green-dot {
+  /* PoshanVatika map icon (pv_icon_new.png) for all vatikas, replaces the green dot.
+     The bottom-centre of the image sits on the vatika location. */
+  .vatika-pin {
       position: absolute;
-      top: 50%;
       left: 50%;
-      width: 18px;
-      height: 18px;
-      background-color: #28a745;
-      border: 2px solid #ffffff;
-      border-radius: 50%;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
-
-      transform: translate(-50%, -50%) scale(var(--vatika-scale, 1));
-      transform-origin: center;
+      bottom: 0;
+      height: 34px;
+      width: auto;
+      display: block;
+      transform: translateX(-50%) scale(var(--vatika-scale, 1));
+      transform-origin: 50% 100%;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+      transition: filter .15s ease;
+      pointer-events: auto;
   }
 
-  /* Smaller base size on mobile */
+  /* Slightly smaller base size on mobile */
   @media screen and (max-width: 600px) {
-      .vatika-green-dot {
-          width: 14px;
-          height: 14px;
-      }
+      .vatika-pin { height: 29px; }
   }
   .afif-legend {
     display: flex;
@@ -166,6 +164,24 @@ nav.pv-header .pv-menu-btn { display: none !important; }
     #container.pv-menu-closed #mapid { width: 100% !important; }
 }
 #side-bar .pv-site-links { display: none; }
+/* Language picker: only in the left menu on this page, not in the top panel */
+nav.pv-header .pv-lang { display: none !important; }
+#side-bar .pv-side-lang { padding: 4px 16px 8px; }
+#side-bar .pv-side-lang form { margin: 0; }
+#side-bar .pv-side-lang-wrap { position: relative; display: flex; align-items: center; max-width: 240px; }
+#side-bar .pv-side-lang-wrap svg { position: absolute; pointer-events: none; }
+#side-bar .pv-side-lang-wrap svg.pv-globe { left: 12px; }
+#side-bar .pv-side-lang-wrap svg.pv-caret { right: 10px; }
+#side-bar select.pv-side-lang-select {
+    display: block; width: 100%; height: 40px; margin: 0;
+    padding: 0 34px 0 36px;
+    border: 1px solid #a5d6a7; border-radius: 20px;
+    background: #f1f8e9; color: #1b5e20;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    appearance: none; -webkit-appearance: none; -moz-appearance: none;
+}
+#side-bar select.pv-side-lang-select:hover,
+#side-bar select.pv-side-lang-select:focus { background: #e8f5e9; border-color: #1b5e20; outline: none; }
 /* Close (x) at the top of the menu: phones only, where the menu covers the menu button */
 #side-bar .pv-menu-close-row { display: none; }
 @media screen and (max-width: 600px) {
@@ -280,6 +296,7 @@ nav.pv-header .pv-menu-btn { display: none !important; }
     border: none !important; border-radius: 10px; margin: 4px 0 8px;
 }
 .leaflet-popup-content br { display: none; }
+.pv-no-photo { color: #777; font-weight: 400; }
 .leaflet-container a.leaflet-popup-close-button {
     top: 8px !important; right: 8px !important; z-index: 3;
     width: 26px !important; height: 26px !important; line-height: 24px !important;
@@ -296,24 +313,20 @@ nav.pv-header .pv-menu-btn { display: none !important; }
 .leaflet-popup.pv-popup-below .leaflet-popup-tip { background: #1b5e20; }
 
 /* Selected marker */
-.vatika-marker-shell.pv-selected .vatika-green-dot {
-    background-color: #ff8f00;
-    box-shadow: 0 0 0 6px rgba(255,143,0,0.3), 0 1px 4px rgba(0,0,0,0.5);
+.vatika-marker-shell.pv-selected .vatika-pin {
+    filter: drop-shadow(0 0 3px #ff8f00) drop-shadow(0 0 6px #ff8f00) drop-shadow(0 1px 2px rgba(0,0,0,0.45));
 }
-.vatika-marker-shell:hover .vatika-green-dot { box-shadow: 0 0 0 5px rgba(40,167,69,0.3), 0 1px 4px rgba(0,0,0,0.5); }
+.vatika-marker-shell.pv-selected { z-index: 10000 !important; }
+.vatika-marker-shell:hover .vatika-pin { filter: drop-shadow(0 0 4px rgba(46,125,50,0.9)) drop-shadow(0 1px 2px rgba(0,0,0,0.45)); }
 
 /* Reset view button */
 .pv-reset-view a { display: flex !important; align-items: center; justify-content: center; width: 34px !important; height: 34px !important; background: #fff; }
 
 .afif-green-dot {
     display: inline-block;
-    flex: 0 0 12px;
-    width: 12px;
-    height: 12px;
-    background: #28a745;
-    border: 1px solid #ffffff;
-    border-radius: 50%;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    flex: 0 0 auto;
+    height: 20px;
+    width: auto;
 }
 </style>
 
@@ -344,8 +357,25 @@ nav.pv-header .pv-menu-btn { display: none !important; }
       <li class="pv-site-links"><a href="{{ url_contact }}" class="custom-link">{% trans "Contact" %}</a></li>
       <li class="pv-site-links"><div class="divider"></div></li>
       <br>
-      <!-- Language picker moved to the top-right corner of the header -->
-      
+      <!-- Language picker: only here in the left menu (removed from the top panel) -->
+      <li><a class="subheader">{% trans "Select Language" %}</a></li>
+      <li class="pv-side-lang">
+        <form id="languageFormSide" action="{% url 'set_language' %}" method="post">
+          {% csrf_token %}
+          {% get_current_language as LANGUAGE_CODE %}{% get_available_languages as LANGUAGES %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+          <div class="pv-side-lang-wrap">
+            <svg class="pv-globe" viewBox="0 0 24 24" width="16" height="16" fill="#1b5e20" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.95a15.7 15.7 0 00-1.38-3.56A8.03 8.03 0 0118.9 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 010-4h3.38a16.5 16.5 0 000 4H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.99 7.99 0 015.08 16zM8.03 8H5.08a7.99 7.99 0 014.33-3.56A15.7 15.7 0 008.03 8zM12 19.96A14.1 14.1 0 0110.09 16h3.82A14.1 14.1 0 0112 19.96zM14.34 14H9.66a14.7 14.7 0 010-4h4.68a14.7 14.7 0 010 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 01-4.33 3.56zM16.36 14a16.5 16.5 0 000-4h3.38a8.2 8.2 0 010 4h-3.38z"/></svg>
+            <select name="language" id="languageSelectSide" class="browser-default pv-side-lang-select" aria-label="{% trans "Language" %}" onchange="this.form.submit();">
+              {% get_language_info_list for LANGUAGES as languages %}
+              {% for language in languages %}
+                <option value="{{ language.code }}" {% if language.code == LANGUAGE_CODE %}selected="selected"{% endif %}>{{ language.name_local|capfirst }}</option>
+              {% endfor %}
+            </select>
+            <svg class="pv-caret" viewBox="0 0 24 24" width="18" height="18" fill="#1b5e20" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+        </form>
+      </li>
       <br>
       {% if user.is_authenticated %}
       <li><a class="subheader">{% trans "USER AUTHENTICATION" %} {{user.username}}</a></li>
@@ -421,14 +451,32 @@ Show Statistics
       <!-- AFIF tab -->
       <div class="tab-pane fade show active" id="afif" role="tabpanel" aria-labelledby="afif-tab">
         <div class="afif-legend">
-          <span class="afif-green-dot"></span>
+          <img class="afif-green-dot" src="{% static 'home/images/logos/pv_icon_map.png' %}" alt="">
           <span>Total OKGN : {{ vatikascount }}</span>
       </div>
-        {% if stats_total %}
-        <p class="pv-stats-note" style="font-size: 13px; color: #444;">
-          <!-- {% blocktrans count n=stats_by_state|length %}Spread across {{ n }} state{% plural %}Spread across {{ n }} states{% endblocktrans %}. -->
-          {% trans "See the By year and By state tabs for the breakdown." %}
+        {% if stats_by_source %}
+        <table class="pv-stats-table">
+          <thead><tr><th>{% trans "Source" %}</th><th class="num">{% trans "Vatikas" %}</th></tr></thead>
+          <tbody>
+            {% for entry in stats_by_source %}
+            <tr><td>{{ entry.source }}</td><td class="num">{{ entry.count }}</td></tr>
+            {% endfor %}
+            <tr class="total"><td>{% trans "Total" %}</td><td class="num">{{ vatikascount }}</td></tr>
+          </tbody>
+        </table>
+        {% endif %}
+        {% if map_records %}
+        <p class="pv-stats-note">
+          {% blocktrans %}{{ map_shown }} of {{ map_total }} are on the map.{% endblocktrans %}
+          {% if map_approximate %}{% blocktrans %}{{ map_approximate }} of them have no GPS reading and are placed by pincode.{% endblocktrans %}{% endif %}
+          {% if map_no_location %}{% blocktrans %}{{ map_no_location }} have no location or pincode.{% endblocktrans %}{% endif %}
         </p>
+        {% endif %}
+        {% if stats_total %}
+        <!-- <p class="pv-stats-note" style="font-size: 13px; color: #444;">
+          {% blocktrans count n=stats_by_state|length %}Spread across {{ n }} state{% plural %}Spread across {{ n }} states{% endblocktrans %}.
+          {% trans "See the By year and By state tabs for the breakdown." %}
+        </p> -->
         {% endif %}
       </div>
 
@@ -436,15 +484,16 @@ Show Statistics
       <div class="tab-pane fade" id="stats-year" role="tabpanel" aria-labelledby="year-tab">
         {% if stats_by_year %}
         <table class="pv-stats-table">
-          <thead><tr><th>{% trans "Year" %}</th><th class="num">{% trans "Vatikas added" %}</th></tr></thead>
+          <thead><tr><th>{% trans "Year" %}</th><th class="num">{% trans "Vatikas added" %}</th><th class="num">{% trans "Total so far" %}</th></tr></thead>
           <tbody>
             {% for entry in stats_by_year %}
             <tr>
               <td>{% if entry.year %}{{ entry.year }}{% else %}{% trans "Unknown" %}{% endif %}</td>
               <td class="num">{{ entry.count }}</td>
+              <td class="num">{{ entry.cumulative }}</td>
             </tr>
             {% endfor %}
-            <tr class="total"><td>{% trans "Total" %}</td><td class="num">{{ stats_total }}</td></tr>
+            <tr class="total"><td>{% trans "Total" %}</td><td class="num">{{ stats_total }}</td><td class="num"></td></tr>
           </tbody>
         </table>
         {% else %}
@@ -521,24 +570,25 @@ Show Statistics
 
     let isClicked = false
     var mymap = L.map('mapid').setView([19.7515+1,75.7139+2], 4.5);
-    // One common green circle icon for all PoshanVatikas
+    // One common icon (pv_icon_new.png) for all PoshanVatikas.
+    // Bottom-centre of the image = vatika location; the image keeps its own proportions.
     var vatikaIcon = L.divIcon({
         className: 'vatika-marker-shell',
-        html: '<span class="vatika-green-dot"></span>',
-        iconSize: [26, 26],
-        iconAnchor: [13, 13],
-        popupAnchor: [0, -13]
+        html: '<img class="vatika-pin" src="{% static 'home/images/logos/pv_icon_map.png' %}" alt="">',
+        iconSize: [34, 34],
+        iconAnchor: [17, 34],
+        popupAnchor: [0, -32]
     });
 
-    // Resize Vatika circles according to map zoom
+    // Resize Vatika icons according to map zoom
     function updateVatikaMarkerScale() {
         var zoom = mymap.getZoom();
 
         // Zoom level 8 is the reference size
         var scale = Math.pow(1.22, zoom - 8);
 
-        // Prevent circles from becoming too small or too large
-        scale = Math.max(0.65, Math.min(1.8, scale));
+        // Prevent icons from becoming too small or too large
+        scale = Math.max(0.7, Math.min(1.4, scale));
 
         mymap.getContainer().style.setProperty(
             '--vatika-scale',
@@ -845,7 +895,10 @@ if (sarkariLink) sarkariLink.addEventListener('click', function(event) {
         img.src = rest[0];
       } else {
         img.onerror = null;
-        img.style.display = 'none';
+        var note = document.createElement('span');
+        note.className = 'pv-no-photo';
+        note.textContent = '{% trans "Photo not available" as l_no_photo %}{{ l_no_photo|escapejs }}';
+        img.parentNode.replaceChild(note, img);
       }
     }
     window.pvImageFallback = pvImageFallback;
@@ -859,134 +912,6 @@ if (sarkariLink) sarkariLink.addEventListener('click', function(event) {
 
   </style>
   
-{% for i in vatikas1 %}
-<script>
-  var table2 = 
-    
-    `<table class="table table-bordered table-striped mb-0" id="popup" style="font-size:12px; align:center;" >
-      <tbody>
-          
-      {% if i.organization_name %}
-      <tr>
-          <th>Organization name</th>
-          <th>{{ i.organization_name }}</th>
-      </tr>
-      
-      {% endif %}
-      
-      
-      {% if i.district_village_taluka_name %}
-      <tr>
-        <td>District/Village</td>
-        <td>{{ i.district_village_taluka_name }}</td>
-      </tr>
-      {% endif %}
-
-        
-      {% if i.type_of_nutri %}
-      <tr>
-        <td>Type of Nutrigarden</td>
-        <td>{{ i.type_of_nutri }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.area_nutri_garden %}
-      <tr>
-        <td>Area of Nutrigarden</td>
-        <td>{{ i.area_nutri_garden }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.level_nutri_garden %}
-      <tr>
-        <td>Level of Nutrigarden</td>
-        <td>{{ i.level_nutri_garden }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.nutri_garden_scale %}
-      <tr>
-        <td>Scale of Nutrigarden</td>
-        <td>{{ i.nutri_garden_scale }}</td>
-      </tr>
-      {% endif %}
-
-
-      {% if i.seasonal_veg_name %}
-      <tr>
-        <td>Seasonal Vegetable</td>
-        <td>{{ i.seasonal_veg_name }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.perennial_veg_name %}
-      <tr>
-        <td>Perennial Vegetable</td>
-        <td>{{ i.perennial_veg_name }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.fruits_name %}
-      <tr>
-        <td>Fruits Name</td>
-        <td>{{ i.fruits_name }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.month_earnings %}
-      <tr>
-        <td>Monthly Earnings</td>
-        <td>{{ i.month_earnings }}</td>
-      </tr>
-      {% endif %}
-    </tbody>
-  </table>
-  </br>
-
-  {% if i.level_nutri_garden == "selling_surplus" and i.nutri_garden_scale == "backyard_poultry" %}`
-     var iconvar = icon2b;
-  `{% elif i.level_nutri_garden == "for_self_consumption" and i.nutri_garden_scale == "only_for_vegetables_and_fruits backyard_poultry" %}`
-      var iconvar = icon1b;
-  `{% elif i.level_nutri_garden == "for_self_consumption selling_surplus" and i.nutri_garden_scale == "only_for_vegetables_and_fruits backyard_poultry backyard_fishery other" %}`
-     var iconvar = icon1c;
-  `{% else %}`
-     var iconvar = pvIcon1;
-  `{% endif %}`
-  // var iconvar = pvIcon1;
- 
-  var popupOptions =
-  {
-    'maxWidth': '500',
-    'className' : 'another-popup' // classname for another popup
-  }
-  // var marker = L.marker(["{{ i.lat }}", "{{ i.lng }}"], {icon:iconvar}).addTo(mymap).bindPopup(table2, popupOptions);
-  // var marker = L.marker(["{{ i.lat }}", "{{ i.lng }}"], {icon:iconvar}).addTo(mymap);
-  // poshanlayerGroup1.addLayer(marker);
-  
-// Added  hover to open popups
-  // marker.on('mouseover', function (e) {
-  //       this.openPopup(e.latlng);
-  //   });
-  // marker.on('mouseout', function (e) {
-  //       this.openPopup(e.latlng);
-  // });
-  if (typeof marker !== 'undefined') marker.on('click', function (e) {
-        this.openPopup(e.latlng);
-  });
-
-  mymap.on ({
-      click: function() {
-          isClicked = false
-      },
-      popupclose: function () {
-          isClicked = false
-      }
-  })
-
-//hover end
-  </script>
-{% endfor %}
-      
 <script>
   var selfconvatikaslayerGroup = L.layerGroup();
 </script>
@@ -1115,453 +1040,65 @@ var table =
        sellsurpluslayerGroup.addLayer(marker);
    </script>
 {% endfor %}
-<!-- Added for kobo_poshan - Kobo Form -->
-{% for i in vatikas3 %}
+<!-- All vatikas: one list from home/vatika_map.py, drawn by one function -->
+{% if map_records %}
+{{ map_records|json_script:"pv-map-records" }}
+{{ map_years|json_script:"pv-map-years" }}
 <script>
-  var table4 = 
-    
-    `<table class="table table-bordered table-striped mb-0" id="popup" style="font-size:12px; align:center;" >
-      <tbody>
-      
-        {% if i.picture %}
-           <tr>
-             <td>${pvImageTag("{{ i.picture|escapejs }}")}</td>
-           </tr>
-           {% endif %}  
+(function () {
+  var records = JSON.parse(document.getElementById('pv-map-records').textContent);
+  var years = JSON.parse(document.getElementById('pv-map-years').textContent);
+  var groups = { photo: poshanlayerGroup3, kobo: poshanlayerGroup2 };
 
-      {% if i.organization %}
-      <tr>
-          <th>Beneficiary name</th>
-          <th>{{ i.organization }}</th>
-      </tr>
-      
-      {% endif %}
-
-      {% if i.org_name_school %}
-      <tr>
-          <th>Organisation name</th>
-          <th>{{ i.org_name_school }}</th>
-      </tr>
-      
-      {% endif %}
-      
-      
-      {% if i.district %}
-      <tr>
-        <td>District</td>
-        <td>{{ i.district }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.pincode %}
-      <tr>
-        <td>Pincode</td>
-        <td>{{ i.pincode }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.type_nutri %}
-      <tr>
-        <td>Type of Nutrigarden</td>
-        <td>{{ i.type_nutri }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.nutri_area %}
-      <tr>
-        <td>Area of Nutrigarden</td>
-        <td>{{ i.nutri_area }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.type_nutri %}
-      <tr>
-        <td>Type of Nutrigarden</td>
-        <td>{{ i.type_nutri }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.local_ngo %}
-      <tr>
-        <td>Name of Local NGO giving Support</td>
-        <td>{{ i.local_ngo }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.level_nutri %}
-      <tr>
-        <td>Level of Nutrigarden</td>
-        <td>{{ i.level_nutri }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.nutri_scale %}
-      <tr>
-        <td>Scale of Nutrigarden</td>
-        <td>{{ i.nutri_scale }}</td>
-      </tr>
-      {% endif %}
-      
-      {% if i.seasonal_veg %}
-      <tr>
-        <td>Seaonal Vegetables</td>
-        <td>{{ i.seasonal_veg }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.perennial_veg %}
-      <tr>
-        <td>Perennial Vegetables</td>
-        <td>{{ i.perennial_veg }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.earning_per_month %}
-      <tr>
-        <td>Earning Per Month</td>
-        <td>{{ i.earning_per_month }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.monthly_expenses %}
-      <tr>
-        <td>Expenses per Month</td>
-        <td>{{ i.monthly_expenses }}</td>
-      </tr>
-      {% endif %}
-
-      {% if i.water_source %}
-      <tr>
-        <td>Source of Irrigation</td>
-        <td>{{ i.water_source }}</td>
-      </tr>
-      {% endif %}
-    </tbody>
-  </table>
-  </br>`
-
-  
-  // var iconvar = pvIcon1;
-  var iconvar = icon_kobo;
-  // pattern = i.lat_lng;
-  c = "{{i.lat_lng}}".split(sep=' ');
-  lat = c[0];
-  lng = c[1];
-  // console.log("cordinates : ",c[0],"+",c[1]);
-
-  var popupOptions =
-  {
-    'maxWidth': '500',
-    'className' : 'another-popup' // classname for another popup
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+    });
   }
-  var marker = L.marker([lat,lng], {icon:vatikaIcon}).addTo(mymap).bindPopup(table4, popupOptions);
-  // var marker = L.marker(["{{ i.lat }}", "{{ i.lng }}"], {icon:iconvar}).addTo(mymap);
-  poshanlayerGroup2.addLayer(marker);
-  
-// Added  hover to open popups
-  // marker.on('mouseover', function (e) {
-  //       this.openPopup(e.latlng);
-  //   });
-  // marker.on('mouseout', function (e) {
-  //       this.openPopup(e.latlng);
-  // });
-  marker.on('click', function (e) {
-        this.openPopup(e.latlng);
+  function popupHtml(rec) {
+    var html = '<table class="table table-bordered table-striped mb-0"><tbody>';
+    var img = pvImageTag(rec.picture);
+    if (img) html += '<tr><td colspan="2">' + img + '</td></tr>';
+    rec.rows.forEach(function (row) {
+      html += '<tr><th>' + esc(row[0]) + '</th><th>' + esc(row[1]) + '</th></tr>';
+    });
+    return html + '</tbody></table>';
+  }
+
+  var markers = records.map(function (rec) {
+    var marker = L.marker([rec.lat, rec.lng], {icon: vatikaIcon})
+      .bindPopup(popupHtml(rec), {maxWidth: 500, className: 'another-popup'});
+    return { marker: marker, group: groups[rec.layer], year: rec.year };
   });
 
-  mymap.on ({
-      click: function() {
-          isClicked = false
-      },
-      popupclose: function () {
-          isClicked = false
-      }
-  })
+  // year === null: every year together
+  function showYear(year) {
+    mymap.closePopup();
+    poshanlayerGroup2.clearLayers();
+    poshanlayerGroup3.clearLayers();
+    markers.forEach(function (m) {
+      if (year === null || m.year === year) m.group.addLayer(m.marker);
+    });
+  }
 
-//hover end
-  </script>
-{% endfor %}
-      
-
-<!-- kobo -poshan ends -->
-
-<!-- Kobo poshan 2 -->
-
-
- <!-- Added for kobo_poshan2 - Kobo Form new -->
- {% for i in vatikas3a %}
-
- <script>
- 
-   var table4a =
-     `<table class="table table-bordered table-striped mb-0"
-             id="popup"
-             style="font-size:12px;">
- 
-       <tbody>
- 
-         {% if i.picture %}
-         <tr>
-           <td>${pvImageTag("{{ i.picture|escapejs }}")}</td>
-         </tr>
-         {% endif %}
- 
-         {% if i.owner %}
-         <tr>
-           <th>Beneficiary name</th>
-           <th>{{ i.owner }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.state %}
-         <tr>
-           <th>State</th>
-           <th>{{ i.state }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.district %}
-         <tr>
-           <th>District</th>
-           <th>{{ i.district }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.tehsil %}
-         <tr>
-           <th>Tehsil</th>
-           <th>{{ i.tehsil }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.village %}
-         <tr>
-           <th>Village</th>
-           <th>{{ i.village }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.pincode %}
-         <tr>
-           <th>Pincode</th>
-           <th>{{ i.pincode }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.nutri_area %}
-         <tr>
-           <th>Area of nutrigarden</th>
-           <th>{{ i.nutri_area }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.variety_num %}
-         <tr>
-           <th>Number of Varieties grown</th>
-           <th>{{ i.variety_num }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.variety_list %}
-         <tr>
-           <th>List of varieties</th>
-           <th>{{ i.variety_list }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.seed_type %}
-         <tr>
-           <th>Type of seed</th>
-           <th>{{ i.seed_type }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.seed_source %}
-         <tr>
-           <th>Source of seed</th>
-           <th>{{ i.seed_source }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.est_yield %}
-         <tr>
-           <th>Estimated Yield</th>
-           <th>{{ i.est_yield }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.support %}
-         <tr>
-           <th>External support</th>
-           <th>{{ i.support }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.afif_support %}
-         <tr>
-           <th>Support from AFIF</th>
-           <th>{{ i.afif_support }}</th>
-         </tr>
-         {% endif %}
- 
-         {% if i.lat_lng %}
-         <tr>
-           <th>Location</th>
-           <th>{{ i.lat_lng }}</th>
-         </tr>
-         {% endif %}
- 
-       </tbody>
- 
-     </table>
- 
-     <br>`;
- 
-   var iconvar = icon_kobo2;
- 
-   /*
-    * KoboPoshan2 stores coordinates as:
-    *
-    * latitude,longitude
-    *
-    * Example:
-    * 19.123456,73.123456
-    */
- 
-   var coordinates = "{{ i.lat_lng|escapejs }}".trim().split(',');
- 
-   var lat = parseFloat(coordinates[0]);
-   var lng = parseFloat(coordinates[1]);
- 
-   if (
-       Number.isFinite(lat) &&
-       Number.isFinite(lng) &&
-       lat >= -90 &&
-       lat <= 90 &&
-       lng >= -180 &&
-       lng <= 180
-   ) {
- 
-       var popupOptions = {
-           'maxWidth': '500',
-           'className': 'another-popup'
-       };
- 
-       var marker = L.marker(
-           [lat, lng],
-           {icon: vatikaIcon}
-       )
-       .addTo(mymap)
-       .bindPopup(table4a, popupOptions);
- 
-       poshanlayerGroup2.addLayer(marker);
- 
-       marker.on('click', function (e) {
-           this.openPopup(e.latlng);
-       });
- 
-   } else {
- 
-       console.warn(
-           "Skipping KoboPoshan2 record because lat_lng is invalid:",
-           "{{ i.lat_lng|escapejs }}"
-       );
- 
-   }
- 
- </script>
- 
- {% endfor %}
- <!-- kobo poshan 2 ends-->
- <!-- AFIF vatikas (UploadPictureModel): the same records as "AFIF Total Vatikas" in the stats -->
- <script>
- (function () {
-   var afifRecords = [
-   {% for i in vatikas %}
-     {
-       lat: "{{ i.lat|default_if_none:''|escapejs }}",
-       lng: "{{ i.lng|default_if_none:''|escapejs }}",
-       picture: "{% if i.picture %}{{ i.picture.name|escapejs }}{% endif %}",
-       name: "{{ i.name|default_if_none:''|escapejs }}",
-       organization: "{{ i.organization|default_if_none:''|escapejs }}",
-       state: "{{ i.state|default_if_none:''|escapejs }}",
-       district: "{{ i.district|default_if_none:''|escapejs }}",
-       village: "{{ i.village|default_if_none:''|escapejs }}",
-       pincode: "{{ i.pincode|default_if_none:''|escapejs }}",
-       date: "{% if i.submission_date %}{{ i.submission_date|date:'d M Y'|escapejs }}{% endif %}"
-     }{% if not forloop.last %},{% endif %}
-   {% endfor %}
-   ];
-
-   {% trans "Beneficiary name" as l_name %}{% trans "Organization name" as l_org %}{% trans "State" as l_state %}{% trans "District" as l_district %}{% trans "Village" as l_village %}{% trans "Pincode" as l_pincode %}{% trans "Submitted on" as l_date %}{% trans "Location" as l_location %}
-   var rows = [
-     ['name', "{{ l_name|escapejs }}"],
-     ['organization', "{{ l_org|escapejs }}"],
-     ['state', "{{ l_state|escapejs }}"],
-     ['district', "{{ l_district|escapejs }}"],
-     ['village', "{{ l_village|escapejs }}"],
-     ['pincode', "{{ l_pincode|escapejs }}"],
-     ['date', "{{ l_date|escapejs }}"]
-   ];
-   var locationLabel = "{{ l_location|escapejs }}";
-
-   function esc(text) {
-     return String(text).replace(/[&<>"']/g, function (c) {
-       return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
-     });
-   }
-
-   function popupHtml(rec) {
-     var html = '<table class="table table-bordered table-striped mb-0" id="popup" style="font-size:12px;"><tbody>';
-     var img = rec.picture ? pvImageTag(rec.picture) : '';
-     if (img) {
-       html += '<tr><td>' + img + '</td></tr>';
-     }
-     rows.forEach(function (r) {
-       var value = rec[r[0]];
-       if (value && String(value).trim()) {
-         html += '<tr><th>' + esc(r[1]) + '</th><th>' + esc(value) + '</th></tr>';
-       }
-     });
-     html += '<tr><th>' + esc(locationLabel) + '</th><th>' + esc(rec.lat + ', ' + rec.lng) + '</th></tr>';
-     return html + '</tbody></table><br>';
-   }
-
-   var popupOptions = {
-     'maxWidth': '500',
-     'className': 'another-popup'
-   };
-
-   var skipped = 0;
-   afifRecords.forEach(function (rec) {
-     var lat = parseFloat(String(rec.lat).trim());
-     var lng = parseFloat(String(rec.lng).trim());
-
-     // Same check as the Kobo form loop, plus 0,0 (an unset GPS reading).
-     if (
-       Number.isFinite(lat) &&
-       Number.isFinite(lng) &&
-       lat >= -90 && lat <= 90 &&
-       lng >= -180 && lng <= 180 &&
-       !(lat === 0 && lng === 0)
-     ) {
-       var marker = L.marker([lat, lng], {icon: vatikaIcon}).bindPopup(popupHtml(rec), popupOptions);
-       poshanlayerGroup3.addLayer(marker);
-       marker.on('click', function (e) {
-         this.openPopup(e.latlng);
-       });
-     } else {
-       skipped++;
-     }
-   });
-
-   console.info(
-     "AFIF vatikas: " + (afifRecords.length - skipped) + " of " + afifRecords.length +
-     " drawn on the map; " + skipped + " skipped because lat/lng is empty or invalid."
-   );
- })();
- </script>
- <!-- AFIF vatikas end -->
+  // Year choices in the layer box (one at a time): all years together, then each year.
+  {% trans "All years" as l_all_years %}{% trans "Unknown year" as l_unknown_year %}
+  var total = years.reduce(function (sum, y) { return sum + y.count; }, 0);
+  var allYears = L.layerGroup().addTo(mymap);
+  allYears.pvYear = null;
+  baseLayers["{{ l_all_years|escapejs }} (" + total + ")"] = allYears;
+  years.forEach(function (y) {
+    var layer = L.layerGroup();
+    layer.pvYear = y.year;
+    baseLayers[(y.year || "{{ l_unknown_year|escapejs }}") + ' (' + y.count + ')'] = layer;
+  });
+  mymap.on('baselayerchange', function (e) {
+    if (e.layer.pvYear !== undefined) showYear(e.layer.pvYear);
+  });
+  showYear(null);
+})();
+</script>
+{% endif %}
 <script>
   var schoolIcon = L.icon({
         iconUrl: "{% static 'map/images/leaf-icon-forschool.png' %}",  // Replace with the path to your school icon
@@ -1805,13 +1342,25 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
     // Open the popup below the marker when there is no room above it, so the
     // map doesn't have to slide down to make room (top-most markers).
     // Long popups are also capped to the free space, so the map never has to move up or down.
-    var GAP = 20, MARKER_HALF = 13, BOTTOM_PAD = 24;
+    var GAP = 20, MARKER_HALF = 13, BOTTOM_PAD = 24, PIN_HEIGHT = 32;
     function topPad(map) { return map.getSize().x < 600 ? 70 : 16; }
+    // Vatika icons stand above their point and grow with zoom; other markers are centred.
+    function isPin(popup) {
+      var src = popup._source;
+      return !!(src && src._icon && L.DomUtil.hasClass(src._icon, 'vatika-marker-shell'));
+    }
+    function pinExtra(popup) {
+      if (!isPin(popup)) return 0;
+      var sc = parseFloat(getComputedStyle(popup._map.getContainer()).getPropertyValue('--vatika-scale')) || 1;
+      if (popup._map.getSize().x <= 600) sc *= 29 / 34;
+      return Math.round(PIN_HEIGHT * sc) - PIN_HEIGHT;
+    }
+    function markerUp(popup) { return isPin(popup) ? PIN_HEIGHT + pinExtra(popup) : MARKER_HALF; }
     function room(popup) {
       var map = popup._map;
       var y = map.latLngToContainerPoint(popup._latlng).y;
       return {
-        above: y - MARKER_HALF - GAP - topPad(map),
+        above: y - markerUp(popup) - GAP - topPad(map),
         below: map.getSize().y - y - MARKER_HALF - GAP - BOTTOM_PAD
       };
     }
@@ -1830,7 +1379,8 @@ L.control.layers(baseLayers, overlays).addTo(mymap);
         var h = this._container.offsetHeight;
         var r = room(this);
         var below = h > r.above && r.below > r.above;
-        this.options.offset = below ? L.point(0, h + MARKER_HALF + GAP + 2) : L.point(0, 7);
+        var anchorUp = isPin(this) ? PIN_HEIGHT : MARKER_HALF; // matches each icon's popupAnchor
+        this.options.offset = below ? L.point(0, h + anchorUp + GAP + 2) : L.point(0, 7 - pinExtra(this));
         L.DomUtil[below ? 'addClass' : 'removeClass'](this._container, 'pv-popup-below');
       }
       return baseUpdatePosition.apply(this, arguments);

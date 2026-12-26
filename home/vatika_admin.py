@@ -1,16 +1,19 @@
-"""Password-protected list of every PoshanVatika, with Delete and Restore.
+"""Password-protected list of every PoshanVatika, with Delete, Restore and Edit.
 
-No table is ever changed. Everything works through three database views
-(PostgreSQL), which this module creates the first time it is used:
+No vatika table is ever changed. Changes are kept in two log tables of their own,
+and the map and the counts read through views (PostgreSQL) built on them. This
+module creates them the first time it is used (or: python manage.py create_vatika_views):
 
-    poshanvatika_removed   The vatikas that were deleted on the page: one
-                           (source, key) row each. The list lives in the view's
-                           own definition, so Delete and Restore only redefine
-                           this view; no table row is written or removed.
-    poshanvatika_everything  Every vatika from the four source tables, with one
-                           common set of columns.
-    poshanvatika_all       poshanvatika_everything without the removed ones.
-                           The map, the counts and the list page read from this.
+    poshanvatika_delete_log  One row per Delete or Restore (source, key, time).
+    poshanvatika_edit_log    One row per edited field: record id, old value,
+                             new value, the table's original value, time.
+    poshanvatika_removed     View: vatikas whose latest delete-log entry is "delete".
+    poshanvatika_edits       View: the current edited value of each field.
+    poshanvatika_everything  View: every vatika from the four source tables, with
+                             the edits laid over them, in one set of columns.
+    poshanvatika_all         View: poshanvatika_everything without the removed ones.
+                             The list page reads this; the map reads the source
+                             tables through visible(), which applies the same rules.
 
 The four sources, and the key each row is known by in the views:
     photo   UploadPictureModel    (vatikas captured with a photo, incl. AFIF)  id
@@ -20,20 +23,43 @@ The four sources, and the key each row is known by in the views:
 
 The same SQL is in home/sql/poshanvatika_views.sql, for running by hand.
 """
+import hashlib
 import hmac
 import re
+from datetime import timezone as dt_timezone
 
 from django.contrib import messages
-from django.db import connection, transaction
+from django.core.exceptions import ValidationError
+from django.db import DatabaseError, connection, transaction
+from django.db.models import CharField, TextField
+from django.db.models.query import ModelIterable
+from django.utils import timezone
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .models import KoboPoshan, KoboPoshan2, PoshanFormInformation, UploadPictureModel
 
-# ---- Change this password before going live. ---------------------------------
-MANAGE_VATIKAS_PASSWORD = 'Poshan@2026'
-# -----------------------------------------------------------------------------
+
+
+def _password():
+    """The page password: MANAGE_VATIKAS_PASSWORD from the .env file next to settings.py
+    (the same file DB_NAME etc. come from), or from the environment. There is no default
+    in the code: if it is not set, nobody can open the page."""
+    import os
+    import sys
+    from django.conf import settings as dj_settings
+    value = getattr(dj_settings, 'MANAGE_VATIKAS_PASSWORD', '') or os.environ.get('MANAGE_VATIKAS_PASSWORD', '')
+    if not value:
+        try:
+            from decouple import AutoConfig
+            mod = sys.modules.get(os.environ.get('DJANGO_SETTINGS_MODULE', ''))
+            folder = os.path.dirname(os.path.abspath(mod.__file__)) if mod else str(dj_settings.BASE_DIR)
+            value = AutoConfig(search_path=folder)('MANAGE_VATIKAS_PASSWORD', default='')
+        except Exception:
+            value = ''
+    return (value or '').strip()
+
 
 _SESSION_KEY = 'manage_vatikas_ok'
 _LOCK_ID = 7461230981  # Postgres advisory lock, so two deletes at once can't undo each other
@@ -68,55 +94,186 @@ def _key_sql(source, alias=None):
     return '(%sid)::text' % p
 
 
+# Columns each source's part of the views reads, and which of them Edit may change.
+_USED = {
+    'photo': ['name', 'organization', 'school_name', 'village', 'district', 'pincode', 'state',
+              'picture', 'type', 'submission_date', 'lat', 'lng'],
+    'kobo2': ['owner', 'village', 'tehsil', 'district', 'pincode', 'state', 'picture', 'support',
+              'endtime1', 'lat_lng'],
+    'kobo': ['organization', 'org_name_school', 'district', 'pincode', 'picture', 'level_nutri',
+             'endtime1', 'lat_lng'],
+    'online': ['organization_name', 'name_of_ngo', 'district_village_taluka_name', 'pin_code',
+               'level_nutri_garden', 'lat', 'lng'],
+}
+EDITABLE = {
+    'photo': [('name', 'Beneficiary name'), ('organization', 'Organisation'), ('school_name', 'School name'),
+              ('village', 'Village'), ('district', 'District'), ('state', 'State'),
+              ('pincode', 'Pincode'), ('lat', 'Latitude'), ('lng', 'Longitude')],
+    'kobo2': [('owner', 'Owner name'), ('village', 'Village'), ('tehsil', 'Tehsil'),
+              ('district', 'District'), ('state', 'State'), ('pincode', 'Pincode'),
+              ('lat_lng', 'Location (lat lng)')],
+    'kobo': [('organization', 'Organisation'), ('org_name_school', 'School / organisation name'),
+             ('district', 'District'), ('pincode', 'Pincode'), ('lat_lng', 'Location (lat lng)')],
+    'online': [('organization_name', 'Organisation'), ('name_of_ngo', 'NGO'),
+               ('district_village_taluka_name', 'District / village / taluka'), ('pin_code', 'Pincode'),
+               ('lat', 'Latitude'), ('lng', 'Longitude')],
+}
+_MAX_VALUE = 250
+
+
+def _source_sql(source):
+    """SELECT of one source table with the edited values laid over the original ones."""
+    editable = {f for f, _ in EDITABLE[source]}
+    key = _key_sql(source, 't0')
+    cols = []
+    for c in _USED[source]:
+        if c in editable:
+            cols.append("coalesce((SELECT l.new_value FROM poshanvatika_edit_log l WHERE l.source = '%s' "
+                        "AND l.record_key = %s AND l.field = '%s' ORDER BY l.id DESC LIMIT 1), t0.%s::text) AS %s"
+                        % (source, key, c, c, c))
+        else:
+            cols.append('t0.%s' % c)
+    return '(SELECT %s AS _key,\n          %s\n     FROM %s t0)' % (
+        key, ',\n          '.join(cols), _t(SOURCES[source]))
+
+
 def _everything_sql():
     return """
 CREATE OR REPLACE VIEW poshanvatika_everything AS
-SELECT 'photo'::text AS source, {k_photo} AS key,
+SELECT 'photo'::text AS source, _key AS key,
        concat_ws(', ', nullif(trim(name), ''), nullif(trim(organization), ''), nullif(trim(school_name), ''))::text AS name,
        concat_ws(', ', nullif(trim(village), ''), nullif(trim(district), ''), nullif(trim(pincode), ''))::text AS place,
        state::text AS state, picture::text AS picture, type::text AS kind,
        submission_date::timestamptz AS added_on,
        concat_ws(',', nullif(trim(lat), ''), nullif(trim(lng), ''))::text AS location,
        pincode::text AS pincode
-  FROM {photo}
+  FROM {photo} p
 UNION ALL
-SELECT 'kobo2', {k_kobo2}, owner::text,
+SELECT 'kobo2', _key, owner::text,
        concat_ws(', ', nullif(trim(village), ''), nullif(trim(tehsil), ''), nullif(trim(district), ''), nullif(trim(pincode), ''))::text,
        state::text, picture::text, support::text, endtime1::timestamptz, lat_lng::text,
        pincode::text
-  FROM {kobo2}
+  FROM {kobo2} k2
 UNION ALL
-SELECT 'kobo', {k_kobo},
+SELECT 'kobo', _key,
        concat_ws(', ', nullif(trim(organization), ''), nullif(trim(org_name_school), ''))::text,
        concat_ws(', ', nullif(trim(district), ''), nullif(trim(pincode), ''))::text,
        NULL::text, picture::text, level_nutri::text, endtime1::timestamptz, lat_lng::text,
        pincode::text
-  FROM {kobo}
+  FROM {kobo} k
 UNION ALL
-SELECT 'online', {k_online},
+SELECT 'online', _key,
        concat_ws(', ', nullif(trim(organization_name), ''), nullif(trim(name_of_ngo), ''))::text,
        concat_ws(', ', nullif(trim(district_village_taluka_name), ''), pin_code::text)::text,
        NULL::text, NULL::text, level_nutri_garden::text, NULL::timestamptz,
        concat_ws(',', nullif(trim(lat), ''), nullif(trim(lng), ''))::text,
        pin_code::text
-  FROM {online}
-""".format(
-        photo=_t(UploadPictureModel), kobo2=_t(KoboPoshan2),
-        kobo=_t(KoboPoshan), online=_t(PoshanFormInformation),
-        k_photo=_key_sql('photo'), k_kobo2=_key_sql('kobo2'),
-        k_kobo=_key_sql('kobo'), k_online=_key_sql('online'))
+  FROM {online} o
+""".format(photo=_source_sql('photo'), kobo2=_source_sql('kobo2'),
+           kobo=_source_sql('kobo'), online=_source_sql('online'))
 
 
-def _removed_sql(pairs):
-    """Definition of poshanvatika_removed holding exactly `pairs` [(source, key), ...]."""
-    pairs = sorted({(s, k) for s, k in pairs if s in SOURCES and _KEY_RE.match(k)})
-    if not pairs:
-        body = 'SELECT NULL::text AS source, NULL::text AS key WHERE false'
-    else:
-        values = ',\n       '.join("('%s', '%s')" % (s, k) for s, k in pairs)
-        body = ('SELECT v.source::text AS source, v.key::text AS key\n'
-                '  FROM (VALUES %s) AS v(source, key)' % values)
-    return 'CREATE OR REPLACE VIEW poshanvatika_removed AS\n' + body
+def _sql_text(value):
+    """A safe SQL string literal for a value typed on the Edit form."""
+    value = str(value).replace('\x00', '')[:_MAX_VALUE]
+    return "'" + value.replace("'", "''") + "'"
+
+
+EDIT_LOG_TABLE_SQL = """
+CREATE TABLE IF NOT EXISTS poshanvatika_edit_log (
+    id             bigserial PRIMARY KEY,
+    source         text NOT NULL,          -- photo, kobo2, kobo or online (which table the vatika is in)
+    record_key     text NOT NULL,          -- the vatika's key in the views
+    record_id      text NOT NULL,          -- the vatika's own id (primary key) in its table
+    field          text NOT NULL,          -- the column that was edited
+    old_value      text,                   -- what the page showed before this change
+    new_value      text,                   -- what the page shows after this change
+    original_value text,                   -- what the vatika's own table holds (never changed)
+    action         text NOT NULL,          -- edit or undo
+    edited_by      text NOT NULL DEFAULT '',
+    edited_at      timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS poshanvatika_edit_log_lookup
+    ON poshanvatika_edit_log (source, record_key, field, id DESC)
+"""
+
+# The current value of every edited field: the latest log entry, when it differs from the table.
+EDITS_VIEW_SQL = """
+CREATE OR REPLACE VIEW poshanvatika_edits AS
+SELECT source, key, field, value FROM (
+    SELECT DISTINCT ON (source, record_key, field)
+           source::text AS source, record_key::text AS key, field::text AS field,
+           new_value::text AS value, original_value
+      FROM poshanvatika_edit_log
+     ORDER BY source, record_key, field, id DESC) latest
+ WHERE value IS DISTINCT FROM original_value
+"""
+
+
+def _ensure_edit_log(cur):
+    """Create the edit-log table. Edits kept in the older poshanvatika_edits view are copied in."""
+    cur.execute("SELECT to_regclass('poshanvatika_edit_log') IS NOT NULL")
+    if cur.fetchone()[0]:
+        return
+    old = []
+    cur.execute("SELECT c.relkind FROM pg_class c WHERE c.oid = to_regclass('poshanvatika_edits')")
+    kind = cur.fetchone()
+    if kind and kind[0] == 'v':
+        cur.execute('SELECT source, key, field, value FROM poshanvatika_edits')
+        old = cur.fetchall()
+    for statement in EDIT_LOG_TABLE_SQL.strip().split(';'):
+        cur.execute(statement)
+    for source, key, field, value in old:
+        if source not in SOURCES or field not in dict(EDITABLE[source]):
+            continue
+        obj = _original(source, key)
+        if obj is None:
+            continue
+        orig = _as_text(getattr(obj, field))
+        cur.execute('INSERT INTO poshanvatika_edit_log (source, record_key, record_id, field, old_value, '
+                    "new_value, original_value, action, edited_by) VALUES (%s, %s, %s, %s, %s, %s, %s, 'edit', %s)",
+                    [source, key, str(obj.pk), field, orig, value, orig, 'copied from earlier edits'])
+
+
+DELETE_LOG_TABLE_SQL = """
+CREATE TABLE IF NOT EXISTS poshanvatika_delete_log (
+    id          bigserial PRIMARY KEY,
+    source      text NOT NULL,           -- photo, kobo2, kobo or online
+    record_key  text NOT NULL,           -- the vatika's key in the views
+    action      text NOT NULL,           -- delete or restore
+    done_by     text NOT NULL DEFAULT '',
+    done_at     timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS poshanvatika_delete_log_lookup
+    ON poshanvatika_delete_log (source, record_key, id DESC)
+"""
+
+# Deleted vatikas: those whose latest entry in the delete log is "delete".
+REMOVED_VIEW_SQL = """
+CREATE OR REPLACE VIEW poshanvatika_removed AS
+SELECT source, key FROM (
+    SELECT DISTINCT ON (source, record_key) source::text AS source, record_key::text AS key, action
+      FROM poshanvatika_delete_log
+     ORDER BY source, record_key, id DESC) latest
+ WHERE action = 'delete'
+"""
+
+
+def _ensure_delete_log(cur):
+    """Create the delete-log table. Deletions kept in the older poshanvatika_removed view are copied in."""
+    cur.execute("SELECT to_regclass('poshanvatika_delete_log') IS NOT NULL")
+    if cur.fetchone()[0]:
+        return
+    old = []
+    cur.execute("SELECT to_regclass('poshanvatika_removed') IS NOT NULL")
+    if cur.fetchone()[0]:
+        cur.execute('SELECT source, key FROM poshanvatika_removed')
+        old = [r for r in cur.fetchall() if r[0] in SOURCES and r[1] and _KEY_RE.match(r[1])]
+    for statement in DELETE_LOG_TABLE_SQL.strip().split(';'):
+        cur.execute(statement)
+    for source, key in old:
+        cur.execute("INSERT INTO poshanvatika_delete_log (source, record_key, action, done_by) "
+                    "VALUES (%s, %s, 'delete', 'copied from earlier deletions')", [source, key])
 
 
 _ALL_SQL = """
@@ -129,30 +286,62 @@ SELECT e.* FROM poshanvatika_everything e
 _views_ready = False
 
 
+def _views_version():
+    import hashlib as _h
+    text = '\n'.join([REMOVED_VIEW_SQL, EDITS_VIEW_SQL, _everything_sql(), _ALL_SQL])
+    return 'poshanvatika views ' + _h.md5(text.encode('utf-8')).hexdigest()
+
+
+def _views_up_to_date(cur, version):
+    cur.execute("SELECT to_regclass('poshanvatika_edit_log') IS NOT NULL "
+                "AND to_regclass('poshanvatika_delete_log') IS NOT NULL "
+                "AND obj_description(to_regclass('poshanvatika_all'), 'pg_class') = %s", [version])
+    return bool(cur.fetchone()[0])
+
+
 def ensure_views():
-    """Create the three views if they are missing. Never touches a table."""
+    """Create the two log tables and the views if they are missing or out of date.
+
+    The views are only redefined when their definition has changed (a version
+    note is kept on poshanvatika_all), so ordinary page loads never run DDL and
+    cannot deadlock with each other. Never touches a vatika table.
+    """
     global _views_ready
     if _views_ready:
         return
-    with transaction.atomic(), connection.cursor() as cur:
-        cur.execute('SELECT pg_advisory_xact_lock(%s)', [_LOCK_ID])
-        cur.execute("SELECT to_regclass('poshanvatika_removed') IS NOT NULL")
-        if not cur.fetchone()[0]:
-            cur.execute(_removed_sql([]))
-        cur.execute(_everything_sql())
-        cur.execute(_ALL_SQL)
+    version = _views_version()
+    with connection.cursor() as cur:
+        if _views_up_to_date(cur, version):
+            _views_ready = True
+            return
+    try:
+        with transaction.atomic(), connection.cursor() as cur:
+            cur.execute('SELECT pg_advisory_xact_lock(%s)', [_LOCK_ID])
+            if not _views_up_to_date(cur, version):  # another worker may have just done it
+                cur.execute("SET LOCAL lock_timeout = '10s'")
+                _ensure_delete_log(cur)
+                cur.execute(REMOVED_VIEW_SQL)
+                _ensure_edit_log(cur)
+                cur.execute(EDITS_VIEW_SQL)
+                cur.execute(_everything_sql())
+                cur.execute(_ALL_SQL)
+                cur.execute("COMMENT ON VIEW poshanvatika_all IS %s", [version])
+    except DatabaseError:
+        # Busy (another request held the views): use them as they are if they exist; retry next time.
+        with connection.cursor() as cur:
+            cur.execute("SELECT to_regclass('poshanvatika_all') IS NOT NULL "
+                        "AND to_regclass('poshanvatika_edit_log') IS NOT NULL "
+                        "AND to_regclass('poshanvatika_delete_log') IS NOT NULL")
+            if not cur.fetchone()[0]:
+                raise
+        return
     _views_ready = True
 
 
 def all_views_sql():
-    """The full SQL, for the management command and the .sql file."""
-    removed_if_missing = (
-        "-- poshanvatika_removed is created only if missing, so earlier deletions are kept.\n"
-        "DO $$ BEGIN\n  IF to_regclass('poshanvatika_removed') IS NULL THEN\n"
-        "    EXECUTE 'CREATE VIEW poshanvatika_removed AS "
-        "SELECT NULL::text AS source, NULL::text AS key WHERE false';\n"
-        "  END IF;\nEND $$")
-    return ';\n'.join([removed_if_missing, _everything_sql().strip(), _ALL_SQL.strip()]) + ';\n'
+    """The full SQL, for the management command and the .sql file (tables use IF NOT EXISTS)."""
+    return ';\n'.join([DELETE_LOG_TABLE_SQL.strip(), REMOVED_VIEW_SQL.strip(), EDIT_LOG_TABLE_SQL.strip(),
+                       EDITS_VIEW_SQL.strip(), _everything_sql().strip(), _ALL_SQL.strip()]) + ';\n'
 
 
 def removed_pairs():
@@ -169,8 +358,62 @@ def visible(source, queryset=None):
         queryset = SOURCES[source].objects.all()
     table = SOURCES[source]._meta.db_table
     key = _key_sql(source, connection.ops.quote_name(table))
-    return queryset.extra(where=[
+    queryset = queryset.extra(where=[
         "%s IN (SELECT key FROM poshanvatika_all WHERE source = '%s')" % (key, source)])
+    if queryset._iterable_class is ModelIterable:
+        queryset._iterable_class = _EDITED_ITERABLES[source]
+    return queryset
+
+
+def obj_key(source, obj):
+    """The key of a model object, the same as _key_sql gives for its row."""
+    if source == 'kobo':
+        return timezone.localtime(obj.endtime1, dt_timezone.utc).strftime('%Y%m%d%H%M%S%f') \
+            if timezone.is_aware(obj.endtime1) else obj.endtime1.strftime('%Y%m%d%H%M%S%f')
+    if source == 'online':
+        return hashlib.md5(str(obj.pk).encode('utf-8')).hexdigest()
+    return str(obj.pk)
+
+
+def load_edits():
+    """{(source, key, field): value} of every edit made on the page."""
+    ensure_views()
+    with connection.cursor() as cur:
+        cur.execute('SELECT source, key, field, value FROM poshanvatika_edits')
+        return {(s, k, f): v for s, k, f, v in cur.fetchall()}
+
+
+def apply_edits(source, obj, edits_by_key):
+    """Set the edited values on a model object (in memory only; nothing is saved)."""
+    for field, value in edits_by_key.get(obj_key(source, obj), {}).items():
+        try:
+            value = obj._meta.get_field(field).to_python(value if value != '' else None) \
+                if not isinstance(obj._meta.get_field(field), (CharField, TextField)) else value
+        except (ValidationError, ValueError):
+            pass
+        setattr(obj, field, value)
+    return obj
+
+
+def _edits_by_key(source):
+    out = {}
+    for (s, k, f), v in load_edits().items():
+        if s == source:
+            out.setdefault(k, {})[f] = v
+    return out
+
+
+def _edited_iterable(source):
+    class EditedIterable(ModelIterable):
+        """Model objects with the page's edits laid over them, so the map shows edited values."""
+        def __iter__(self):
+            edits = _edits_by_key(source)
+            for obj in super().__iter__():
+                yield apply_edits(source, obj, edits) if edits else obj
+    return EditedIterable
+
+
+_EDITED_ITERABLES = {s: _edited_iterable(s) for s in SOURCES}
 
 
 def visible_count(source):
@@ -180,13 +423,11 @@ def visible_count(source):
         return cur.fetchone()[0]
 
 
-def _set_removed(source, key, remove):
-    with transaction.atomic(), connection.cursor() as cur:
-        cur.execute('SELECT pg_advisory_xact_lock(%s)', [_LOCK_ID])
-        cur.execute('SELECT source, key FROM poshanvatika_removed')
-        pairs = {(s, k) for s, k in cur.fetchall()}
-        (pairs.add if remove else pairs.discard)((source, key))
-        cur.execute(_removed_sql(pairs))
+def _set_removed(source, key, remove, done_by=''):
+    """Delete or restore: one row in poshanvatika_delete_log (no DDL, no vatika table touched)."""
+    with connection.cursor() as cur:
+        cur.execute('INSERT INTO poshanvatika_delete_log (source, record_key, action, done_by) '
+                    'VALUES (%s, %s, %s, %s)', [source, key, 'delete' if remove else 'restore', done_by[:150]])
 
 
 NOT_SPECIFIED = 'Not specified'
@@ -291,7 +532,10 @@ def manage_vatikas(request):
     """/manage-vatikas/ : password form, then the list of all vatikas."""
     if request.method == 'POST' and 'password' in request.POST:
         given = request.POST.get('password', '')
-        if hmac.compare_digest(given.encode(), MANAGE_VATIKAS_PASSWORD.encode()):
+        expected = _password()
+        if not expected:
+            messages.error(request, 'This page is not set up yet: add MANAGE_VATIKAS_PASSWORD to the .env file and restart the server.')
+        elif hmac.compare_digest(given.encode(), expected.encode()):
             request.session.cycle_key()
             request.session[_SESSION_KEY] = True
         else:
@@ -303,14 +547,21 @@ def manage_vatikas(request):
 
     ensure_views()
     from django.core.paginator import Paginator
-    from django.utils import timezone
+
+    if request.GET.get('edit'):
+        return _edit_page(request)
 
     all_rows = _rows('poshanvatika_all')
+    edited = {(s, k) for s, k, _ in load_edits()}
+    for r in all_rows:
+        r['edited'] = (r['source'], r['key']) in edited
     removed = removed_pairs()
     deleted_rows = [r for r in _rows('poshanvatika_everything')
                     if (r['source'], r['key']) in removed]
     stamp = timezone.localtime().strftime('%Y-%m-%d')
 
+    if request.GET.get('download') == 'edits':
+        return _history_csv(edit_history(), 'poshanvatika_edit_log_%s.csv' % stamp)
     if request.GET.get('download') == 'deleted':
         return _csv_response(deleted_rows, 'poshanvatikas_deleted_%s.csv' % stamp)
     rows = _filter(all_rows, request.GET)
@@ -332,12 +583,121 @@ def manage_vatikas(request):
         'filtered_total': len(rows),
         'filters': {k: request.GET.get(k, '') for k in ('q', 'source', 'state', 'year')},
         'query': params.urlencode(),
+        'back_here': params.urlencode() + ('&page=%d' % page.number if page.number > 1 else ''),
         'states': states,
         'years': years,
         'has_no_year': any(not r['year'] for r in all_rows),
         'sources': list(SOURCE_LABELS.items()),
         'deleted_rows': deleted_rows,
     })
+
+
+def _original(source, key):
+    """The table row for (source, key), exactly as stored (no edits), or None."""
+    model = SOURCES[source]
+    key_sql = _key_sql(source, connection.ops.quote_name(model._meta.db_table))
+    return model.objects.extra(where=['%s = %%s' % key_sql], params=[key]).first()
+
+
+def _as_text(value):
+    return '' if value is None else str(value)
+
+
+def _edit_fields(source, key):
+    """[(field, label, original, current)] for the Edit form, or None if the row is gone."""
+    obj = _original(source, key)
+    if obj is None:
+        return None
+    edits = load_edits()
+    out = []
+    for field, label in EDITABLE[source]:
+        original = _as_text(getattr(obj, field))
+        current = edits.get((source, key, field), original)
+        out.append({'field': field, 'label': label, 'original': original, 'value': current,
+                    'changed': current != original})
+    return out
+
+
+def _edit_page(request):
+    source, _, key = request.GET.get('edit', '').partition(':')
+    if source not in SOURCES or not _KEY_RE.match(key):
+        messages.error(request, 'Unknown vatika.')
+        return redirect('manage_vatikas')
+    fields = _edit_fields(source, key)
+    if fields is None:
+        messages.error(request, 'That vatika was not found.')
+        return redirect('manage_vatikas')
+    back = request.GET.get('back', '')
+    if not re.match(r'^[A-Za-z0-9_=&%+.\-]*$', back):
+        back = ''
+    return render(request, 'home/manageVatikas.html', {
+        'edit': True, 'source': source, 'key': key, 'source_label': SOURCE_LABELS[source],
+        'fields': fields, 'any_changed': any(f['changed'] for f in fields), 'back': back,
+        'max_value': _MAX_VALUE, 'history': edit_history(source, key),
+    })
+
+
+def _save_edits(source, key, new_values, action='edit', edited_by=''):
+    """Log every field whose shown value changes. new_values {field: value}. Returns how many changed."""
+    obj = _original(source, key)
+    if obj is None:
+        return 0
+    changed = 0
+    with transaction.atomic(), connection.cursor() as cur:
+        cur.execute('SELECT pg_advisory_xact_lock(%s)', [_LOCK_ID])
+        current = {f: v for (s, k, f), v in load_edits().items() if s == source and k == key}
+        for field, _ in EDITABLE[source]:
+            if field not in new_values:
+                continue
+            original = _as_text(getattr(obj, field))
+            shown = current.get(field, original)
+            value = str(new_values[field]).replace('\x00', '').strip()[:_MAX_VALUE]
+            if value == shown.strip()[:_MAX_VALUE]:
+                continue  # not changed
+            if value == original.strip()[:_MAX_VALUE]:
+                value = original
+            cur.execute('INSERT INTO poshanvatika_edit_log (source, record_key, record_id, field, old_value, '
+                        'new_value, original_value, action, edited_by) '
+                        'VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)',
+                        [source, key, str(obj.pk), field, shown, value, original, action, edited_by[:150]])
+            changed += 1
+    return changed
+
+
+def edit_history(source=None, key=None):
+    """Rows of poshanvatika_edit_log, newest first (for one vatika, or all)."""
+    ensure_views()
+    sql = ('SELECT id, source, record_key, record_id, field, old_value, new_value, original_value, '
+           'action, edited_by, edited_at FROM poshanvatika_edit_log')
+    params = []
+    if source:
+        sql += ' WHERE source = %s AND record_key = %s'
+        params = [source, key]
+    with connection.cursor() as cur:
+        cur.execute(sql + ' ORDER BY id DESC', params)
+        cols = [c[0] for c in cur.description]
+        rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+    labels = {s: dict(EDITABLE[s]) for s in SOURCES}
+    for r in rows:
+        r['source_label'] = SOURCE_LABELS.get(r['source'], r['source'])
+        r['field_label'] = labels.get(r['source'], {}).get(r['field'], r['field'])
+    return rows
+
+
+def _history_csv(rows, filename):
+    import csv
+    from django.http import HttpResponse
+    resp = HttpResponse(content_type='text/csv; charset=utf-8')
+    resp['Content-Disposition'] = 'attachment; filename="%s"' % filename
+    resp.write('\ufeff')
+    w = csv.writer(resp)
+    w.writerow(['Log id', 'Edited at', 'Source', 'Record id', 'Record key', 'Field', 'Old value',
+                'New value', 'Original value in table', 'Action', 'Edited by'])
+    for r in rows:
+        w.writerow([r['id'], timezone.localtime(r['edited_at']).strftime('%Y-%m-%d %H:%M'), r['source_label'],
+                    r['record_id'], r['record_key'], r['field_label'], r['old_value'], r['new_value'],
+                    r['original_value'], r['action'], r['edited_by']])
+    return resp
 
 
 @require_POST
@@ -348,7 +708,8 @@ def manage_vatikas_action(request):
     source = request.POST.get('source', '')
     key = request.POST.get('key', '')
     action = request.POST.get('action', '')
-    if source not in SOURCES or action not in ('delete', 'restore') or not _KEY_RE.match(key):
+    if source not in SOURCES or action not in ('delete', 'restore', 'edit', 'undo_edits') \
+            or not _KEY_RE.match(key):
         messages.error(request, 'Unknown request.')
         return redirect('manage_vatikas')
     ensure_views()
@@ -356,12 +717,24 @@ def manage_vatikas_action(request):
         cur.execute('SELECT 1 FROM poshanvatika_everything WHERE source = %s AND key = %s',
                     [source, key])
         found = cur.fetchone()
-    if not found and action == 'delete':
+    if not found and action in ('delete', 'edit', 'undo_edits'):
         messages.error(request, 'That vatika was not found.')
         return redirect('manage_vatikas')
-    _set_removed(source, key, remove=(action == 'delete'))
-    messages.success(request, 'Vatika deleted. It no longer shows on the map.'
-                     if action == 'delete' else 'Vatika restored to the map.')
+    who = request.user.username if getattr(request, 'user', None) and request.user.is_authenticated else ''
+    if action == 'edit':
+        n = _save_edits(source, key, {f: request.POST[f] for f, _ in EDITABLE[source] if f in request.POST},
+                        edited_by=who)
+        messages.success(request, ('%d change(s) saved in the edit log. The vatika\'s own table row is unchanged.' % n)
+                         if n else 'Nothing was changed.')
+    elif action == 'undo_edits':
+        obj = _original(source, key)
+        _save_edits(source, key, {f: _as_text(getattr(obj, f)) for f, _ in EDITABLE[source]},
+                    action='undo', edited_by=who)
+        messages.success(request, 'Edits undone. The vatika shows its original values again.')
+    else:
+        _set_removed(source, key, remove=(action == 'delete'), done_by=who)
+        messages.success(request, 'Vatika deleted. It no longer shows on the map.'
+                         if action == 'delete' else 'Vatika restored to the map.')
     back = request.POST.get('back', '')
     if back and re.match(r'^[A-Za-z0-9_=&%+.\-]*$', back):
         return redirect('%s?%s' % (reverse('manage_vatikas'), back))
