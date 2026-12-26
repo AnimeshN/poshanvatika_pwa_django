@@ -20,6 +20,15 @@
   .mv-btn.del { background: #c62828; }
   .mv-btn.res { background: #2e7d32; }
   .mv-btn.plain { background: #607d8b; }
+  .mv-btn.edit { background: #ef6c00; display: inline-block; }
+  .mv-actions { white-space: nowrap; }
+  .mv-actions form { display: inline-block; margin-left: 4px; }
+  .mv-badge { background: #fff3e0; color: #e65100; border-radius: 10px; padding: 1px 8px; font-size: 11px; }
+  .mv-edit { max-width: 560px; }
+  .mv-edit label { display: block; margin-top: 12px; color: #1b5e20; font-size: 14px; }
+  .mv-edit input[type=text] { margin: 0; width: 100%; box-sizing: border-box; }
+  .mv-edit .mv-btn { margin-top: 16px; }
+  .mv-orig { margin-bottom: 4px; }
   .mv-btn.dl { background: #1565c0; display: inline-block; }
   .mv-filters select { flex: 0 1 180px; color: #222; background-color: #fff; border: 1px solid #9e9e9e; border-radius: 4px; }
   /* base.html makes every dropdown option white; Firefox then shows white text on white */
@@ -45,6 +54,57 @@
     <input type="password" name="password" placeholder="Password" autofocus required>
     <button type="submit" class="mv-btn res" style="margin-top:12px;">Open</button>
   </form>
+{% elif edit %}
+  <p><a href="{% url 'manage_vatikas' %}{% if back %}?{{ back }}{% endif %}">&laquo; Back to the list</a></p>
+  <h5>Edit PoshanVatika <span class="mv-muted">({{ source_label }})</span></h5>
+  <p class="mv-muted">Your changes are shown on the map, in the list and in the download. Each change is saved in the edit log (old value, new value, time); the vatika's own table row is never changed, so its original value is shown under each box.</p>
+  <form method="post" action="{% url 'manage_vatikas_action' %}" class="mv-edit">
+    {% csrf_token %}
+    <input type="hidden" name="source" value="{{ source }}">
+    <input type="hidden" name="key" value="{{ key }}">
+    <input type="hidden" name="action" value="edit">
+    <input type="hidden" name="back" value="{{ back }}">
+    {% for f in fields %}
+      <label for="f-{{ f.field }}">{{ f.label }}{% if f.changed %} <span class="mv-badge">edited</span>{% endif %}</label>
+      <input type="text" id="f-{{ f.field }}" name="{{ f.field }}" value="{{ f.value }}" maxlength="{{ max_value }}">
+      <div class="mv-muted mv-orig">Original: {{ f.original|default:"(empty)" }}</div>
+    {% endfor %}
+    <button type="submit" class="mv-btn res">Save changes</button>
+    <a href="{% url 'manage_vatikas' %}{% if back %}?{{ back }}{% endif %}" class="mv-btn plain">Cancel</a>
+  </form>
+  {% if any_changed %}
+  <form method="post" action="{% url 'manage_vatikas_action' %}" style="margin-top:14px;"
+        onsubmit="return window.confirm('Undo all edits to this PoshanVatika and show its original values?');">
+    {% csrf_token %}
+    <input type="hidden" name="source" value="{{ source }}">
+    <input type="hidden" name="key" value="{{ key }}">
+    <input type="hidden" name="action" value="undo_edits">
+    <input type="hidden" name="back" value="{{ back }}">
+    <button type="submit" class="mv-btn del">Undo all edits</button>
+  </form>
+  {% endif %}
+
+  <h6 style="margin-top:28px; color:#1b5e20;">Edit history of this vatika ({{ history|length }})</h6>
+  {% if history %}
+  <div class="mv-table-wrap">
+  <table class="mv-table">
+    <thead><tr><th>When</th><th>Field</th><th>Old value</th><th>New value</th><th>Action</th><th>Log id</th></tr></thead>
+    <tbody>
+    {% for h in history %}
+      <tr>
+        <td>{{ h.edited_at|date:"d M Y, H:i" }}</td>
+        <td>{{ h.field_label }}</td>
+        <td>{{ h.old_value|default:"(empty)" }}</td>
+        <td>{{ h.new_value|default:"(empty)" }}</td>
+        <td>{{ h.action }}{% if h.edited_by %}<div class="mv-muted">{{ h.edited_by }}</div>{% endif %}</td>
+        <td class="mv-muted">{{ h.id }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="mv-muted">Record id in its table: {{ history.0.record_id }} &middot; key: {{ key }}</p>
+  {% else %}<p class="mv-muted">This vatika has not been edited.</p>{% endif %}
 {% else %}
   <div class="mv-bar">
     <h5 style="flex: 1 1 auto;">All PoshanVatikas till date: <span id="mv-total">{{ grand_total }}</span></h5>
@@ -78,6 +138,7 @@
     <a class="mv-btn dl" href="{% url 'manage_vatikas' %}?{% if query %}{{ query }}&amp;{% endif %}download=csv">
       Download {% if query %}these {{ filtered_total }}{% else %}all {{ grand_total }}{% endif %} (CSV / Excel)
     </a>
+    <a class="mv-btn plain" href="{% url 'manage_vatikas' %}?download=edits">Download edit log</a>
   </div>
   <p class="mv-muted">Delete only hides a vatika from the map and the counts. Its record stays in the database, and you can restore it from the list at the bottom of this page.</p>
 
@@ -92,12 +153,13 @@
       <tr data-source="{{ r.source }}">
         <td>{{ page.start_index|add:forloop.counter0 }}</td>
         <td>{% if r.picture %}<span class="mv-img" data-picture="{{ r.picture }}"></span>{% endif %}</td>
-        <td>{{ r.name|default:"-" }}{% if r.kind %}<div class="mv-muted">{{ r.kind }}</div>{% endif %}</td>
+        <td>{{ r.name|default:"-" }}{% if r.edited %} <span class="mv-badge">edited</span>{% endif %}{% if r.kind %}<div class="mv-muted">{{ r.kind }}</div>{% endif %}</td>
         <td>{{ r.place|default:"-" }}</td>
         <td>{{ r.state|default:"-" }}</td>
         <td>{% if r.added_on %}{{ r.added_on|date:"d M Y" }}{% else %}-{% endif %}</td>
         <td>{{ r.source_label }}</td>
-        <td>
+        <td class="mv-actions">
+          <a class="mv-btn edit" href="{% url 'manage_vatikas' %}?edit={{ r.source }}:{{ r.key }}&amp;back={{ back_here|urlencode:'' }}">Edit</a>
           <form method="post" action="{% url 'manage_vatikas_action' %}"
                 onsubmit="return window.confirm('Delete this PoshanVatika from the map? You can restore it later.');">
             {% csrf_token %}
