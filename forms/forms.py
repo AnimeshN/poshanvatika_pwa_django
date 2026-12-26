@@ -1,7 +1,10 @@
 from django import forms 
 from .models import BasicInformationModel #NutrigardenInformationModel, factsheetInformationModel, factsheetDynamicIndicatorsModel, financialExpensesModel, outputIndicatorsModel
 
-from bootstrap_datepicker_plus.widgets import DatePickerInput
+try:
+    from bootstrap_datepicker_plus.widgets import DatePickerInput
+except ImportError:
+    from bootstrap_datepicker_plus import DatePickerInput
 #from bootstrap_datepicker_plus import DatePickerInput
 class BasicInformationForm(forms.ModelForm):
     class Meta:
