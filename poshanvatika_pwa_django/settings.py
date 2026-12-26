@@ -78,9 +78,10 @@ SITE_ID = 3
 # WAGTAIL_MIDDLEWARE = [
 #     'wagtail.contrib.redirects.middleware.RedirectMiddleware',
 # ]
+from importlib.util import find_spec
 MIDDLEWARE = [
 
-    'allauth.account.middleware.AccountMiddleware',
+    *(['allauth.account.middleware.AccountMiddleware'] if find_spec('allauth.account.middleware') else []),
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
